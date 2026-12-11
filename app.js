@@ -137,14 +137,14 @@
     const rank = maxRank();
     layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id) || kin.has(it.id))));
     lanesEl.innerHTML = LANES.map((lane, i) => {
-      if (!hiddenLanes.has(lane.id)) return `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}<button type="button" class="lane-hide" data-hide="${lane.id}" title="Hide this row" aria-label="Hide the ${esc(lane.name)} row">${icon("eye-off")}</button></div></section>`;
+      if (!hiddenLanes.has(lane.id)) return `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}<button type="button" class="lane-hide" data-hide="${lane.id}" aria-label="Hide the ${esc(lane.name)} row">Hide</button></div></section>`;
       // A run of hidden rows shrinks to one thin strip in its place, with a chip to bring each back.
       if (i && hiddenLanes.has(LANES[i - 1].id)) return `<section class="lane off" hidden></section>`;
       let j = i;
       while (j < LANES.length && hiddenLanes.has(LANES[j].id)) j++;
       const chips = LANES.slice(i, j).map((l) => `<button type="button" class="lane-show" data-show="${l.id}" style="--c:${l.color}" title="Show this row" aria-label="Show the ${esc(l.name)} row">${icon("plus")}${esc(l.name)}</button>`).join("");
       const all = hiddenLanes.size > 1 && i === LANES.findIndex((l) => hiddenLanes.has(l.id)) ? `<button type="button" class="lane-show all" data-show="*">Show all rows</button>` : "";
-      return `<section class="lane off" aria-label="Hidden rows"><div class="lane-shelf">${chips}${all}</div></section>`;
+      return `<section class="lane off" aria-label="Hidden rows"><div class="lane-shelf"><span class="shelf-label">Hidden:</span>${chips}${all}</div></section>`;
     }).join("");
     erasEl.innerHTML = ERAS.map((e) => {
       const w = (e.end - e.start) * ppy;
