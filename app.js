@@ -16,12 +16,15 @@
   let selected = null;
   let related = new Set(); // what happened at the same time as the selected item
   let linked = new Set();  // the specific people and events among them, which get a line on the chart
+  let tied = new Set();    // items centuries away with a known connection (TIES in data.js)
+  const TIES_BY = {};
+  for (const t of TIES) for (const [from, to] of [[t.a, t.b], [t.b, t.a]]) (TIES_BY[from] ||= []).push({ id: to, note: t.note });
   let gliding = false;
 
   const LANE_ICON = {
     events: "book-open", people: "users", israel: "tent", judah: "crown", neighbors: "amphora", egypt: "pyramid",
     assyria: "swords", babylon: "castle", persia: "gem", greece: "landmark", rome: "shield", religion: "sparkles",
-    europe: "mountain-snow", africa: "sun", southasia: "flower-2", eastasia: "mountain", americas: "wheat", oceania: "sailboat",
+    church: "church", europe: "mountain-snow", africa: "sun", southasia: "flower-2", eastasia: "mountain", americas: "wheat", oceania: "sailboat",
   };
   const POINT_ICON = {
     creation: "sun", flood: "waves", babel: "castle", "call-abram": "footprints", covenant: "handshake", sodom: "flame",
@@ -36,6 +39,12 @@
     "spain-711": "swords", "jerusalem-637": "swords", septuagint: "scroll-text", mishnah: "scroll-text", talmud: "scroll-text",
     zero: "scroll-text", paper: "scroll-text", quran: "book-open", hijra: "footprints", milan: "church", nicaea: "church",
     "state-church": "church", dome: "landmark",
+    vulgate: "book-open", schism: "split", wycliffe: "book-open", gutenberg: "printer", luther: "hammer", kjv: "book-open",
+    carey: "ship", pentecostal: "flame", "dead-sea-scrolls": "scroll-text", karbala: "swords", norman: "swords",
+    "french-rev": "flag", "berlin-wall": "hammer", "mansa-musa": "gem", "apartheid-ends": "handshake", taj: "landmark",
+    "india-independence": "flag", meiji: "crown", columbus: "ship", moon: "rocket", "first-fleet": "ship", federation: "flag",
+    "spain-expulsion": "footprints", zionism: "flag", "six-day-war": "swords", saladin: "swords", "baghdad-sacked": "flame",
+    "constantinople-falls": "swords", suez: "ship",
   };
   const icon = (n) => (ICONS[n] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>` : "");
 
@@ -50,6 +59,7 @@
   const fmtYear = (y) => (y < 0 ? `${-Math.round(y)} BC` : `AD ${Math.max(1, Math.round(y))}`);
   function fmtRange(it) {
     const c = it.approx ? "c. " : "";
+    if (it.ongoing) return `${c}${fmtYear(it.start)} – today`;
     if (it.end == null) return c + fmtYear(it.start);
     if (it.start < 0 && it.end < 0) return `${c}${-it.start}–${-it.end} BC`;
     if (it.start > 0) return `${c}AD ${it.start}–${it.end}`;
@@ -78,7 +88,7 @@
     const rows = [], placed = [];
     const limit = trackWidth() - 4;
     const order = [...items].sort((a, b) => (a.id === selected ? 0 : a.rank) - (b.id === selected ? 0 : b.rank));
-    const keep = (it) => it.id === selected || related.has(it.id);
+    const keep = (it) => it.id === selected || related.has(it.id) || tied.has(it.id);
     for (const it of order) {
       const isBar = it.end != null;
       const w = isBar ? Math.max((it.end - it.start) * ppy, 4) : 18;
@@ -100,7 +110,7 @@
 
   function itemHTML({ it, row, left, w, side }) {
     const isBar = it.end != null;
-    const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected", linked.has(it.id) && "related"].filter(Boolean).join(" ");
+    const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected", (linked.has(it.id) || tied.has(it.id)) && "related"].filter(Boolean).join(" ");
     const tip = `${it.title}, ${fmtRange(it)}`;
     const style = `left:${left.toFixed(1)}px;top:${LANE_HEAD + row * ROW_H}px;${isBar ? `width:${w.toFixed(1)}px;` : ""}`;
     return `<button type="button" class="${cls}" data-id="${it.id}" style="${style}" title="${esc(tip)}" aria-label="${esc(tip)}">${isBar ? '<span class="body"></span>' : `<span class="dot">${icon(POINT_ICON[it.id] || LANE_ICON[it.lane])}</span>`}<span class="label ${side}">${esc(label(it))}</span></button>`;
@@ -113,7 +123,7 @@
   function render() {
     track.style.width = `${trackWidth()}px`;
     const rank = maxRank();
-    layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id))));
+    layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id))));
     lanesEl.innerHTML = LANES.map((lane, i) =>
       `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
     erasEl.innerHTML = ERAS.map((e) => {
@@ -144,7 +154,8 @@
     };
     const from = anchor(selected);
     if (!from) return;
-    const ends = [...linked].map((id) => [id, anchor(id)]).filter(([, p]) => p);
+    const ends = [...[...linked].filter((id) => !tied.has(id)).map((id) => [id, anchor(id), ""]), ...[...tied].map((id) => [id, anchor(id), "tie"])]
+      .filter(([, p]) => p);
     linksEl.style.top = `${lanesEl.offsetTop}px`;
     linksEl.setAttribute("width", track.offsetWidth);
     linksEl.setAttribute("height", lanesEl.offsetHeight);
@@ -162,8 +173,8 @@
       return;
     }
     linksEl.dataset.for = selected;
-    linksEl.innerHTML = ends.map(([id, p]) =>
-      `<path data-to="${id}" pathLength="1" d="${d(p)}"/><circle data-to="${id}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join("");
+    linksEl.innerHTML = ends.map(([id, p, k]) =>
+      `<path class="${k}" data-to="${id}" ${k ? "" : 'pathLength="1"'} d="${d(p)}"/><circle class="${k}" data-to="${id}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join("");
     linksEl.classList.remove("draw");
     void linksEl.getBoundingClientRect();
     linksEl.classList.add("draw");
@@ -375,13 +386,15 @@
   }
 
   function showDetails(it, others) {
+    const ties = TIES_BY[it.id] || [];
     const lane = LANE_BY_ID[it.lane];
     const d = duration(it);
     detailsBody.innerHTML = `
       <p class="lane-name" style="color:color-mix(in srgb, ${lane.color} 55%, black)">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</p>
       <h2>${esc(it.title)}</h2>
-      <p class="date">${fmtRange(it)}${d > 1 ? ` · ${d} years` : ""}</p>
+      <p class="date">${fmtRange(it)}${d > 1 && !it.ongoing ? ` · ${d} years` : ""}</p>
       <p>${esc(it.text)}</p>
+      ${ties.length ? `<h3>Connected across time</h3><ul class="ties">${ties.map((t) => { const o = ITEM_BY_ID[t.id]; return `<li><button type="button" data-goto="${o.id}">${icon("link")}${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small><p>${esc(t.note)}</p></li>`; }).join("")}</ul>` : ""}
       ${photoHTML(it.id)}
       ${it.refs.length ? `<div class="refs" aria-label="Scripture">${it.refs.map(refLink).join("")}</div>` : ""}
       ${it.disputed ? `<div class="disputed-note"><b>‡ Date disputed.</b> ${esc(it.disputed)}</div>` : ""}
@@ -397,7 +410,8 @@
     const it = ITEM_BY_ID[id];
     if (!it) return;
     selected = id;
-    const others = contemporaries(it);
+    tied = new Set((TIES_BY[id] || []).map((t) => t.id));
+    const others = contemporaries(it).filter((o) => !tied.has(o.id));
     related = new Set(others.map((o) => o.id));
     // Whole empires and eras overlap almost everything, so a line to them says little.
     linked = new Set(others.filter((o) => isSpecific(o, it)).map((o) => o.id));
@@ -438,6 +452,7 @@
     selected = null;
     related = new Set();
     linked = new Set();
+    tied = new Set();
     history.replaceState(null, "", location.pathname + location.search);
     render();
   }

@@ -32,7 +32,13 @@ const ICONS = {
  "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />",
  "scroll-text": "<path d=\"M15 12h-5\" /> <path d=\"M15 8h-5\" /> <path d=\"M19 17V5a2 2 0 0 0-2-2H4\" /> <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />",
  "church": "<path d=\"M10 9h4\" /> <path d=\"M12 7v5\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"m18 9 3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9\" /> <path d=\"M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14\" />",
- "split": "<path d=\"M16 3h5v5\" /> <path d=\"M8 3H3v5\" /> <path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\" /> <path d=\"m15 9 6-6\" />"
+ "split": "<path d=\"M16 3h5v5\" /> <path d=\"M8 3H3v5\" /> <path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\" /> <path d=\"m15 9 6-6\" />",
+ "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />",
+ "ship": "<path d=\"M12 2v2\" /> <path d=\"M12 9.189V13\" /> <path d=\"M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\" /> <path d=\"M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76\" /> <path d=\"M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />",
+ "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />",
+ "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" /> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" /> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" /> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />",
+ "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />",
+ "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />"
 };
 
 const PHOTOS = {
@@ -469,5 +475,75 @@ const PHOTOS = {
   "by": "G. Eric or Edith Matson, for American Colony Jerusalem",
   "lic": "Public domain",
   "cap": "The Kaaba in Mecca, about 1910"
+ },
+ "ishmael": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/015.Hagar_and_Ishmael_in_the_Wilderness.jpg/960px-015.Hagar_and_Ishmael_in_the_Wilderness.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:015.Hagar_and_Ishmael_in_the_Wilderness.jpg",
+  "by": "Gustave Doré",
+  "lic": "Public domain",
+  "cap": "“Hagar and Ishmael in the Wilderness”, Gustave Doré"
+ },
+ "gutenberg": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Gutenberg_Bible_on_display_at_the_U.S._Library_of_Congress.jpg/960px-Gutenberg_Bible_on_display_at_the_U.S._Library_of_Congress.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible_on_display_at_the_U.S._Library_of_Congress.jpg",
+  "by": "MC BSU",
+  "lic": "CC0",
+  "cap": "The Gutenberg Bible at the Library of Congress"
+ },
+ "dead-sea-scrolls": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Qumran_caves_1504_%28509724995%29.jpg/960px-Qumran_caves_1504_%28509724995%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Qumran_caves_1504_(509724995).jpg",
+  "by": "James Emery from Douglasville, United States",
+  "lic": "CC BY 2.0",
+  "cap": "The caves at Qumran where the scrolls were found"
+ },
+ "kjv": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/King-James-Version-Bible-first-edition-title-page-1611.png/960px-King-James-Version-Bible-first-edition-title-page-1611.png",
+  "page": "https://commons.wikimedia.org/wiki/File:King-James-Version-Bible-first-edition-title-page-1611.png",
+  "by": "Church of England",
+  "lic": "Public domain",
+  "cap": "Title page of the first King James Bible, 1611"
+ },
+ "moon": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Aldrin_Apollo_11_original.jpg/960px-Aldrin_Apollo_11_original.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg",
+  "by": "Neil Armstrong",
+  "lic": "Public domain",
+  "cap": "Buzz Aldrin on the Moon, photographed by Neil Armstrong"
+ },
+ "taj": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Taj_Mahal%2C_Agra%2C_India_edit2.jpg/960px-Taj_Mahal%2C_Agra%2C_India_edit2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg",
+  "by": "Yann; edited by King of Hearts",
+  "lic": "CC BY-SA 4.0",
+  "cap": "The Taj Mahal, Agra"
+ },
+ "inca": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG/960px-Machu_Picchu%2C_Per%C3%BA%2C_2015-07-30%2C_DD_47.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG",
+  "by": "Diego Delso",
+  "lic": "CC BY-SA 4.0",
+  "cap": "Machu Picchu, an Inca royal estate in the Andes"
+ },
+ "ming": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/China_%28Beijing%29_Aerial_view_of_Forbidden_City_%2838884882275%29.jpg/960px-China_%28Beijing%29_Aerial_view_of_Forbidden_City_%2838884882275%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:China_(Beijing)_Aerial_view_of_Forbidden_City_(38884882275).jpg",
+  "by": "Güldem Üstün from Istanbul, TURKEY",
+  "lic": "CC BY 2.0",
+  "cap": "The Forbidden City, built by the Ming emperors in Beijing"
+ },
+ "luther": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg/960px-Lucas_Cranach_d.%C3%84._-_Martin_Luther%2C_1528_%28Veste_Coburg%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg",
+  "by": "Lucas Cranach the Elder",
+  "lic": "Public domain",
+  "cap": "Martin Luther, painted by Lucas Cranach the Elder, 1528"
+ },
+ "constantinople-falls": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Theodosian_Walls_of_Constantinople%2C_Istanbul_%281991%29.jpg/960px-Theodosian_Walls_of_Constantinople%2C_Istanbul_%281991%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Theodosian_Walls_of_Constantinople,_Istanbul_(1991).jpg",
+  "by": "Peter Christian Riemann",
+  "lic": "CC BY-SA 4.0",
+  "cap": "The Theodosian Walls of Constantinople, breached in 1453"
  }
 };

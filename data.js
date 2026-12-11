@@ -2,23 +2,26 @@
  * Timeline data. Years are numbers: negative = BC, positive = AD.
  * Each item: id, lane, title, start, end (omit for a single moment),
  * rank (1 shows at every zoom, 2 at middle zoom, 3 only close up),
- * refs (Scripture references), text, approx (true = "c."), disputed (note).
+ * refs (Scripture references), text, approx (true = "c."), disputed (note),
+ * ongoing (true = still continues today).
  */
 
-const RANGE = { start: -4250, end: 750 };
+const NOW = new Date().getFullYear();
+const RANGE = { start: -4250, end: NOW + 4 };
 
 const LANES = [
   { id: "events",  name: "Events of the Bible",  color: "#6b2417" },
   { id: "people",  name: "Patriarchs, Prophets & Apostles", color: "#4a3b28" },
   { id: "israel",  name: "Israel",               color: "#4f7d3f" },
   { id: "judah",   name: "Judah & the Jews",     color: "#7b5e2a" },
-  { id: "neighbors", name: "Canaan & Israel’s Neighbors", color: "#8a7a4a" },
+  { id: "neighbors", name: "The Holy Land & Its Neighbors", color: "#8a7a4a" },
   { id: "egypt",   name: "Egypt",                color: "#c8962e" },
   { id: "assyria", name: "Assyria",              color: "#a33b2b" },
-  { id: "babylon", name: "Sumer, Akkad & Babylon", color: "#3d5a8c" },
+  { id: "babylon", name: "Babylon & Mesopotamia", color: "#3d5a8c" },
   { id: "persia",  name: "Media & Persia",       color: "#6e4a85" },
   { id: "greece",  name: "Greece",               color: "#2e7f86" },
   { id: "rome",    name: "Rome",                 color: "#8c1d3a" },
+  { id: "church",  name: "The Church & the Bible", color: "#3f5f9a" },
   { id: "religion", name: "World Religions",     color: "#a0457a" },
   { id: "europe",  name: "Europe",               color: "#4f63a8" },
   { id: "africa",  name: "Africa",               color: "#a0612b" },
@@ -42,6 +45,12 @@ const ERAS = [
   { title: "Roman Judea & New Testament", start: -63,   end: 100,   color: "#8c1d3a" },
   { title: "Early Church & Late Antiquity", start: 100, end: 622,  color: "#5f6f8f" },
   { title: "Rise of Islam",               start: 622,   end: 750,   color: "#a0457a" },
+  { title: "Early Middle Ages",           start: 750,   end: 1054,  color: "#7a6a9a" },
+  { title: "Crusades & High Middle Ages", start: 1054,  end: 1453,  color: "#9a5b3a" },
+  { title: "Renaissance & Reformation",   start: 1453,  end: 1648,  color: "#3f5f9a" },
+  { title: "Enlightenment & Revolutions", start: 1648,  end: 1815,  color: "#5f8a6a" },
+  { title: "The Modern World",            start: 1815,  end: 1945,  color: "#6a6a72" },
+  { title: "Since 1945",                  start: 1945,  end: NOW,   color: "#2f7f9a" },
 ];
 
 const NOTE = {
@@ -192,6 +201,7 @@ const pp = { approx: true, disputed: NOTE.patriarchs };
 pe("abraham", "Abraham", -2166, -1991, 1, ["Genesis 11:26–25:11", "Romans 4", "Hebrews 11:8–19"], "Father of the faithful; called from Ur to Canaan; lived 175 years.", pp);
 pe("isaac", "Isaac", -2066, -1886, 2, ["Genesis 21–35"], "The son of promise, born when Abraham was 100; lived 180 years.", pp);
 pe("jacob", "Jacob (Israel)", -2006, -1859, 2, ["Genesis 25–50"], "Renamed Israel; father of the twelve tribes; dies in Egypt at 147.", pp);
+pe("ishmael", "Ishmael", -2080, -1943, 2, ["Genesis 16", "Genesis 21:8–21", "Genesis 25:9–18"], "Abraham’s firstborn, son of Hagar, Sarah’s Egyptian servant. Sent into the wilderness, he is promised that he will become a great nation; his twelve sons become tribes of the Arabian desert. He and Isaac bury Abraham together; he lives 137 years.", pp);
 pe("job", "Job", -2100, -1900, 2, ["Job 1–2", "Job 38–42", "Ezekiel 14:14", "James 5:11"], "A blameless man of Uz who loses everything, wrestles with God over suffering, and is restored; lives 140 years after his trials (Job 42:16).", { approx: true, disputed: "The book of Job gives no date. Many readers place Job in the age of the patriarchs, about 2100–1800 BC, because he offers sacrifices himself as head of his family, measures wealth in livestock, lives about 200 years, and never mentions the Exodus or the Law. Jewish tradition variously makes him a contemporary of Abraham, Jacob, or Moses. Most scholars date the writing of the book much later, between the 7th and 4th centuries BC, and some read it as a wisdom story rather than history." });
 pe("joseph", "Joseph", -1915, -1805, 2, ["Genesis 37–50"], "Sold into Egypt, raised to rule under Pharaoh; saves his family from famine.", pp);
 pe("moses", "Moses", -1526, -1406, 1, ["Exodus 2–40", "Deuteronomy 34"], "Prophet and lawgiver who led Israel out of Egypt; dies at 120 on Mount Nebo.", { disputed: NOTE.exodus });
@@ -332,7 +342,7 @@ eg("shishak", "Shishak raids Judah", -925, null, 3, ["1 Kings 14:25–26", "2 Ch
 eg("late-period", "Late Period", -664, -332, 1, ["2 Kings 23:29", "Jeremiah 46"], "Saite revival under Psamtik and Necho II, who kills Josiah; then Persian conquest in 525 BC.");
 eg("ptolemies", "Ptolemaic Egypt", -305, -30, 1, ["Daniel 11:5–15"], "Greek dynasty founded by Alexander’s general Ptolemy; the “king of the south” of Daniel 11. Ends with Cleopatra.");
 eg("roman-egypt", "Roman & Byzantine Egypt", -30, 641, 2, ["Matthew 2:13–15"], "Rome’s granary and the holy family’s refuge; later a center of early Christianity and monasticism.");
-eg("arab-egypt", "Arab rule", 641, 750, 2, [], "Arab armies take Egypt from the Byzantines; Arabic and Islam gradually spread.");
+eg("arab-egypt", "Rule of the caliphs", 641, 969, 2, [], "Arab armies take Egypt from the Byzantines; Arabic and Islam gradually spread.");
 
 /* ───────────── Assyria ───────────── */
 const as = lane("assyria");
@@ -414,7 +424,7 @@ ro("hadrian", "Hadrian", 117, 138, 3, [], "Rebuilds Jerusalem as Aelia Capitolin
 ro("constantine", "Constantine", 306, 337, 2, [], "First Christian emperor; founds Constantinople as a new capital.");
 ro("sack-410", "Visigoths sack Rome", 410, null, 3, [], "The first fall of Rome to a foreign enemy in 800 years; Augustine writes The City of God in reply.");
 ro("fall-west", "Fall of the Western Empire", 476, null, 2, [], "The last western emperor is deposed. The eastern half carries on from Constantinople.");
-ro("byzantine", "Eastern Roman (Byzantine) Empire", 395, 750, 1, [], "The Roman Empire continues in the east, Greek-speaking and Christian, ruled from Constantinople.", { disputed: "Historians date its start from 330 (Constantinople founded), 395 (the empire divided), or 476." });
+ro("byzantine", "Eastern Roman (Byzantine) Empire", 395, 1453, 1, [], "The Roman Empire continues in the east, Greek-speaking and Christian, ruled from Constantinople.", { disputed: "Historians date its start from 330 (Constantinople founded), 395 (the empire divided), or 476." });
 ro("justinian", "Justinian", 527, 565, 3, [], "Reconquers Italy and North Africa, codifies Roman law, and builds Hagia Sophia.");
 
 /* ───────────── Canaan & Israel's neighbors ───────────── */
@@ -449,7 +459,7 @@ af("kush", "Kingdom of Kush", -1070, 350, 1, ["Genesis 10:6", "2 Kings 19:9", "A
 af("bantu", "Bantu expansion", -1000, 500, 3, [], "Bantu-speaking farmers spread iron and agriculture across central, eastern, and southern Africa.", { approx: true, disputed: "Its start and pace are debated; estimates begin as early as 3000 BC." });
 af("nok", "Nok culture", -900, 200, 3, [], "Ironworking farmers of present-day Nigeria known for terracotta sculptures.", { approx: true, disputed: "Dates range from c. 1500 BC to AD 500 depending on the site." });
 af("carthage", "Carthage", -814, -146, 2, [], "A Phoenician colony from Tyre becomes a sea power in North Africa, until Rome destroys it.", { approx: true, disputed: "814 BC is the traditional founding date." });
-af("aksum", "Kingdom of Aksum", 100, 750, 2, [], "Ethiopian trading power. King Ezana becomes Christian c. 330, and Aksum shelters Muhammad’s early followers in 615.", { approx: true });
+af("aksum", "Kingdom of Aksum", 100, 960, 2, [], "Ethiopian trading power. King Ezana becomes Christian c. 330, and Aksum shelters Muhammad’s early followers in 615.", { approx: true });
 
 /* ───────────── India & South Asia ───────────── */
 const sa = lane("southasia");
@@ -468,27 +478,27 @@ ea("qin-han", "Qin & Han China", -221, 220, 1, [], "China unified; the Great Wal
 ea("yayoi", "Yayoi Japan", -300, 250, 3, [], "Rice farming and metalworking reach Japan from Korea.", { approx: true });
 ea("paper", "Paper invented", 105, null, 3, [], "The court official Cai Lun is credited with paper made from bark and rags.");
 ea("korea", "Three Kingdoms of Korea", -57, 668, 3, [], "Goguryeo, Baekje, and Silla compete until Silla unites the peninsula.", { approx: true });
-ea("tang", "Sui & Tang China", 581, 750, 2, [], "China reunited; the Tang capital Chang’an is the largest city in the world.");
+ea("tang", "Sui & Tang China", 581, 907, 2, [], "China reunited; the Tang capital Chang’an is the largest city in the world.");
 
 /* ───────────── The Americas ───────────── */
 const am = lane("americas");
 am("caral", "Caral (Norte Chico), Peru", -3000, -1800, 1, [], "The oldest known cities in the Americas, with pyramids and plazas on Peru’s desert coast.", { approx: true });
 am("poverty-point", "Poverty Point, North America", -1700, -1100, 3, [], "Great earthen ridges and mounds built by hunter-gatherers in present-day Louisiana.", { approx: true });
 am("olmec", "Olmec civilization", -1200, -400, 2, [], "Mexico’s first civilization, known for colossal stone heads.", { approx: true });
-am("maya", "Maya civilization", -1000, 750, 1, [], "Maya cities rise in Mesoamerica and reach their classic height after AD 250, with writing, astronomy, and a calendar.", { approx: true });
+am("maya", "Maya civilization", -1000, 1697, 1, [], "Maya cities rise in Mesoamerica and reach their classic height after AD 250, with writing, astronomy, and a calendar. Many southern cities are abandoned around 900; Chichén Itzá and Mayapán carry on in Yucatán, and the last Maya kingdom falls to Spain in 1697. Millions of Maya live in the region today.", { approx: true });
 am("chavin", "Chavín, Peru", -900, -200, 3, [], "A temple culture whose art spreads across the Andes.", { approx: true });
 am("teotihuacan", "Teotihuacan", -100, 550, 2, [], "A planned city near present-day Mexico City, among the largest in the world, with the Pyramid of the Sun.", { approx: true });
-am("nazca", "Nazca lines, Peru", -100, 750, 3, [], "Giant animal figures and lines drawn on the desert floor of southern Peru.", { approx: true });
+am("nazca", "Nazca lines, Peru", -100, 800, 3, [], "Giant animal figures and lines drawn on the desert floor of southern Peru.", { approx: true });
 am("hopewell", "Hopewell culture", -100, 500, 3, [], "Mound builders of the Ohio and Mississippi valleys with trade networks across North America.", { approx: true });
-am("moche", "Moche, Peru", 100, 750, 3, [], "Irrigation farmers of northern Peru, master potters and goldsmiths.", { approx: true });
+am("moche", "Moche, Peru", 100, 800, 3, [], "Irrigation farmers of northern Peru, master potters and goldsmiths.", { approx: true });
 
 /* ───────────── Australia & the Pacific ───────────── */
 const oc = lane("oceania");
-oc("aboriginal", "Aboriginal Australians", -4250, 750, 1, [], "The world’s oldest continuous cultures, with rock art and songlines spanning tens of thousands of years; the bar starts where this chart does.", { disputed: "People reached Australia at least 50,000 years ago; some evidence suggests 65,000." });
+oc("aboriginal", "Aboriginal Australians", -4250, NOW, 1, [], "The world’s oldest continuous cultures, with rock art and songlines spanning tens of thousands of years; the bar starts where this chart does.", { ongoing: true, disputed: "People reached Australia at least 50,000 years ago; some evidence suggests 65,000." });
 oc("austronesian", "Austronesians sail from Taiwan", -3000, -1500, 3, [], "Seafaring farmers spread through the Philippines and Indonesia.", { approx: true });
 oc("dingo", "Dingo reaches Australia", -1500, null, 3, [], "The dingo arrives, probably with seafarers from Southeast Asia.", { approx: true, disputed: "Estimates range from about 3,500 to 8,000 years ago." });
 oc("lapita", "Lapita voyagers", -1500, -500, 2, [], "Ocean voyagers settle the western Pacific, reaching Fiji, Tonga, and Samoa, uninhabited until then.", { approx: true });
-oc("polynesia", "Polynesian culture forms", -800, 750, 3, [], "In Tonga and Samoa the Lapita settlers become the Polynesians, who later reach Hawaii, Rapa Nui, and New Zealand.", { approx: true });
+oc("polynesia", "Polynesian culture forms", -800, 900, 3, [], "In Tonga and Samoa the Lapita settlers become the Polynesians, who later reach Hawaii, Rapa Nui, and New Zealand.", { approx: true });
 
 /* ───────────── World religions ───────────── */
 const re = lane("religion");
@@ -505,12 +515,131 @@ re("laozi", "Laozi; Taoism", -500, null, 3, [], "The sage credited with the Tao 
   { approx: true, disputed: "Laozi may be legendary; the Tao Te Ching is usually dated to the 4th century BC." });
 re("ashoka", "Ashoka spreads Buddhism", -268, -232, 3, [], "The Indian emperor converts and sends Buddhist missionaries across Asia.", { approx: true });
 re("mani", "Mani; Manichaeism", 216, 274, 3, [], "Persian prophet whose dualist faith spreads from Rome to China; Augustine follows it before his conversion.");
-re("milan", "Christianity legalized", 313, null, 2, [], "Constantine and Licinius grant freedom of worship in the Edict of Milan.");
-re("nicaea", "Council of Nicaea", 325, null, 3, [], "The first empire-wide council of bishops writes the Nicene Creed.");
-re("state-church", "Christianity becomes Rome’s state religion", 380, null, 3, [], "Emperor Theodosius makes Nicene Christianity the official faith of the empire.");
+const ch = lane("church");
+ch("milan", "Christianity legalized", 313, null, 2, [], "Constantine and Licinius grant freedom of worship in the Edict of Milan.");
+ch("nicaea", "Council of Nicaea", 325, null, 3, [], "The first empire-wide council of bishops writes the Nicene Creed.");
+ch("state-church", "Christianity becomes Rome’s state religion", 380, null, 3, [], "Emperor Theodosius makes Nicene Christianity the official faith of the empire.");
 re("muhammad", "Muhammad; Islam", 570, 632, 1, [], "Born in Mecca; Muslims believe he received the Qur’an from God through the angel Gabriel. By his death most of Arabia has accepted Islam.",
   { approx: true, disputed: "His birth is traditionally placed c. 570; his death in 632 is well established." });
 re("quran", "First revelation of the Qur’an", 610, null, 2, [], "In a cave near Mecca, Muhammad receives his first revelation, by Muslim tradition.", { approx: true });
 re("hijra", "Hijra to Medina", 622, null, 2, [], "Muhammad and his followers leave Mecca for Medina; year 1 of the Islamic calendar.");
 re("rashidun", "Rashidun Caliphate", 632, 661, 2, [], "The first four caliphs; Arab armies take Syria, Jerusalem, Egypt, and Persia.");
 re("umayyad", "Umayyad Caliphate", 661, 750, 2, [], "A dynasty ruling from Damascus over an empire stretching from Spain to Central Asia.");
+
+
+/* ───────────── After AD 750: the Middle Ages to today ───────────── */
+const add = (laneId, ...a) => lane(laneId)(...a);
+const now = { ongoing: true };
+
+add("israel", "state-israel", "State of Israel", 1948, NOW, 1, [], "David Ben-Gurion declares the State of Israel on 14 May 1948. War with neighboring Arab states follows, and some 700,000 Palestinian Arabs flee or are expelled. Wars, peace treaties with Egypt (1979) and Jordan (1994), and conflict with the Palestinians shape the decades since.", now);
+
+add("judah", "maimonides", "Maimonides", 1138, 1204, 3, [], "Rabbi, philosopher, and physician in Spain and Egypt; his Mishneh Torah organizes all of Jewish law.");
+add("judah", "spain-expulsion", "Jews expelled from Spain", 1492, null, 2, [], "Ferdinand and Isabella order every Jew to convert or leave; the exiles settle across the Ottoman Empire, North Africa, and the Netherlands.");
+add("judah", "zionism", "First Zionist Congress", 1897, null, 3, [], "Theodor Herzl gathers Jewish leaders in Basel to seek a Jewish homeland in the Land of Israel.");
+add("judah", "holocaust", "The Holocaust", 1941, 1945, 1, [], "Nazi Germany and its collaborators murder about six million Jews, two in every three Jews in Europe.", { disputed: "Persecution began in 1933; the systematic killing is usually dated from the invasion of the Soviet Union in June 1941." });
+add("judah", "six-day-war", "Six-Day War", 1967, null, 3, [], "Israel takes the West Bank, Gaza, Sinai, the Golan Heights, and East Jerusalem, including the Temple Mount and Western Wall.");
+
+add("neighbors", "crusader-kingdom", "Crusader Kingdom of Jerusalem", 1099, 1291, 2, [], "The First Crusade takes Jerusalem in 1099 and massacres its Muslim and Jewish inhabitants. Crusader states hold the coast until Acre falls in 1291.");
+add("neighbors", "saladin", "Saladin retakes Jerusalem", 1187, null, 3, [], "After victory at Hattin, the sultan Saladin takes Jerusalem and lets most of its Christians ransom themselves.");
+add("neighbors", "mamluk", "Mamluk rule", 1260, 1517, 3, [], "Slave-soldier sultans of Egypt stop the Mongols at Ain Jalut and rule the Holy Land and Syria.");
+add("neighbors", "ottoman", "Ottoman Empire", 1299, 1922, 1, [], "The Turkish empire takes Constantinople in 1453 and the Holy Land in 1517. Suleiman the Magnificent rebuilds Jerusalem’s walls, which still stand. The empire ends after World War I.");
+add("neighbors", "british-mandate", "British Mandate of Palestine", 1920, 1948, 2, [], "Britain rules the land after World War I, having promised in the Balfour Declaration (1917) a national home for the Jewish people.");
+
+add("egypt", "fatimid", "Fatimid Egypt", 969, 1171, 3, [], "A Shia dynasty founds Cairo and the al-Azhar mosque.");
+add("egypt", "mamluk-egypt", "Mamluk Egypt", 1250, 1517, 2, [], "Sultans drawn from slave-soldiers rule Egypt and Syria from Cairo.");
+add("egypt", "ottoman-egypt", "Ottoman Egypt", 1517, 1882, 3, [], "A province of the Ottoman Empire; from 1805 Muhammad Ali and his heirs rule it almost independently.");
+add("egypt", "suez", "Suez Canal opens", 1869, null, 3, [], "The canal joins the Mediterranean to the Red Sea.");
+add("egypt", "modern-egypt", "Modern Egypt", 1922, NOW, 2, [], "Independent from Britain in 1922, a republic from 1953.", now);
+
+add("babylon", "baghdad-sacked", "Mongols sack Baghdad", 1258, null, 2, [], "Hulagu’s army destroys the Abbasid capital and its libraries and kills the last caliph.");
+add("babylon", "ottoman-iraq", "Ottoman Iraq", 1534, 1918, 3, [], "Baghdad, Mosul, and Basra are provinces of the Ottoman Empire.");
+add("babylon", "iraq", "Modern Iraq", 1932, NOW, 2, [], "Independent from 1932; the ruins of Babylon, Nineveh, and Ur lie within its borders.", now);
+
+add("persia", "islamic-persia", "Islamic Persia", 651, 1501, 3, [], "After the Arab conquest, Persia slowly turns Muslim under caliphs, Turkish, and Mongol rulers, while Persian poetry and science flourish.");
+add("persia", "safavid", "Safavid Iran", 1501, 1736, 2, [], "The Safavid shahs make Shia Islam the faith of Iran; Isfahan becomes their splendid capital.");
+add("persia", "qajar", "Qajar & Pahlavi Iran", 1789, 1979, 3, [], "Shahs rule from Tehran, first the Qajars, then from 1925 the Pahlavis.");
+add("persia", "islamic-republic", "Islamic Republic of Iran", 1979, NOW, 2, [], "A revolution ends the monarchy, and Ayatollah Khomeini founds a state ruled by Shia clergy.", now);
+
+add("greece", "ottoman-greece", "Ottoman Greece", 1460, 1821, 3, [], "Greece is ruled from Constantinople by the Ottoman sultans; the Orthodox Church keeps Greek language and faith alive.");
+add("greece", "modern-greece", "Modern Greece", 1830, NOW, 2, [], "Greece wins its independence after the war that began in 1821.", now);
+
+add("rome", "holy-roman", "Holy Roman Empire", 800, 1806, 2, [], "The pope crowns Charlemagne emperor on Christmas Day 800; a German-led empire claims Rome’s title until Napoleon ends it.");
+add("rome", "constantinople-falls", "Fall of Constantinople", 1453, null, 2, [], "Sultan Mehmed II takes the city; Hagia Sophia becomes a mosque and the last Roman empire ends.");
+
+add("church", "augustine", "Augustine of Hippo", 354, 430, 3, [], "North African bishop whose Confessions and City of God shape Western theology.");
+add("church", "vulgate", "Jerome completes the Vulgate", 405, null, 3, [], "Jerome’s Latin translation becomes the Bible of the Western church for a thousand years.", { approx: true });
+add("church", "schism", "Great Schism: East and West split", 1054, null, 2, [], "Rome and Constantinople excommunicate each other, dividing Catholic and Orthodox churches.");
+add("church", "wycliffe", "Wycliffe Bible", 1382, null, 3, [], "John Wycliffe’s followers produce the first complete Bible in English, copied by hand.", { approx: true });
+add("church", "gutenberg", "Gutenberg Bible printed", 1455, null, 2, [], "The first major book printed with movable metal type in Europe; printing soon puts the Bible within reach of ordinary readers.", { approx: true });
+add("church", "luther", "Luther’s 95 Theses; the Reformation", 1517, null, 1, ["Romans 1:17"], "Martin Luther challenges the sale of indulgences in Wittenberg, starting the Protestant Reformation. His German Bible (1534) puts Scripture in the language of the people.");
+add("church", "tyndale", "William Tyndale", 1494, 1536, 3, [], "Translates the New Testament from Greek into English (1526) and is executed for it.", { approx: true });
+add("church", "kjv", "King James Bible", 1611, null, 2, [], "Fifty-four scholars complete the Authorized Version, the English Bible for the next three centuries.");
+add("church", "great-awakening", "The Great Awakening", 1730, 1755, 3, [], "Revivals led by Jonathan Edwards, George Whitefield, and John Wesley sweep Britain and its American colonies.", { approx: true });
+add("church", "carey", "William Carey sails for India", 1793, null, 3, [], "The start of the modern missionary movement, which carries Christianity to every continent.");
+add("church", "pentecostal", "Azusa Street revival", 1906, null, 3, ["Acts 2"], "A Los Angeles revival launches Pentecostalism, today one of the largest Christian movements.");
+add("church", "dead-sea-scrolls", "Dead Sea Scrolls found", 1947, null, 2, [], "Bedouin shepherds find ancient scrolls in caves at Qumran; they include parts of every Old Testament book except Esther.");
+add("church", "vatican2", "Second Vatican Council", 1962, 1965, 3, [], "The Catholic Church allows Mass in local languages and opens dialogue with other churches and faiths.");
+
+add("religion", "karbala", "Karbala; Sunni and Shia divide", 680, null, 3, [], "Muhammad’s grandson Husayn is killed at Karbala; the split over who should lead Muslims hardens into Sunni and Shia Islam.");
+add("religion", "abbasid", "Abbasid Caliphate", 750, 1258, 2, [], "Caliphs ruling from Baghdad preside over an Islamic golden age of science, medicine, and philosophy.");
+add("religion", "sikhism", "Guru Nanak; Sikhism", 1469, 1539, 2, [], "In the Punjab, Guru Nanak teaches devotion to one God; his followers become the Sikhs.");
+add("religion", "lds", "Latter-day Saints founded", 1830, null, 3, [], "Joseph Smith founds the Church of Jesus Christ of Latter-day Saints in New York.");
+add("religion", "bahai", "Bahá’í Faith", 1863, null, 3, [], "In Baghdad, Bahá’u’lláh declares himself a messenger of God, founding the Bahá’í Faith.");
+
+add("europe", "vikings", "Viking Age", 793, 1066, 2, [], "Norse raiders, traders, and settlers range from Ireland to Russia and reach North America.");
+add("europe", "norman", "Norman conquest of England", 1066, null, 3, [], "William of Normandy wins at Hastings and takes the English crown.");
+add("europe", "black-death", "Black Death", 1347, 1351, 2, [], "Plague kills perhaps a third to a half of Europe’s people.");
+add("europe", "renaissance", "Renaissance", 1400, 1600, 2, [], "Italian cities lead a rebirth of art and learning drawn from Greek and Roman sources.", { approx: true });
+add("europe", "industrial", "Industrial Revolution", 1760, 1840, 2, [], "Steam power and factories transform Britain, then the world.", { approx: true });
+add("europe", "french-rev", "French Revolution", 1789, null, 3, [], "The fall of the Bastille begins the end of France’s monarchy.");
+add("europe", "ww1", "World War I", 1914, 1918, 2, [], "About 20 million die; the German, Austrian, Russian, and Ottoman empires collapse.");
+add("europe", "ww2", "World War II", 1939, 1945, 1, [], "The deadliest war in history, with 70–85 million dead in Europe, Asia, and Africa.");
+add("europe", "berlin-wall", "Berlin Wall falls", 1989, null, 3, [], "The Cold War division of Europe ends.");
+
+add("africa", "ghana-empire", "Ghana Empire", 700, 1240, 3, [], "A West African empire grown rich on the gold trade across the Sahara.", { approx: true });
+add("africa", "great-zimbabwe", "Great Zimbabwe", 1100, 1450, 3, [], "A stone-walled city at the center of a southern African trading kingdom.", { approx: true });
+add("africa", "mali", "Mali Empire", 1235, 1600, 2, [], "Timbuktu becomes a center of Islamic learning.", { approx: true });
+add("africa", "mansa-musa", "Mansa Musa’s pilgrimage", 1324, null, 3, [], "Mali’s king passes through Cairo on the way to Mecca with so much gold that its price falls.");
+add("africa", "slave-trade", "Atlantic slave trade", 1500, 1867, 1, [], "About 12.5 million Africans are shipped in chains to the Americas.", { approx: true });
+add("africa", "scramble", "Scramble for Africa", 1881, 1914, 3, [], "European powers divide almost all of Africa into colonies.");
+add("africa", "independence-africa", "African independence", 1957, 1975, 2, [], "Beginning with Ghana, most African colonies become independent nations.");
+add("africa", "apartheid-ends", "Apartheid ends", 1994, null, 3, [], "Nelson Mandela is elected president of South Africa.");
+
+add("southasia", "delhi", "Delhi Sultanate", 1206, 1526, 3, [], "Muslim sultans rule northern India from Delhi.");
+add("southasia", "mughal", "Mughal Empire", 1526, 1857, 2, [], "Babur’s heirs rule most of India; Akbar welcomes debate among faiths.");
+add("southasia", "taj", "Taj Mahal built", 1632, null, 3, [], "Shah Jahan begins a tomb for his wife Mumtaz Mahal.");
+add("southasia", "raj", "British Raj", 1858, 1947, 2, [], "The British Crown rules India directly.");
+add("southasia", "india-independence", "India and Pakistan independent", 1947, null, 2, [], "British India is partitioned; millions are uprooted and hundreds of thousands die.");
+
+add("eastasia", "song", "Song China", 960, 1279, 2, [], "Printing, paper money, and the compass flourish.");
+add("eastasia", "mongols", "Mongol Empire", 1206, 1368, 1, [], "Genghis Khan and his heirs build the largest land empire in history, from Korea to Hungary.");
+add("eastasia", "joseon", "Joseon Korea", 1392, 1897, 3, [], "Korea’s longest dynasty invents the Hangul alphabet.");
+add("eastasia", "ming", "Ming China", 1368, 1644, 2, [], "Builds the Forbidden City and most of today’s Great Wall.");
+add("eastasia", "qing", "Qing China", 1644, 1912, 2, [], "China’s last imperial dynasty.");
+add("eastasia", "meiji", "Meiji Restoration", 1868, null, 3, [], "Japan opens to the West and industrializes rapidly.");
+add("eastasia", "prc", "People’s Republic of China", 1949, NOW, 2, [], "Mao Zedong’s Communists win the civil war.", now);
+
+add("americas", "cahokia", "Cahokia", 1050, 1350, 3, [], "The largest city north of Mexico, with earthen mounds by the Mississippi.", { approx: true });
+add("americas", "aztec", "Aztec Empire", 1428, 1521, 2, [], "Rules central Mexico from Tenochtitlan until Hernán Cortés conquers it.");
+add("americas", "inca", "Inca Empire", 1438, 1533, 2, [], "The largest empire of the Americas, along the Andes, until Pizarro’s conquest.");
+add("americas", "columbus", "Columbus reaches the Americas", 1492, null, 1, [], "His voyage begins European conquest and settlement; disease kills most of the native peoples in the following century.");
+add("americas", "usa", "United States", 1776, NOW, 2, [], "Thirteen British colonies declare independence.", now);
+add("americas", "latin-independence", "Latin American independence", 1810, 1825, 3, [], "Bolívar, San Martín, and others free most of Spanish America.");
+add("americas", "civil-war", "American Civil War; slavery ends", 1861, 1865, 3, [], "The Union’s victory ends slavery in the United States.");
+add("americas", "moon", "First Moon landing", 1969, null, 3, ["Psalm 8:3–4"], "Apollo 11 lands on the Moon; on the way in 1968, Apollo 8’s crew read Genesis 1 to the world.");
+
+add("oceania", "polynesian-voyages", "Polynesians settle the far Pacific", 900, 1300, 3, [], "Voyaging canoes reach Hawaii, Rapa Nui (Easter Island), and finally New Zealand, where the settlers become the Māori.", { approx: true, disputed: "Radiocarbon dates suggest Hawaii c. 1000 and New Zealand c. 1250–1300; older estimates were centuries earlier." });
+add("oceania", "moai", "Moai of Rapa Nui", 1250, 1500, 3, [], "Islanders carve and raise nearly a thousand giant stone statues.", { approx: true });
+add("oceania", "cook", "Captain Cook in the Pacific", 1768, 1779, 3, [], "James Cook charts New Zealand and the east coast of Australia.");
+add("oceania", "first-fleet", "First Fleet reaches Australia", 1788, null, 2, [], "British convict ships land at Sydney Cove, beginning colonization and devastating Aboriginal peoples.");
+add("oceania", "federation", "Australia federates", 1901, null, 3, [], "Six colonies unite as the Commonwealth of Australia.");
+
+/* Ties across time: links between items centuries apart. Each shows on both items. */
+const TIES = [
+  { a: "ishmael", b: "muhammad", note: "Genesis says Ishmael’s twelve sons became tribes living from Havilah to Shur, in the Arabian desert (Genesis 25:12–18), and in the 1st century Josephus already counted the Arabs as his descendants. Muslim tradition traces Muhammad’s descent from Ishmael through the Quraysh tribe of Mecca, and the Qur’an says Abraham and Ishmael raised the foundations of the Kaaba (Qur’an 2:127). The genealogy was written down many centuries later and cannot be checked by historians." },
+  { a: "isaac-offered", b: "dome", note: "The Dome of the Rock stands on the Temple Mount, which Jewish tradition identifies with Mount Moriah, where Abraham bound Isaac (Genesis 22:2; 2 Chronicles 3:1). Muslims honor the rock as the place from which Muhammad ascended to heaven." },
+  { a: "isaiah", b: "dead-sea-scrolls", note: "The Great Isaiah Scroll from Qumran, copied about 125 BC, is roughly a thousand years older than the earliest Hebrew Isaiah known before 1947, and its text closely matches." },
+  { a: "hasmonean", b: "state-israel", note: "Israel in 1948 is the first lasting independent Jewish state since the Hasmonean kingdom fell under Roman control in 63 BC." },
+  { a: "tyndale", b: "kjv", note: "The King James translators kept much of Tyndale’s wording; by common estimates about four-fifths of its New Testament is his." },
+  { a: "paul", b: "luther", note: "Luther said his breakthrough came while studying Paul’s letter to the Romans: “the righteous shall live by faith” (Romans 1:17)." },
+];
