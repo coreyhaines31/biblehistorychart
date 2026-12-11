@@ -12,6 +12,7 @@ const RANGE = { start: -4250, end: NOW + 4 };
 const LANES = [
   { id: "events",  name: "Events of the Bible",  color: "#6b2417" },
   { id: "people",  name: "Patriarchs, Prophets & Apostles", color: "#4a3b28" },
+  { id: "books",   name: "When the Books Were Written", color: "#9a7b2f" },
   { id: "israel",  name: "Israel",               color: "#4f7d3f" },
   { id: "judah",   name: "Judah & the Jews",     color: "#7b5e2a" },
   { id: "neighbors", name: "The Holy Land & Its Neighbors", color: "#8a7a4a" },
@@ -634,6 +635,79 @@ add("oceania", "cook", "Captain Cook in the Pacific", 1768, 1779, 3, [], "James 
 add("oceania", "first-fleet", "First Fleet reaches Australia", 1788, null, 2, [], "British convict ships land at Sydney Cove, beginning colonization and devastating Aboriginal peoples.");
 add("oceania", "federation", "Australia federates", 1901, null, 3, [], "Six colonies unite as the Commonwealth of Australia.");
 
+/* ───────────── More people and events of the Bible ───────────── */
+const xo = { approx: true, disputed: NOTE.exodus };
+add("events", "plagues", "The ten plagues", -1447, null, 3, ["Exodus 7–12"], "Water turned to blood, frogs, gnats, flies, the death of livestock, boils, hail, locusts, darkness, and the death of the firstborn.", xo);
+add("events", "transfiguration", "The Transfiguration", 29, null, 3, ["Matthew 17:1–8", "Mark 9:2–8", "Luke 9:28–36"], "On a mountain, Jesus is transfigured before Peter, James, and John, and Moses and Elijah appear with him.", { approx: true });
+add("events", "lazarus", "Lazarus raised", 29, null, 3, ["John 11"], "Jesus calls his friend Lazarus out of the tomb at Bethany, four days after his death.", { approx: true });
+add("events", "last-supper", "The Last Supper", 30, null, 3, ["Matthew 26:17–30", "Luke 22:7–23", "1 Corinthians 11:23–26"], "On the night he is betrayed, Jesus shares the Passover meal with the Twelve and gives them the bread and the cup.", { disputed: "Most scholars date the crucifixion to AD 30 or 33." });
+add("events", "ascension", "The Ascension", 30, null, 3, ["Luke 24:50–53", "Acts 1:1–11"], "Forty days after the resurrection, Jesus is taken up into heaven from the Mount of Olives.", { disputed: "Most scholars date the crucifixion to AD 30 or 33." });
+
+add("people", "sarah", "Sarah", -2156, -2029, 3, ["Genesis 17:15–21", "Genesis 21:1–7", "Genesis 23:1–2"], "Abraham’s wife, mother of Isaac at 90; lives 127 years.", pp);
+add("people", "rebekah", "Rebekah", -2026, null, 3, ["Genesis 24", "Genesis 25:19–28"], "Marries Isaac at the well in Haran; mother of Esau and Jacob.", pp);
+add("people", "rachel-leah", "Rachel & Leah", -1929, null, 3, ["Genesis 29–30", "Genesis 35:16–20"], "Laban’s daughters and Jacob’s wives; with their servants they bear the twelve sons of Israel.", pp);
+add("people", "miriam", "Miriam", -1533, -1407, 3, ["Exodus 2:1–10", "Exodus 15:20–21", "Numbers 20:1"], "Sister of Moses and Aaron; leads Israel’s women in song after the Red Sea.", xo);
+add("people", "caleb", "Caleb", -1484, -1380, 3, ["Numbers 13–14", "Joshua 14:6–15"], "One of the two faithful spies; at 85 he takes Hebron.", xo);
+add("people", "eli", "Eli", -1168, -1070, 3, ["1 Samuel 1–4"], "High priest at Shiloh who raises the boy Samuel; dies at 98 when the Ark is captured.", pj);
+add("people", "jephthah", "Jephthah", -1105, -1099, 3, ["Judges 11–12"], "Judge who defeats the Ammonites, bound by a rash vow.", pj);
+add("people", "hannah", "Hannah", -1105, null, 3, ["1 Samuel 1–2"], "Prays for a son at Shiloh and gives Samuel to the Lord; her song echoes in Mary’s.", pj);
+add("people", "jonathan", "Jonathan", -1070, -1010, 3, ["1 Samuel 18–20", "2 Samuel 1"], "Saul’s son and David’s loyal friend; dies with his father on Mount Gilboa.", { approx: true });
+add("people", "bathsheba", "Bathsheba", -995, null, 3, ["2 Samuel 11–12", "1 Kings 1"], "David takes her and arranges her husband’s death; she becomes Solomon’s mother.", { approx: true });
+add("people", "jezebel", "Jezebel", -874, -841, 3, ["1 Kings 16:31", "1 Kings 18–21", "2 Kings 9"], "Phoenician queen of Ahab who promotes Baal worship and opposes Elijah.", { approx: true });
+add("people", "joel", "Joel", -835, null, 3, ["Joel 2:28–32", "Acts 2:16–21"], "Prophet of the day of the Lord and the Spirit poured out on all people.", { approx: true, disputed: "Joel gives no date. Some place him under the boy-king Joash (c. 835 BC); many scholars date the book after the exile, c. 400 BC." });
+add("people", "zephaniah", "Zephaniah", -630, null, 3, ["Zephaniah 1:1"], "Prophet in the days of Josiah, a descendant of King Hezekiah.", { approx: true });
+add("people", "nahum", "Nahum", -650, null, 3, ["Nahum 1:1", "Nahum 3"], "Foretells the fall of Nineveh.", { approx: true, disputed: "Written after Thebes fell in 663 BC and before Nineveh fell in 612 BC." });
+add("people", "habakkuk", "Habakkuk", -607, null, 3, ["Habakkuk 1–3", "Habakkuk 2:4"], "Asks why God allows evil, and hears that “the righteous shall live by his faith”.", { approx: true });
+add("people", "obadiah", "Obadiah", -586, null, 3, ["Obadiah 1"], "The shortest book of the Old Testament, a judgment on Edom for joining in Jerusalem’s fall.", { approx: true, disputed: "Usually placed just after 586 BC; some date it earlier, c. 845 BC." });
+add("people", "ezra", "Ezra", -458, -430, 3, ["Ezra 7–10", "Nehemiah 8"], "Priest and scribe who brings the Law back to Jerusalem and reads it to the people.", { approx: true });
+add("people", "mordecai", "Mordecai", -474, null, 3, ["Esther 2–10"], "Esther’s cousin, who uncovers Haman’s plot against the Jews.", { approx: true });
+add("people", "mary-magdalene", "Mary Magdalene", 30, null, 3, ["Luke 8:1–3", "John 20:1–18"], "Follower of Jesus and the first to see him risen.", { approx: true });
+add("people", "barnabas", "Barnabas", 35, 61, 3, ["Acts 4:36–37", "Acts 13–15"], "The “son of encouragement” who vouches for Paul and travels with him.", { approx: true });
+add("people", "priscilla-aquila", "Priscilla & Aquila", 50, null, 3, ["Acts 18", "Romans 16:3–5"], "Tentmakers and church leaders who work alongside Paul in Corinth and Ephesus.", { approx: true });
+add("people", "timothy", "Timothy", 50, 97, 3, ["Acts 16:1–3", "1 Timothy 1:2", "2 Timothy 1:5"], "Paul’s young co-worker and pastor at Ephesus; by tradition martyred there.", { approx: true });
+add("judah", "caiaphas", "Caiaphas, high priest", 18, 36, 3, ["Matthew 26:57–68", "John 11:49–53"], "High priest who presides at the trial of Jesus. His family ossuary was found in Jerusalem in 1990.");
+add("judah", "agrippa2", "Herod Agrippa II", 48, 93, 3, ["Acts 25:13–26:32"], "The last Herodian king, before whom Paul makes his defense.", { approx: true });
+
+/* ───────────── When the books were written ─────────────
+ * Bars show the traditional dating; the disputed notes give the main scholarly view. */
+const bk = (id, title, s, e, rank, refs, text, note) => add("books", id, title, s, e, rank, refs, text, { approx: true, disputed: note });
+bk("bk-torah", "Torah (Genesis–Deuteronomy)", -1446, -1406, 2, ["Deuteronomy 31:9–24", "Luke 24:44"], "The five books of Moses: creation, the patriarchs, the Exodus, and the Law.", "Jewish and Christian tradition credits Moses, writing in the wilderness. Most scholars see the Torah woven from older sources and completed in the Persian period, c. 500–400 BC.");
+bk("bk-history", "Joshua to Kings", -1380, -560, 3, ["2 Kings 25:27–30"], "Israel’s history from the conquest to the exile; Kings ends with Jehoiachin released in Babylon in 561 BC.", "Tradition names Joshua, Samuel, and Jeremiah as writers. Many scholars see one ‘Deuteronomistic History’ edited under Josiah and finished in the exile.");
+bk("bk-psalms", "Book of Psalms", -1010, -450, 3, ["Psalm 90", "Psalm 137"], "Israel’s hymnbook: 73 psalms bear David’s name, one Moses’, and some come from the exile.", "Individual psalms span about a thousand years; the book reached its final form after the exile.");
+bk("bk-wisdom", "Proverbs, Ecclesiastes & Song of Songs", -970, -931, 3, ["1 Kings 4:29–34", "Proverbs 25:1"], "Wisdom linked with Solomon; Hezekiah’s scribes add more proverbs about 700 BC.", "Many scholars date Ecclesiastes to the 3rd century BC and see Proverbs as collected over centuries.");
+bk("bk-prophets", "Writing prophets", -790, -430, 3, ["Amos 1:1", "Malachi 1:1"], "From Amos and Hosea in the 8th century BC to Malachi; their words are written down by them or their disciples.", "Scholars often see later additions within the books, most famously in Isaiah.");
+bk("bk-isaiah", "Book of Isaiah", -740, -681, 2, ["Isaiah 1:1", "Isaiah 40:1", "Isaiah 44:28"], "The prophet’s visions from Uzziah to Hezekiah, including the Servant songs.", "Most scholars hold that chapters 40–55, which name Cyrus, were written by a prophet of the exile c. 540 BC, and 56–66 after the return.");
+bk("bk-daniel", "Book of Daniel", -536, null, 2, ["Daniel 1:21", "Daniel 11"], "Stories of Daniel at the courts of Babylon and Persia, and visions of kingdoms to come.", "Traditionally written by Daniel c. 536 BC. Most critical scholars date its final form to c. 165 BC, because chapter 11 describes Antiochus IV in close detail.");
+bk("bk-chronicles", "Chronicles, Ezra & Nehemiah", -450, -400, 3, ["2 Chronicles 36:22–23", "Ezra 1:1–3"], "Israel’s story retold for the returned exiles.", "Usually dated 450–350 BC; Jewish tradition credits Ezra.");
+bk("bk-james", "Letter of James", 48, null, 3, ["James 1:1"], "Often thought the earliest New Testament book, from Jesus’ brother in Jerusalem.", "Dated c. 45–62 if by James; some scholars place it late in the 1st century.");
+bk("bk-paul", "Paul’s letters", 49, 67, 2, ["Galatians 1:1", "2 Peter 3:15–16"], "Thirteen letters to churches and co-workers, the earliest writings of the New Testament.", "Seven letters are accepted by nearly all scholars as Paul’s; many doubt he wrote Ephesians, Colossians, 2 Thessalonians, and the letters to Timothy and Titus.");
+bk("bk-mark", "Gospel of Mark", 60, null, 2, ["Mark 1:1"], "By tradition Peter’s memories, written down by Mark in Rome.", "Tradition gives the 50s or 60s; most scholars date it c. 66–70, around the fall of the Temple.");
+bk("bk-matthew-luke", "Matthew, Luke & Acts", 62, 85, 3, ["Luke 1:1–4", "Acts 1:1"], "Two Gospels using Mark, and Luke’s sequel on the early church.", "Acts ends with Paul still in prison c. 62, which some take as its date; most scholars date Matthew and Luke–Acts c. 80–90.");
+bk("bk-john", "Gospel of John", 90, null, 2, ["John 20:30–31", "John 21:24"], "The fourth Gospel, by tradition written at Ephesus by the beloved disciple.", "Most scholars date it c. 90–100.");
+bk("bk-masoretes", "Masoretic Text", 600, 1000, 3, [], "Jewish scribes in Tiberias add vowels and notes to the Hebrew Bible; the Aleppo Codex (c. 930) is the oldest complete copy.", "Dates of the Masoretes’ work are approximate.");
+
+/* ───────────── The church from the apostles to the Middle Ages ───────────── */
+add("church", "ignatius", "Ignatius of Antioch", 35, 108, 3, [], "Bishop of Antioch who writes seven letters on his way to martyrdom in Rome.", { approx: true });
+add("church", "polycarp", "Polycarp", 69, 155, 3, [], "Bishop of Smyrna, a disciple of John; burned at 86 saying, “How can I blaspheme my King who saved me?”", { approx: true });
+add("church", "justin", "Justin Martyr", 100, 165, 3, [], "Philosopher who defends the faith to the emperors; gives the earliest description of Sunday worship.", { approx: true });
+add("church", "irenaeus", "Irenaeus", 130, 202, 3, [], "Bishop of Lyon who answers the Gnostics and names the four Gospels.", { approx: true });
+add("church", "tertullian", "Tertullian", 155, 220, 3, [], "North African writer who first uses the word “Trinity” in Latin.", { approx: true });
+add("church", "origen", "Origen", 185, 253, 3, [], "Scholar of Alexandria who compiles the Hexapla, six versions of the Old Testament side by side.", { approx: true });
+add("church", "antony", "Antony and the desert monks", 270, 356, 3, [], "Christians withdraw to the Egyptian desert; monasticism begins.", { approx: true });
+add("church", "athanasius", "Athanasius; the New Testament canon", 367, null, 2, [], "Athanasius of Alexandria’s Easter letter is the first to list exactly the 27 books of today’s New Testament.");
+add("church", "chrysostom", "John Chrysostom", 347, 407, 3, [], "“Golden-mouthed” preacher and archbishop of Constantinople.", { approx: true });
+add("church", "jerome", "Jerome", 347, 420, 3, [], "Scholar who translates the Bible into Latin in Bethlehem.", { approx: true });
+add("church", "patrick", "Patrick in Ireland", 432, null, 3, [], "A former slave returns to Ireland as a missionary bishop.", { approx: true });
+add("church", "chalcedon", "Council of Chalcedon", 451, null, 3, [], "Defines Christ as one person in two natures; the churches of Egypt and Syria reject it and divide.");
+add("church", "benedict", "Benedict’s Rule", 529, null, 3, [], "Benedict founds Monte Cassino; his Rule shapes Western monasteries for centuries.", { approx: true });
+add("church", "gregory", "Gregory the Great", 590, 604, 3, [], "Pope who sends Augustine of Canterbury to convert the English.");
+add("church", "nestorian-china", "Christianity reaches China", 635, null, 3, [], "The monk Alopen arrives at the Tang court in Chang’an, as recorded on the Xi’an Stele.");
+add("church", "bede", "Bede", 673, 735, 3, [], "English monk and historian who popularizes dating years “AD”.");
+add("church", "cyril-methodius", "Cyril and Methodius", 863, null, 3, [], "Brothers who bring the gospel to the Slavs and create an alphabet to write their Bible.");
+add("church", "francis", "Francis of Assisi", 1181, 1226, 3, ["Matthew 10:7–10"], "Gives up his wealth and founds the Franciscan friars.");
+add("church", "aquinas", "Thomas Aquinas", 1225, 1274, 3, [], "Theologian whose Summa Theologiae joins faith and Aristotle’s philosophy.");
+add("church", "hus", "Jan Hus burned", 1415, null, 3, [], "The Czech reformer, inspired by Wycliffe, is burned at the Council of Constance.");
+
 /* Ties across time: links between items centuries apart. Each shows on both items. */
 const TIES = [
   { a: "ishmael", b: "muhammad", note: "Genesis says Ishmael’s twelve sons became tribes living from Havilah to Shur, in the Arabian desert (Genesis 25:12–18), and in the 1st century Josephus already counted the Arabs as his descendants. Muslim tradition traces Muhammad’s descent from Ishmael through the Quraysh tribe of Mecca, and the Qur’an says Abraham and Ishmael raised the foundations of the Kaaba (Qur’an 2:127). The genealogy was written down many centuries later and cannot be checked by historians." },
@@ -641,5 +715,15 @@ const TIES = [
   { a: "isaiah", b: "dead-sea-scrolls", note: "The Great Isaiah Scroll from Qumran, copied about 125 BC, is roughly a thousand years older than the earliest Hebrew Isaiah known before 1947, and its text closely matches." },
   { a: "hasmonean", b: "state-israel", note: "Israel in 1948 is the first lasting independent Jewish state since the Hasmonean kingdom fell under Roman control in 63 BC." },
   { a: "tyndale", b: "kjv", note: "The King James translators kept much of Tyndale’s wording; by common estimates about four-fifths of its New Testament is his." },
+  { a: "isaiah", b: "crucifixion", note: "Isaiah 53 describes a servant “pierced for our transgressions” who bears the sins of many; the New Testament applies it to Jesus’ death (Acts 8:32–35; 1 Peter 2:22–25)." },
+  { a: "micah", b: "nativity", note: "Micah foretold a ruler of Israel from Bethlehem (Micah 5:2); Matthew quotes it to explain where Jesus was born (Matthew 2:5–6)." },
+  { a: "jeremiah", b: "cyrus-decree", note: "Jeremiah said the exile would last seventy years (Jeremiah 29:10); Ezra opens with Cyrus’s decree “to fulfill the word of the Lord by the mouth of Jeremiah” (Ezra 1:1)." },
+  { a: "babel", b: "pentecost", note: "At Babel God confused human languages and scattered the nations (Genesis 11); at Pentecost people from every nation heard the apostles in their own languages (Acts 2:5–11). Christian readers have long seen one as the reversal of the other." },
+  { a: "exodus", b: "crucifixion", note: "Jesus died at Passover, the feast remembering the Exodus. Paul calls him “our Passover lamb” (1 Corinthians 5:7), and John notes that none of his bones were broken, as with the Passover lamb (John 19:36; Exodus 12:46)." },
+  { a: "davidic-covenant", b: "jesus", note: "God promised David a son whose throne would last forever (2 Samuel 7:12–16). The Gospels call Jesus the Son of David, and the angel tells Mary he will receive “the throne of his father David” (Luke 1:32)." },
+  { a: "covenant", b: "pentecost", note: "God promised Abraham that all the families of the earth would be blessed through him (Genesis 12:3). Peter quotes it in Jerusalem just after Pentecost (Acts 3:25), and Paul calls it the gospel preached in advance (Galatians 3:8)." },
+  { a: "jerusalem-falls", b: "temple-destroyed", note: "Jewish tradition holds that both Temples were destroyed on the same day of the calendar, the 9th of Av, still kept as a fast called Tisha B’Av." },
+  { a: "isaac-offered", b: "first-temple", note: "Solomon built the Temple “on Mount Moriah” (2 Chronicles 3:1), the name of the place where Abraham was told to offer Isaac (Genesis 22:2)." },
+  { a: "wycliffe", b: "hus", note: "Hus read Wycliffe’s writings, carried from England to Prague, and the Council of Constance condemned both men; Luther later said, “We are all Hussites.”" },
   { a: "paul", b: "luther", note: "Luther said his breakthrough came while studying Paul’s letter to the Romans: “the righteous shall live by faith” (Romans 1:17)." },
 ];

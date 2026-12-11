@@ -24,7 +24,7 @@
   const LANE_ICON = {
     events: "book-open", people: "users", israel: "tent", judah: "crown", neighbors: "amphora", egypt: "pyramid",
     assyria: "swords", babylon: "castle", persia: "gem", greece: "landmark", rome: "shield", religion: "sparkles",
-    church: "church", europe: "mountain-snow", africa: "sun", southasia: "flower-2", eastasia: "mountain", americas: "wheat", oceania: "sailboat",
+    books: "scroll-text", church: "church", europe: "mountain-snow", africa: "sun", southasia: "flower-2", eastasia: "mountain", americas: "wheat", oceania: "sailboat",
   };
   const POINT_ICON = {
     creation: "sun", flood: "waves", babel: "castle", "call-abram": "footprints", covenant: "handshake", sodom: "flame",
@@ -45,6 +45,9 @@
     "india-independence": "flag", meiji: "crown", columbus: "ship", moon: "rocket", "first-fleet": "ship", federation: "flag",
     "spain-expulsion": "footprints", zionism: "flag", "six-day-war": "swords", saladin: "swords", "baghdad-sacked": "flame",
     "constantinople-falls": "swords", suez: "ship",
+    plagues: "droplets", transfiguration: "sun", lazarus: "sparkles", "last-supper": "users", ascension: "sparkles",
+    athanasius: "scroll-text", patrick: "ship", chalcedon: "church", benedict: "church", "nestorian-china": "footprints",
+    "cyril-methodius": "book-open", hus: "flame",
   };
   const icon = (n) => (ICONS[n] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>` : "");
 
