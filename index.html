@@ -42,8 +42,12 @@
         <input id="zoom-range" type="range" min="0" max="1000" value="0" aria-label="Zoom level">
         <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
       </div>
-      <button id="about-btn" type="button" class="about-btn" aria-label="About this chart"><span class="long">About</span><span class="short">?</span></button>
     </nav>
+    <div class="actions">
+      <button id="tours-btn" type="button" class="about-btn pill" aria-label="Guided tours"><span>Tours</span></button>
+      <button id="rows-btn" type="button" class="about-btn pill" aria-label="Choose rows"><span>Rows</span></button>
+      <button id="about-btn" type="button" class="about-btn" aria-label="About this chart"><span class="long">About</span><span class="short">?</span></button>
+    </div>
   </header>
 
   <main id="scroller" class="scroller" tabindex="0" aria-label="Timeline. Drag or scroll to move through time; pinch or use the zoom buttons to zoom.">
@@ -60,10 +64,48 @@
     </div>
   </main>
 
+  <div id="overview" class="overview" role="slider" tabindex="0" aria-label="Overview of the whole timeline. Drag or tap to travel." aria-valuemin="-4250" aria-valuemax="2030">
+    <div class="ov-eras"></div>
+    <div class="ov-ticks"></div>
+    <div class="ov-marks"></div>
+    <div class="ov-window"></div>
+  </div>
+
+  <section id="tour" class="tour" hidden aria-live="polite">
+    <p class="tour-step"></p>
+    <h3 class="tour-title"></h3>
+    <p class="tour-caption"></p>
+    <div class="tour-nav">
+      <button type="button" id="tour-prev" class="tour-btn" aria-label="Previous stop"></button>
+      <button type="button" id="tour-more" class="tour-more">Details</button>
+      <button type="button" id="tour-next" class="tour-btn primary" aria-label="Next stop"></button>
+    </div>
+    <button type="button" id="tour-close" class="close" aria-label="End tour">×</button>
+  </section>
+
   <aside id="details" class="details" hidden aria-live="polite">
     <button id="details-close" type="button" class="close" aria-label="Close details">×</button>
     <div id="details-body"></div>
   </aside>
+
+  <dialog id="tours" class="about">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2>Guided tours</h2>
+    <p class="dialog-lead">Each tour glides from stop to stop along the chart, with a short caption at each one.</p>
+    <div id="tour-list" class="tour-list"></div>
+  </dialog>
+
+  <dialog id="rows" class="about">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2>Rows</h2>
+    <p class="dialog-lead">Choose which rows the chart shows. Your choice is saved on this device.</p>
+    <div class="presets">
+      <button type="button" data-preset="all">All rows</button>
+      <button type="button" data-preset="bible">Bible &amp; church</button>
+      <button type="button" data-preset="empires">Bible &amp; empires</button>
+    </div>
+    <div id="row-list" class="row-list"></div>
+  </dialog>
 
   <dialog id="about" class="about">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
@@ -74,6 +116,7 @@
       <li>Drag or scroll sideways to travel through time. Pinch, Ctrl/⌘ + scroll, or the − / + buttons zoom. More names appear as you zoom in.</li>
       <li>Tap any bar or dot for details, Scripture references, and what else was happening at that moment. Thin lines link it to those other people and events on the chart.</li>
       <li>Some items are also tied to something centuries away, such as Ishmael and the rise of Islam. A purple dashed line and “Connected across time” in the details show these.</li>
+      <li>The strip along the bottom shows the whole timeline; drag it or tap it to travel. <b>Tours</b> walks you through a story stop by stop, and <b>Rows</b> hides rows you don’t need.</li>
       <li>A <span class="legend-disputed">dashed outline</span> and the mark <b>‡</b> flag dates that scholars dispute; the details explain the main views.</li>
     </ul>
     <h3>How the dates were chosen</h3>

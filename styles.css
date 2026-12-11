@@ -1,4 +1,5 @@
 :root {
+  --ov-h: 36px;
   --bg: #ffffff;
   --surface: #f4f4f6;
   --ink: #1d1d1f;
@@ -40,7 +41,13 @@ h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; whi
 h1 span { color: var(--ink-faint); font-weight: 500; }
 .subtitle { margin: 1px 0 0; color: var(--ink-soft); font-size: 12.5px; }
 .masthead .short { display: none; }
-.controls { display: flex; align-items: center; gap: 8px; }
+.controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.title-block { flex: 1 1 180px; min-width: 0; }
+.subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.pill { position: relative; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pill svg { width: 15px; height: 15px; }
+.pill.on { background: #fdeee6; color: var(--accent); }
 .controls input[type=search], .controls select {
   height: 34px;
   padding: 0 14px;
@@ -247,7 +254,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   position: fixed;
   right: 0;
   top: var(--head-h, 56px);
-  bottom: 0;
+  bottom: var(--ov-h);
   z-index: 20;
   width: 360px;
   overflow: auto;
@@ -327,6 +334,84 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .details .photo img { opacity: 1; }
 }
+/* ── Overview strip ── */
+.overview {
+  position: relative;
+  flex: none;
+  height: var(--ov-h);
+  margin: 0;
+  border-top: 1px solid var(--line);
+  background: #fafafb;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+}
+.overview:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.ov-eras, .ov-ticks, .ov-marks { position: absolute; left: 16px; right: 16px; }
+.ov-eras { top: 7px; height: 4px; }
+.ov-eras span { position: absolute; top: 0; height: 4px; border-radius: 2px; opacity: .55; }
+.ov-ticks { top: 14px; height: 16px; }
+.ov-ticks span { position: absolute; transform: translateX(-50%); font-size: 10.5px; color: var(--ink-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ov-ticks span.today { left: auto; right: 0; transform: none; }
+.ov-marks { top: 4px; height: 10px; }
+.ov-marks i { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border: 2px solid #fff; border-radius: 50%; background: var(--accent); }
+.ov-marks i.tie { background: #7c3aed; }
+.ov-window {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: rgba(29, 29, 31, .06);
+  cursor: grab;
+  transform: translateX(-2px);
+}
+.overview.dragging .ov-window { cursor: grabbing; background: rgba(29, 29, 31, .1); }
+
+/* ── Tour card ── */
+.tour {
+  position: fixed;
+  left: 16px;
+  bottom: calc(var(--ov-h) + 14px);
+  z-index: 15;
+  width: min(420px, calc(100vw - 32px));
+  padding: 14px 16px 12px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--line), 0 16px 40px rgba(0, 0, 0, .16);
+  animation: sheet-in .25s ease-out;
+}
+.tour-step { margin: 0; padding-right: 30px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.tour-title { margin: 4px 0 2px; padding-right: 24px; font-size: 16px; line-height: 1.25; }
+.tour-caption { margin: 0 0 10px; color: #3a3a40; line-height: 1.45; }
+.tour-nav { display: flex; align-items: center; gap: 8px; }
+.tour-btn, .tour-more { height: 34px; border: 0; border-radius: 17px; background: var(--surface); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.tour-btn { padding: 0 10px; }
+.tour-btn svg { width: 16px; height: 16px; }
+.tour-btn:disabled { opacity: .4; cursor: default; }
+.tour-btn.primary { margin-left: auto; padding: 0 12px 0 16px; background: var(--ink); color: #fff; }
+.tour-more { display: none; padding: 0 14px; }
+.tour .close { top: 10px; right: 10px; width: 28px; height: 28px; }
+
+/* ── Tours and Rows dialogs ── */
+.dialog-lead { margin: 6px 0 14px; }
+.tour-list { display: grid; gap: 8px; }
+.tour-list button { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--surface); text-align: left; cursor: pointer; }
+.tour-list b { font-size: 15px; }
+.tour-list small { color: var(--ink-soft); font-size: 13px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.presets button { height: 32px; padding: 0 14px; border: 0; border-radius: 16px; background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; }
+.row-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 12px; }
+.row-list label { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 8px; cursor: pointer; }
+.row-list input { width: 17px; height: 17px; margin: 0; accent-color: var(--ink); }
+.row-list svg { width: 15px; height: 15px; color: var(--c); flex: none; }
+@media (hover: hover) {
+  .tour-list button:hover, .presets button:hover, .tour-btn:not(.primary):not(:disabled):hover, .tour-more:hover { background: #ebebef; }
+  .row-list label:hover { background: var(--surface); }
+}
+.lane.off { display: none; }
+
 .legend-disputed { padding: 0 5px; border: 1px dashed var(--accent); border-radius: 4px; }
 .noscript { padding: 20px; }
 
@@ -335,7 +420,15 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   .subtitle { display: none; }
   .masthead .long { display: none; }
   .masthead .short { display: inline; }
-  .controls { width: 100%; gap: 6px; }
+  .controls { order: 3; width: 100%; gap: 6px; margin-left: 0; }
+  .actions { gap: 6px; }
+  .pill { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .pill span { display: none; }
+  .pill.on::after { content: ""; position: absolute; width: 7px; height: 7px; margin: -22px -22px 0 0; border-radius: 50%; background: var(--accent); }
+  .ov-ticks span.minor { display: none; }
+  .tour { left: 8px; right: 8px; width: auto; bottom: calc(var(--ov-h) + 8px); }
+  .tour-more { display: inline-flex; }
+  .touring .lanes { padding-bottom: 40vh; }
   .search { flex: 1 1 auto; min-width: 0; }
   .search input { width: 100%; }
   .search-results { position: fixed; left: 10px; right: 10px; top: auto; width: auto; max-width: none; }

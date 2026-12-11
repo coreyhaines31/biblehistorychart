@@ -12,6 +12,9 @@
   const PAD = 30, MAX_PPY = 60, ROW_H = 30, LANE_HEAD = 28, MAX_ROWS = window.innerWidth <= 700 ? 3 : 4, RULER_H = 50;
   const RANK_PPY = { 2: 0.9, 3: 3 }; // pixels per year at which rank 2 and 3 items appear
 
+  let hiddenLanes = new Set();
+  try { hiddenLanes = new Set(JSON.parse(localStorage.getItem("hiddenLanes") || "[]")); } catch {}
+  const saveLanes = () => { try { localStorage.setItem("hiddenLanes", JSON.stringify([...hiddenLanes])); } catch {} };
   let ppy = 1;           // pixels per year
   let selected = null;
   let related = new Set(); // what happened at the same time as the selected item
@@ -128,7 +131,7 @@
     const rank = maxRank();
     layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id))));
     lanesEl.innerHTML = LANES.map((lane, i) =>
-      `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
+      `<section class="lane${hiddenLanes.has(lane.id) ? " off" : ""}" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
     erasEl.innerHTML = ERAS.map((e) => {
       const w = (e.end - e.start) * ppy;
       const text = w > textW(e.title, "600 12px Inter, -apple-system, 'Segoe UI', sans-serif") + 18 ? esc(e.title) : "";
@@ -141,6 +144,7 @@
     placeSyncLine();
     renderTicks();
     drawLinks();
+    updateOverview();
   }
 
   /* Curved lines from the selected item to what happened at the same time. Each line ends
@@ -150,7 +154,7 @@
     const base = lanesEl.getBoundingClientRect();
     const anchor = (id) => {
       const el = lanesEl.querySelector(`[data-id="${id}"]`);
-      if (!el) return null;
+      if (!el || !el.offsetParent) return null;
       const r = (el.querySelector(".dot") || el.querySelector(".label")).getBoundingClientRect();
       const dot = el.classList.contains("point");
       return [(dot ? r.left + r.width / 2 : r.left - 4) - base.left, r.top + r.height / 2 - base.top];
@@ -210,6 +214,7 @@
     for (const el of lanes) if (el.offsetTop + el.offsetHeight > top) { anchor = { el, off: el.offsetTop - scroller.scrollTop }; break; }
     let changed = false;
     layout.forEach((placed, i) => {
+      if (lanes[i].classList.contains("off")) return;
       const h = laneHeight(i);
       const cur = lanes[i].offsetHeight;
       if (h > cur || (shrink && h < cur)) { lanes[i].style.height = `${h}px`; changed = true; }
@@ -344,7 +349,7 @@
   let tickFrame = 0, settle = 0;
   scroller.addEventListener("scroll", () => {
     cancelAnimationFrame(tickFrame);
-    tickFrame = requestAnimationFrame(() => { renderTicks(); fitLanes(false); stickLabels(); drawLinks(); });
+    tickFrame = requestAnimationFrame(() => { renderTicks(); fitLanes(false); stickLabels(); drawLinks(); updateOverview(); });
     clearTimeout(settle);
     settle = setTimeout(() => fitLanes(true), 250);
   });
@@ -409,7 +414,12 @@
     document.body.classList.add("details-open");
   }
 
-  function select(id, { center = false, smooth = false } = {}) {
+  function hidePanel() {
+    details.hidden = true;
+    document.body.classList.remove("details-open");
+  }
+
+  function select(id, { center = false, smooth = false, panel = true } = {}) {
     const it = ITEM_BY_ID[id];
     if (!it) return;
     selected = id;
@@ -419,7 +429,9 @@
     // Whole empires and eras overlap almost everything, so a line to them says little.
     linked = new Set(others.filter((o) => isSpecific(o, it)).map((o) => o.id));
     history.replaceState(null, "", `#${id}`);
-    showDetails(it, others);
+    if (hiddenLanes.delete(it.lane)) { saveLanes(); updateRowsBtn(); }
+    if (panel) showDetails(it, others);
+    else hidePanel();
     if (!center) {
       render();
       if (window.innerWidth <= 700) {
@@ -450,8 +462,7 @@
   }
 
   function closeDetails() {
-    details.hidden = true;
-    document.body.classList.remove("details-open");
+    hidePanel();
     selected = null;
     related = new Set();
     linked = new Set();
@@ -533,6 +544,110 @@
   };
 
   $("#about-btn").onclick = () => $("#about").showModal();
+
+  /* ── Overview strip: the whole timeline, with a box for what is on screen ── */
+  const ov = $("#overview"), ovWin = ov.querySelector(".ov-window"), ovMarks = ov.querySelector(".ov-marks");
+  const pct = (y) => `${(((y - RANGE.start) / SPAN) * 100).toFixed(3)}%`;
+  ov.querySelector(".ov-eras").innerHTML = ERAS.map((e) => `<span style="left:${pct(e.start)};width:${(((e.end - e.start) / SPAN) * 100).toFixed(3)}%;background:${e.color}"></span>`).join("");
+  ov.querySelector(".ov-ticks").innerHTML = [-4000, -3000, -2000, -1000, 1, 1000]
+    .map((y) => `<span class="${y % 2000 ? "minor" : ""}" style="left:${pct(y)}">${y === 1 ? "BC | AD" : fmtYear(y)}</span>`).join("") +
+    `<span class="today">Today</span>`;
+  function updateOverview() {
+    const a = clamp(yearAt(scroller.scrollLeft), RANGE.start, RANGE.end), b = clamp(yearAt(scroller.scrollLeft + scroller.clientWidth), RANGE.start, RANGE.end);
+    ovWin.style.left = `calc(16px + (100% - 32px) * ${((a - RANGE.start) / SPAN).toFixed(5)})`;
+    ovWin.style.width = `max(6px, calc((100% - 32px) * ${((b - a) / SPAN).toFixed(5)}))`;
+    ov.setAttribute("aria-valuenow", Math.round((a + b) / 2));
+    ov.setAttribute("aria-valuetext", `${fmtYear(a)} to ${fmtYear(b)}`);
+    const key = selected ? selected + [...tied].join() : "";
+    if (ovMarks.dataset.key === key) return;
+    ovMarks.dataset.key = key;
+    ovMarks.innerHTML = selected ? [selected, ...tied].map((id, i) => `<i class="${i ? "tie" : ""}" style="left:${pct(ITEM_BY_ID[id].start)}" title="${esc(ITEM_BY_ID[id].title)}"></i>`).join("") : "";
+  }
+  let ovDrag = null;
+  const ovYear = (e) => { const r = ov.getBoundingClientRect(); return RANGE.start + clamp((e.clientX - r.left - 16) / (r.width - 32), 0, 1) * SPAN; };
+  const ovGo = (year) => { scroller.scrollLeft = x(year) - scroller.clientWidth / 2; };
+  ov.addEventListener("pointerdown", (e) => {
+    const r = ovWin.getBoundingClientRect(), mid = yearAt(scroller.scrollLeft + scroller.clientWidth / 2);
+    ovDrag = { off: e.clientX >= r.left - 4 && e.clientX <= r.right + 4 ? ovYear(e) - mid : 0 };
+    ov.setPointerCapture(e.pointerId);
+    ov.classList.add("dragging");
+    ovGo(ovYear(e) - ovDrag.off);
+    e.preventDefault();
+  });
+  ov.addEventListener("pointermove", (e) => { if (ovDrag) ovGo(ovYear(e) - ovDrag.off); });
+  const ovEnd = () => { ovDrag = null; ov.classList.remove("dragging"); };
+  ov.addEventListener("pointerup", ovEnd);
+  ov.addEventListener("pointercancel", ovEnd);
+  ov.addEventListener("keydown", (e) => {
+    const step = (scroller.clientWidth / 2) * (e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0);
+    if (step) { scroller.scrollBy({ left: step, behavior: "smooth" }); e.preventDefault(); }
+  });
+
+  /* ── Rows: choose which lanes the chart shows ── */
+  const PRESETS = {
+    all: [],
+    bible: LANES.map((l) => l.id).filter((id) => !["events", "people", "books", "israel", "judah", "neighbors", "church"].includes(id)),
+    empires: LANES.map((l) => l.id).filter((id) => !["events", "people", "books", "israel", "judah", "neighbors", "egypt", "assyria", "babylon", "persia", "greece", "rome", "church"].includes(id)),
+  };
+  const rowsBtn = $("#rows-btn"), rowList = $("#row-list");
+  function updateRowsBtn() {
+    rowsBtn.querySelector("span").textContent = hiddenLanes.size ? `Rows · ${LANES.length - hiddenLanes.size}` : "Rows";
+    rowsBtn.classList.toggle("on", hiddenLanes.size > 0);
+  }
+  function drawRowList() {
+    rowList.innerHTML = LANES.map((l) => `<label style="--c:${l.color}"><input type="checkbox" value="${l.id}" ${hiddenLanes.has(l.id) ? "" : "checked"}>${icon(LANE_ICON[l.id])}<span>${esc(l.name)}</span></label>`).join("");
+  }
+  function applyLanes() { saveLanes(); updateRowsBtn(); drawRowList(); render(); }
+  rowList.addEventListener("change", (e) => {
+    if (e.target.checked) hiddenLanes.delete(e.target.value); else hiddenLanes.add(e.target.value);
+    saveLanes(); updateRowsBtn(); render();
+  });
+  $("#rows").querySelector(".presets").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-preset]")?.dataset.preset;
+    if (p) { hiddenLanes = new Set(PRESETS[p]); applyLanes(); }
+  });
+  rowsBtn.insertAdjacentHTML("afterbegin", icon("layers"));
+  rowsBtn.onclick = () => { drawRowList(); $("#rows").showModal(); };
+  updateRowsBtn();
+
+  /* ── Guided tours ── */
+  const tourEl = $("#tour");
+  let tour = null;
+  $("#tours-btn").insertAdjacentHTML("afterbegin", icon("play"));
+  $("#tour-prev").innerHTML = icon("chevron-left");
+  $("#tour-next").innerHTML = `<span>Next</span>${icon("chevron-right")}`;
+  $("#tour-list").innerHTML = TOURS.map((t) => `<button type="button" data-tour="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.blurb)}</small></button>`).join("");
+  $("#tour-list").addEventListener("click", (e) => {
+    const t = TOURS.find((t) => t.id === e.target.closest("[data-tour]")?.dataset.tour);
+    if (!t) return;
+    $("#tours").close();
+    tour = { t, i: 0 };
+    showStop();
+  });
+  $("#tours-btn").onclick = () => $("#tours").showModal();
+  function showStop() {
+    const { t, i } = tour, [id, caption] = t.stops[i], it = ITEM_BY_ID[id];
+    tourEl.querySelector(".tour-step").textContent = `${t.title} · ${i + 1} of ${t.stops.length}`;
+    tourEl.querySelector(".tour-title").textContent = `${it.title}, ${fmtRange(it)}`;
+    tourEl.querySelector(".tour-caption").textContent = caption;
+    $("#tour-prev").disabled = i === 0;
+    $("#tour-next").querySelector("span").textContent = i === t.stops.length - 1 ? "Finish" : "Next";
+    tourEl.hidden = false;
+    document.body.classList.add("touring");
+    // On phones the caption card takes the place of the details sheet.
+    select(id, { center: true, smooth: true, panel: window.innerWidth > 700 });
+  }
+  function endTour() { tour = null; tourEl.hidden = true; document.body.classList.remove("touring"); }
+  $("#tour-prev").onclick = () => { if (tour.i > 0) { tour.i--; showStop(); } };
+  $("#tour-next").onclick = () => { if (tour.i < tour.t.stops.length - 1) { tour.i++; showStop(); } else endTour(); };
+  $("#tour-more").onclick = () => select(tour.t.stops[tour.i][0]);
+  $("#tour-close").onclick = endTour;
+  document.addEventListener("keydown", (e) => {
+    if (!tour || document.querySelector("dialog[open]") || e.target.matches("input")) return;
+    if (e.key === "Escape" && details.hidden) endTour();
+    else if (e.key === "ArrowRight" && e.target !== scroller) $("#tour-next").click();
+    else if (e.key === "ArrowLeft" && e.target !== scroller) $("#tour-prev").click();
+  });
 
   // The details panel sits just under the header, whose height changes as it wraps.
   const placeDetails = () => document.documentElement.style.setProperty("--head-h", `${$(".masthead").offsetHeight}px`);
