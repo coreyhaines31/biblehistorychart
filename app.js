@@ -137,14 +137,14 @@
     const rank = maxRank();
     layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id) || kin.has(it.id))));
     lanesEl.innerHTML = LANES.map((lane, i) =>
-      `<section class="lane${hiddenLanes.has(lane.id) ? " off" : ""}" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
+      `<section class="lane${hiddenLanes.has(lane.id) ? " off" : ""}" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div></section>`).join("");
     erasEl.innerHTML = ERAS.map((e) => {
       const w = (e.end - e.start) * ppy;
       const text = w > textW(e.title, "600 12px Inter, -apple-system, 'Segoe UI', sans-serif") + 18 ? esc(e.title) : "";
       return `<div class="era" data-era="${esc(e.title)}" title="${esc(e.title)}: ${fmtYear(e.start)} – ${fmtYear(e.end)}" style="left:${x(e.start)}px;width:${Math.max(w - 2, 1)}px;border-bottom:3px solid ${e.color}"><span>${text}</span></div>`;
     }).join("");
     stickyEras = ERAS.map((e, i) => ({ left: x(e.start), el: erasEl.children[i].firstChild, room: (e.end - e.start) * ppy - textW(e.title, "600 12px Inter, -apple-system, 'Segoe UI', sans-serif") - 20 }));
-    stickyBars = layout.flat().filter((p) => p.side === "inside").map((p) => ({ ...p, el: lanesEl.querySelector(`[data-id="${p.it.id}"] .label`), room: p.w - textW(label(p.it)) - 14 }));
+    drawItems();
     fitLanes(true);
     stickLabels();
     placeSyncLine();
@@ -152,6 +152,25 @@
     drawLinks();
     updateOverview();
   }
+
+  /* Only items within a screen's width of the view are in the page, so redraws stay cheap at any
+   * zoom; scrolling near the edge of that stretch draws the next one. The selected item and the
+   * items it links to are always drawn, so their lines have both ends. */
+  let drawn = { lo: 0, hi: 0 };
+  function drawItems() {
+    const vw = scroller.clientWidth, lo = scroller.scrollLeft - vw, hi = scroller.scrollLeft + 2 * vw;
+    drawn = { lo, hi };
+    const keep = (id) => id === selected || related.has(id) || tied.has(id) || kin.has(id);
+    const focused = document.activeElement?.closest?.(".item")?.dataset.id;
+    [...lanesEl.children].forEach((sec, i) => {
+      sec.innerHTML = sec.firstElementChild.outerHTML + layout[i].filter((p) => (p.to >= lo && p.from <= hi) || keep(p.it.id)).map(itemHTML).join("");
+    });
+    stickyBars = layout.flat().filter((p) => p.side === "inside")
+      .map((p) => ({ ...p, el: lanesEl.querySelector(`[data-id="${p.it.id}"] .label`), room: p.w - textW(label(p.it)) - 14 }))
+      .filter((b) => b.el);
+    if (focused) lanesEl.querySelector(`[data-id="${focused}"]`)?.focus({ preventScroll: true });
+  }
+  const nearEdge = () => { const vw = scroller.clientWidth, l = scroller.scrollLeft; return l - drawn.lo < vw / 2 || drawn.hi - l - vw < vw / 2; };
 
   /* Curved lines from the selected item to what happened at the same time. Each line ends
    * where the other item's name starts, so it follows labels that stick to the left edge. */
@@ -297,8 +316,9 @@
       zoomNext = null;
       const year = yearAt(scroller.scrollLeft + a);
       ppy = p;
-      render();
+      track.style.width = `${trackWidth()}px`;
       scroller.scrollLeft = x(year) - a;
+      render();
       zoomRange.value = toSlider(ppy);
     });
   }
@@ -367,7 +387,7 @@
   scroller.addEventListener("scroll", () => {
     if (gliding) return; // each glide frame already redraws everything
     cancelAnimationFrame(tickFrame);
-    tickFrame = requestAnimationFrame(() => { renderTicks(); fitLanes(false); stickLabels(); drawLinks(); updateOverview(); });
+    tickFrame = requestAnimationFrame(() => { if (nearEdge()) drawItems(); renderTicks(); fitLanes(false); stickLabels(); drawLinks(); updateOverview(); });
     clearTimeout(settle);
     settle = setTimeout(() => fitLanes(true), 250);
   });
@@ -515,8 +535,9 @@
     if (smooth) return glide(target, it.start, at, finish);
     ppy = target;
     zoomRange.value = toSlider(ppy);
-    render();
+    track.style.width = `${trackWidth()}px`;
     scroller.scrollLeft = x(it.start) - at;
+    render();
     finish();
   }
 
