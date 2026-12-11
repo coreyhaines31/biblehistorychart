@@ -136,8 +136,16 @@
     track.style.width = `${trackWidth()}px`;
     const rank = maxRank();
     layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id) || kin.has(it.id))));
-    lanesEl.innerHTML = LANES.map((lane, i) =>
-      `<section class="lane${hiddenLanes.has(lane.id) ? " off" : ""}" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div></section>`).join("");
+    lanesEl.innerHTML = LANES.map((lane, i) => {
+      if (!hiddenLanes.has(lane.id)) return `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}<button type="button" class="lane-hide" data-hide="${lane.id}" title="Hide this row" aria-label="Hide the ${esc(lane.name)} row">${icon("eye-off")}</button></div></section>`;
+      // A run of hidden rows shrinks to one thin strip in its place, with a chip to bring each back.
+      if (i && hiddenLanes.has(LANES[i - 1].id)) return `<section class="lane off" hidden></section>`;
+      let j = i;
+      while (j < LANES.length && hiddenLanes.has(LANES[j].id)) j++;
+      const chips = LANES.slice(i, j).map((l) => `<button type="button" class="lane-show" data-show="${l.id}" style="--c:${l.color}" title="Show this row" aria-label="Show the ${esc(l.name)} row">${icon("plus")}${esc(l.name)}</button>`).join("");
+      const all = hiddenLanes.size > 1 && i === LANES.findIndex((l) => hiddenLanes.has(l.id)) ? `<button type="button" class="lane-show all" data-show="*">Show all rows</button>` : "";
+      return `<section class="lane off" aria-label="Hidden rows"><div class="lane-shelf">${chips}${all}</div></section>`;
+    }).join("");
     erasEl.innerHTML = ERAS.map((e) => {
       const w = (e.end - e.start) * ppy;
       const text = w > textW(e.title, "600 12px Inter, -apple-system, 'Segoe UI', sans-serif") + 18 ? esc(e.title) : "";
@@ -163,6 +171,7 @@
     const keep = (id) => id === selected || related.has(id) || tied.has(id) || kin.has(id);
     const focused = document.activeElement?.closest?.(".item")?.dataset.id;
     [...lanesEl.children].forEach((sec, i) => {
+      if (sec.classList.contains("off")) return;
       sec.innerHTML = sec.firstElementChild.outerHTML + layout[i].filter((p) => (p.to >= lo && p.from <= hi) || keep(p.it.id)).map(itemHTML).join("");
     });
     stickyBars = layout.flat().filter((p) => p.side === "inside")
@@ -553,6 +562,17 @@
   }
 
   lanesEl.addEventListener("click", (e) => {
+    const hide = e.target.closest("[data-hide]")?.dataset.hide, show = e.target.closest("[data-show]")?.dataset.show;
+    if (hide || show) {
+      if (hide) hiddenLanes.add(hide);
+      else if (show === "*") hiddenLanes.clear();
+      else hiddenLanes.delete(show);
+      saveLanes(); updateRowsBtn(); render();
+      // Keep keyboard users on the strip or row they just changed.
+      const id = hide || (show === "*" ? LANES[0].id : show);
+      if (e.detail === 0) lanesEl.querySelector(hide ? `[data-show="${id}"]` : `[data-hide="${id}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     const btn = e.target.closest(".item");
     if (!btn) return;
     const focused = document.activeElement === btn;

@@ -193,6 +193,35 @@ h1 .logo { display: block; width: auto; height: 38px; margin: -9px 0 -9px -9px; 
   background: linear-gradient(90deg, #fff 80%, rgba(255, 255, 255, 0));
 }
 .lane-head svg { width: 15px; height: 15px; color: var(--c); flex: none; }
+/* Hide button beside each row name: faint until the row name is hovered or focused. */
+.lane-hide {
+  display: grid; place-items: center; width: 24px; height: 24px; margin-left: -2px; padding: 0;
+  border: 0; border-radius: 12px; background: none; color: var(--ink-faint); cursor: pointer;
+  opacity: .55;
+}
+.lane-hide svg { width: 14px; height: 14px; color: currentColor; }
+.lane-hide:focus-visible { outline: 2px solid var(--accent); opacity: 1; }
+@media (hover: hover) {
+  .lane-hide { opacity: 0; transition: opacity .12s; }
+  .lane-head:hover .lane-hide, .lane-hide:focus-visible { opacity: 1; }
+  .lane-hide:hover { background: var(--surface); color: var(--ink); }
+}
+/* Hidden rows: each run collapses to one thin strip of chips that bring a row back. */
+.lane.off { border-bottom-style: dashed; border-bottom-color: var(--line); }
+.lane.off[hidden] { display: none; }
+.lane-shelf {
+  position: sticky; left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  width: max-content; max-width: min(100vw, 900px); padding: 5px 16px;
+}
+.lane-show {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px 0 7px;
+  border: 1px dashed #d4d4da; border-radius: 12px; background: #fff;
+  color: var(--ink-soft); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+}
+.lane-show svg { width: 13px; height: 13px; color: var(--c); }
+.lane-show.all { padding: 0 10px; border-style: solid; border-color: transparent; background: var(--surface); }
+.lane-show:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (hover: hover) { .lane-show:hover { border-style: solid; border-color: var(--c, var(--line)); color: var(--ink); } .lane-show.all:hover { background: #ebebef; } }
 
 .item {
   position: absolute;
@@ -448,7 +477,6 @@ h1 .logo { display: block; width: auto; height: 38px; margin: -9px 0 -9px -9px; 
   .tour-list button:hover, .presets button:hover, .tour-btn:not(.primary):not(:disabled):hover, .tour-more:hover { background: #ebebef; }
   .row-list label:hover { background: var(--surface); }
 }
-.lane.off { display: none; }
 /* Keep the tour card clear of the details panel on narrow desktops. */
 @media (min-width: 701px) { .details-open .tour { width: min(420px, calc(100vw - 360px - 32px)); } }
 
@@ -479,6 +507,7 @@ h1 .logo { display: block; width: auto; height: 38px; margin: -9px 0 -9px -9px; 
   .zoom button { width: 32px; height: 32px; }
   .about-btn { width: 38px; padding: 0; font-weight: 700; }
   .lane-head { padding-left: 10px; }
+  .lane-shelf { padding: 5px 10px; max-width: 100vw; }
   /* Room to scroll the chosen item above the details sheet. */
   .details-open .lanes { padding-bottom: 60vh; }
   .details {
