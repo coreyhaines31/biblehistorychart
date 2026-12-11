@@ -1,5 +1,6 @@
 :root {
   --ov-h: 36px;
+  --ov-safe: calc(var(--ov-h) + env(safe-area-inset-bottom, 0px));
   --bg: #ffffff;
   --surface: #f4f4f6;
   --ink: #1d1d1f;
@@ -103,6 +104,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   cursor: grab;
   outline: none;
 }
+.scroller:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 .scroller.dragging { cursor: grabbing; user-select: none; }
 .track { position: relative; min-height: 100%; }
 
@@ -256,7 +258,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   position: fixed;
   right: 0;
   top: var(--head-h, 56px);
-  bottom: var(--ov-h);
+  bottom: var(--ov-safe);
   z-index: 20;
   width: 360px;
   overflow: auto;
@@ -359,7 +361,8 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .overview {
   position: relative;
   flex: none;
-  height: var(--ov-h);
+  height: var(--ov-safe);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   margin: 0;
   border-top: 1px solid var(--line);
   background: #fafafb;
@@ -395,7 +398,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .tour {
   position: fixed;
   left: 16px;
-  bottom: calc(var(--ov-h) + 14px);
+  bottom: calc(var(--ov-safe) + 14px);
   z-index: 15;
   width: min(420px, calc(100vw - 32px));
   padding: 14px 16px 12px;
@@ -433,6 +436,8 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   .row-list label:hover { background: var(--surface); }
 }
 .lane.off { display: none; }
+/* Keep the tour card clear of the details panel on narrow desktops. */
+@media (min-width: 701px) { .details-open .tour { width: min(420px, calc(100vw - 360px - 32px)); } }
 
 .legend-disputed { padding: 0 5px; border: 1px dashed var(--accent); border-radius: 4px; }
 .noscript { padding: 20px; }
@@ -448,7 +453,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   .pill span { display: none; }
   .pill.on::after { content: ""; position: absolute; width: 7px; height: 7px; margin: -22px -22px 0 0; border-radius: 50%; background: var(--accent); }
   .ov-ticks span.minor { display: none; }
-  .tour { left: 8px; right: 8px; width: auto; bottom: calc(var(--ov-h) + 8px); }
+  .tour { left: 8px; right: 8px; width: auto; bottom: calc(var(--ov-safe) + 8px); }
   .tour-more { display: inline-flex; }
   .touring .lanes { padding-bottom: 40vh; }
   .search { flex: 1 1 auto; min-width: 0; }

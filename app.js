@@ -68,7 +68,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   // Years: negative = BC, positive = AD (there is no year 0).
-  const fmtYear = (y) => (y < 0 ? `${-Math.round(y)} BC` : `AD ${Math.max(1, Math.round(y))}`);
+  const fmtYear = (y) => (y < 0 ? `${Math.max(1, -Math.round(y))} BC` : `AD ${Math.max(1, Math.round(y))}`);
   function fmtRange(it) {
     const c = it.approx ? "c. " : "";
     if (it.ongoing) return `${c}${fmtYear(it.start)} – today`;
@@ -166,7 +166,7 @@
       return [(dot ? r.left + r.width / 2 : r.left - 4) - base.left, r.top + r.height / 2 - base.top];
     };
     const from = anchor(selected);
-    if (!from) return;
+    if (!from) { linksEl.innerHTML = ""; delete linksEl.dataset.for; return; }
     const ends = [...[...linked].filter((id) => !tied.has(id) && !kin.has(id)).map((id) => [id, anchor(id), ""]),
       ...[...kin].map((id) => [id, anchor(id), "kin"]), ...[...tied].map((id) => [id, anchor(id), "tie"])]
       .filter(([, p]) => p);
@@ -283,14 +283,24 @@
   }
   const glideZoom = (next) => { const at = scroller.clientWidth / 2; glide(next, yearAt(scroller.scrollLeft + at), at); };
 
+  /* Wheel, pinch, and slider input can arrive many times a frame; apply only the latest once per frame. */
+  let zoomReq = 0, zoomNext = null;
+  const curPpy = () => zoomNext?.ppy ?? ppy;
   function setZoom(next, anchor = scroller.clientWidth / 2) {
     cancelAnimationFrame(anim);
     gliding = false;
-    const year = yearAt(scroller.scrollLeft + anchor);
-    ppy = clamp(next, minPpy(), MAX_PPY);
-    render();
-    scroller.scrollLeft = x(year) - anchor;
-    zoomRange.value = toSlider(ppy);
+    zoomNext = { ppy: clamp(next, minPpy(), MAX_PPY), anchor };
+    if (zoomReq) return;
+    zoomReq = requestAnimationFrame(() => {
+      const { ppy: p, anchor: a } = zoomNext;
+      zoomReq = 0;
+      zoomNext = null;
+      const year = yearAt(scroller.scrollLeft + a);
+      ppy = p;
+      render();
+      scroller.scrollLeft = x(year) - a;
+      zoomRange.value = toSlider(ppy);
+    });
   }
   function showRange(start, end) {
     glide((scroller.clientWidth - PAD * 2) / ((end - start) * 1.15), (start + end) / 2, scroller.clientWidth / 2);
@@ -303,7 +313,7 @@
   scroller.addEventListener("wheel", (e) => {
     if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
-    setZoom(ppy * Math.exp(-e.deltaY * 0.01), e.clientX - scroller.getBoundingClientRect().left);
+    setZoom(curPpy() * Math.exp(-e.deltaY * 0.01), e.clientX - scroller.getBoundingClientRect().left);
   }, { passive: false });
 
   // Two-finger pinch on touch screens.
@@ -355,6 +365,7 @@
 
   let tickFrame = 0, settle = 0;
   scroller.addEventListener("scroll", () => {
+    if (gliding) return; // each glide frame already redraws everything
     cancelAnimationFrame(tickFrame);
     tickFrame = requestAnimationFrame(() => { renderTicks(); fitLanes(false); stickLabels(); drawLinks(); updateOverview(); });
     clearTimeout(settle);
@@ -467,6 +478,8 @@
   function select(id, { center = false, smooth = false, panel = true } = {}) {
     const it = ITEM_BY_ID[id];
     if (!it) return;
+    cancelAnimationFrame(anim);
+    gliding = false;
     selected = id;
     tied = new Set((TIES_BY[id] || []).map((t) => t.id));
     kin = new Set([...(PARENTS[id] || []), ...(CHILDREN[id] || [])].map((r) => r.id));
@@ -475,7 +488,7 @@
     // Whole empires and eras overlap almost everything, so a line to them says little.
     linked = new Set(others.filter((o) => isSpecific(o, it)).map((o) => o.id));
     history.replaceState(null, "", `#${id}`);
-    if (hiddenLanes.delete(it.lane)) { saveLanes(); updateRowsBtn(); }
+    if (hiddenLanes.delete(it.lane)) updateRowsBtn();
     if (panel) showDetails(it, others);
     else hidePanel();
     if (!center) {
@@ -520,7 +533,10 @@
 
   lanesEl.addEventListener("click", (e) => {
     const btn = e.target.closest(".item");
-    if (btn) select(btn.dataset.id);
+    if (!btn) return;
+    const focused = document.activeElement === btn;
+    select(btn.dataset.id);
+    if (focused) lanesEl.querySelector(`[data-id="${btn.dataset.id}"]`)?.focus({ preventScroll: true });
   });
   erasEl.addEventListener("click", (e) => {
     const era = ERAS.find((r) => r.title === e.target.closest(".era")?.dataset.era);
@@ -535,7 +551,6 @@
   detailsBody.addEventListener("pointerover", (e) => { const b = e.target.closest("[data-goto]"); if (b) hot(b.dataset.goto, true); });
   detailsBody.addEventListener("pointerout", (e) => { const b = e.target.closest("[data-goto]"); if (b) hot(b.dataset.goto, false); });
   $("#details-close").onclick = closeDetails;
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !details.hidden && !$("#about").open) closeDetails(); });
 
   /* ── Search and era jump ── */
   const search = $("#search"), results = $("#search-results");
@@ -556,8 +571,10 @@
     hits = matches(search.value);
     active = 0;
     results.hidden = !search.value.trim();
+    search.setAttribute("aria-expanded", !results.hidden);
+    if (hits.length) search.setAttribute("aria-activedescendant", "hit-0"); else search.removeAttribute("aria-activedescendant");
     results.innerHTML = hits.length
-      ? hits.map((it, i) => `<li role="option" data-id="${it.id}" aria-selected="${i === active}"><b>${esc(it.title)}</b><small>${esc(LANE_BY_ID[it.lane].name)} · ${fmtRange(it)}</small></li>`).join("")
+      ? hits.map((it, i) => `<li role="option" id="hit-${i}" data-id="${it.id}" aria-selected="${i === active}"><b>${esc(it.title)}</b><small>${esc(LANE_BY_ID[it.lane].name)} · ${fmtRange(it)}</small></li>`).join("")
       : `<li class="empty">No matches</li>`;
   }
   function choose(id) {
@@ -569,14 +586,15 @@
   }
   search.addEventListener("input", showResults);
   search.addEventListener("focus", () => { if (search.value) showResults(); });
-  search.addEventListener("blur", () => setTimeout(() => { results.hidden = true; }, 150));
+  search.addEventListener("blur", () => setTimeout(() => { results.hidden = true; search.setAttribute("aria-expanded", "false"); }, 150));
   search.addEventListener("keydown", (e) => {
     if (e.key === "Enter") choose(hits[active]?.id);
-    else if (e.key === "Escape") { search.value = ""; results.hidden = true; }
+    else if (e.key === "Escape") { search.value = ""; results.hidden = true; search.setAttribute("aria-expanded", "false"); }
     else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       active = clamp(active + (e.key === "ArrowDown" ? 1 : -1), 0, hits.length - 1);
       [...results.children].forEach((li, i) => li.setAttribute("aria-selected", i === active));
+      search.setAttribute("aria-activedescendant", `hit-${active}`);
     }
   });
   results.addEventListener("pointerdown", (e) => { e.preventDefault(); choose(e.target.closest("[data-id]")?.dataset.id); });
@@ -593,7 +611,10 @@
   $("#about-btn").onclick = () => $("#about").showModal();
 
   /* ── Overview strip: the whole timeline, with a box for what is on screen ── */
-  const ov = $("#overview"), ovWin = ov.querySelector(".ov-window"), ovMarks = ov.querySelector(".ov-marks");
+  const ov = $("#overview");
+  ov.setAttribute("aria-valuemin", RANGE.start);
+  ov.setAttribute("aria-valuemax", RANGE.end);
+  const ovWin = ov.querySelector(".ov-window"), ovMarks = ov.querySelector(".ov-marks");
   const pct = (y) => `${(((y - RANGE.start) / SPAN) * 100).toFixed(3)}%`;
   ov.querySelector(".ov-eras").innerHTML = ERAS.map((e) => `<span style="left:${pct(e.start)};width:${(((e.end - e.start) / SPAN) * 100).toFixed(3)}%;background:${e.color}"></span>`).join("");
   ov.querySelector(".ov-ticks").innerHTML = [-4000, -3000, -2000, -1000, 1, 1000]
@@ -689,11 +710,16 @@
   $("#tour-next").onclick = () => { if (tour.i < tour.t.stops.length - 1) { tour.i++; showStop(); } else endTour(); };
   $("#tour-more").onclick = () => select(tour.t.stops[tour.i][0]);
   $("#tour-close").onclick = endTour;
+  // Escape closes the details panel first, then the tour. Arrows step the tour unless a control uses them.
   document.addEventListener("keydown", (e) => {
-    if (!tour || document.querySelector("dialog[open]") || e.target.matches("input")) return;
-    if (e.key === "Escape" && details.hidden) endTour();
-    else if (e.key === "ArrowRight" && e.target !== scroller) $("#tour-next").click();
-    else if (e.key === "ArrowLeft" && e.target !== scroller) $("#tour-prev").click();
+    if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
+    if (e.key === "Escape") {
+      if (e.target === search) return;
+      if (!details.hidden) closeDetails();
+      else if (tour) endTour();
+    } else if (tour && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.target.closest("input, select, #scroller, #overview")) {
+      $(e.key === "ArrowRight" ? "#tour-next" : "#tour-prev").click();
+    }
   });
 
   // The details panel sits just under the header, whose height changes as it wraps.
@@ -707,10 +733,10 @@
   render();
   zoomRange.value = toSlider(ppy);
   const hash = decodeURIComponent(location.hash.slice(1));
-  if (ITEM_BY_ID[hash]) select(hash, { center: true });
+  if (Object.hasOwn(ITEM_BY_ID, hash)) select(hash, { center: true });
   window.addEventListener("hashchange", () => {
     const id = decodeURIComponent(location.hash.slice(1));
-    if (ITEM_BY_ID[id] && id !== selected) select(id, { center: true });
+    if (Object.hasOwn(ITEM_BY_ID, id) && id !== selected) select(id, { center: true });
   });
   document.fonts?.ready.then(() => { widths.clear(); render(); placeDetails(); });
 })();

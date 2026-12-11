@@ -30,7 +30,7 @@
     <nav class="controls" aria-label="Chart controls">
       <div class="search">
         <label class="visually-hidden" for="search">Find a person or event</label>
-        <input id="search" type="search" placeholder="Find a person or event…" autocomplete="off" role="combobox" aria-controls="search-results" aria-autocomplete="list">
+        <input id="search" type="search" placeholder="Find a person or event…" autocomplete="off" role="combobox" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list">
         <ul id="search-results" class="search-results" role="listbox" hidden></ul>
       </div>
       <label class="era-jump">
@@ -64,7 +64,7 @@
     </div>
   </main>
 
-  <div id="overview" class="overview" role="slider" tabindex="0" aria-label="Overview of the whole timeline. Drag or tap to travel." aria-valuemin="-4250" aria-valuemax="2030">
+  <div id="overview" class="overview" role="slider" tabindex="0" aria-label="Overview of the whole timeline. Drag or tap to travel." >
     <div class="ov-eras"></div>
     <div class="ov-ticks"></div>
     <div class="ov-marks"></div>
@@ -83,7 +83,7 @@
     <button type="button" id="tour-close" class="close" aria-label="End tour">×</button>
   </section>
 
-  <aside id="details" class="details" hidden aria-live="polite">
+  <aside id="details" class="details" hidden aria-label="Details">
     <button id="details-close" type="button" class="close" aria-label="Close details">×</button>
     <div id="details-body"></div>
   </aside>

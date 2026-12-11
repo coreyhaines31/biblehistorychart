@@ -264,7 +264,7 @@ nk("elah", "Elah", -886, -885, 3, ["1 Kings 16:8–14"], "Murdered while drunk."
 nk("zimri", "Zimri", -885, null, 3, ["1 Kings 16:9–20"], "Reigns seven days.");
 nk("omri", "Omri", -885, -874, 3, ["1 Kings 16:16–28"], "Founds Samaria; Assyrian records call Israel “the house of Omri”.");
 nk("ahab", "Ahab", -874, -853, 2, ["1 Kings 16:29–22:40"], "With Jezebel promotes Baal worship; opposed by Elijah. Fights Assyria at Qarqar.");
-nk("ahaziah-i", "Ahaziah (Israel)", -853, -852, 3, ["1 Kings 22:51–2 Kings 1:18"], "Son of Ahab.");
+nk("ahaziah-i", "Ahaziah (Israel)", -853, -852, 3, ["1 Kings 22:51–2 Kings 1:18"], "Son of Ahab and Jezebel. After a fall he sends to ask Baal-zebub whether he will recover, and dies as Elijah foretold.");
 nk("joram-i", "Joram (Israel)", -852, -841, 3, ["2 Kings 3", "2 Kings 9:14–26"], "Killed by Jehu.");
 nk("jehu", "Jehu", -841, -814, 2, ["2 Kings 9–10"], "Wipes out Ahab’s house; shown bowing to Shalmaneser III on the Black Obelisk.");
 nk("jehoahaz-i", "Jehoahaz (Israel)", -814, -798, 3, ["2 Kings 13:1–9"], "Oppressed by Aram.");
