@@ -154,7 +154,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .sync-line { border-left: 1.5px solid var(--accent); opacity: .75; }
 .hover-line { border-left: 1px dashed #c9c9cf; }
 
-.lane { position: relative; border-bottom: 1px solid var(--line-faint); overflow: clip; }
+.lane { position: relative; z-index: 1; border-bottom: 1px solid var(--line-faint); overflow: clip; }
 .lane-head {
   position: sticky;
   left: 0;
@@ -170,7 +170,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   color: #55555b;
   background: linear-gradient(90deg, #fff 80%, rgba(255, 255, 255, 0));
 }
-.lane-head::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+.lane-head svg { width: 15px; height: 15px; color: var(--c); flex: none; }
 
 .item {
   position: absolute;
@@ -197,30 +197,48 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .item.bar .label.inside { left: 8px; right: 6px; overflow: hidden; text-overflow: ellipsis; }
 .item.bar .label.outside { left: calc(100% + 6px); }
 .item.bar .label.before { right: calc(100% + 6px); }
-.item.point { width: 12px; }
-.item.point::before {
-  content: "";
+.item.point { width: 18px; }
+.item.point .dot {
   position: absolute;
-  left: 1px;
-  top: 7px;
-  width: 10px;
-  height: 10px;
+  left: 0;
+  top: 3px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
   background: var(--c);
+  color: #fff;
 }
-.item.point .label { left: 19px; }
-.item.point .label.before { left: auto; right: 19px; }
+.item.point .dot svg { width: 11px; height: 11px; stroke-width: 2.4; }
+.item.point .label { left: 24px; }
+.item.point .label.before { left: auto; right: 24px; }
 /* Disputed dates: a dashed edge in the lane's color. */
 .item.disputed.bar .body { border: 1px dashed color-mix(in srgb, var(--c) 60%, #fff); }
-.item.disputed.point::before { outline: 1.5px dashed color-mix(in srgb, var(--c) 70%, #fff); outline-offset: 2px; }
+.item.disputed.point .dot { outline: 1.5px dashed color-mix(in srgb, var(--c) 70%, #fff); outline-offset: 2px; }
 @media (hover: hover) {
   .item:hover .body { background: color-mix(in srgb, var(--c) 26%, #fff); }
   .item:hover .label.outside, .item:hover .label.before, .item.point:hover .label { text-decoration: underline; text-underline-offset: 3px; }
 }
 .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .item.selected .body { box-shadow: 0 0 0 2px var(--c); }
-.item.selected.point::before { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
+.item.selected.point .dot { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
 .item.selected .label.outside, .item.selected .label.before, .item.point.selected .label { color: color-mix(in srgb, var(--c) 70%, black); }
+.item.related .body { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent); }
+.item.related.point .dot { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+.item.hot .body { box-shadow: inset 0 0 0 2px var(--accent); }
+.item.hot.point .dot { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
+
+/* Lines from the selected item to what happened at the same time. */
+.links { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.links path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; opacity: .5; transition: opacity .15s, stroke-width .15s; }
+.links circle { fill: var(--accent); opacity: .7; }
+.links .hot { opacity: 1; stroke-width: 2.2; }
+.links.draw path { stroke-dasharray: 1; animation: draw-link .6s cubic-bezier(.3, .7, .3, 1) both; }
+.links.draw circle { animation: fade-in .3s .45s both; }
+@keyframes draw-link { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
+.item.point .dot, .item.bar .body { transition: box-shadow .2s; }
 
 /* ── Details panel ── */
 .details {
@@ -236,10 +254,20 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
   border-left: 1px solid var(--line);
   box-shadow: -12px 0 32px rgba(0, 0, 0, .06);
 }
+.details .lane-name svg { width: 13px; height: 13px; margin: 0 5px -2px 0; }
 .details .lane-name { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .details h2 { margin: 3px 0 2px; padding-right: 30px; font-size: 22px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }
 .details .date { margin: 0 0 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .details p { margin: 0 0 12px; line-height: 1.5; }
+.details .photo { margin: 2px 0 14px; }
+.details .photo > a { display: block; overflow: hidden; border-radius: 12px; background: var(--surface); }
+.details .photo img { display: block; width: 100%; height: 210px; object-fit: contain; opacity: 0; transition: opacity .35s; }
+.details .photo img.loaded { opacity: 1; }
+.details .photo figcaption { margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--ink-soft); }
+.details .photo figcaption small { display: block; font-size: 11.5px; color: var(--ink-faint); }
+.details .photo figcaption small a { color: inherit; }
+.details.enter { animation: panel-in .25s ease-out; }
+@keyframes panel-in { from { opacity: 0; transform: translateX(16px); } }
 .details .refs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .details .refs a {
   padding: 4px 11px;
@@ -290,6 +318,10 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .about h3 { margin: 18px 0 4px; font-size: 14px; }
 .about li, .about p { line-height: 1.55; color: #3a3a40; }
 .about .close { top: 16px; right: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .details .photo img { opacity: 1; }
+}
 .legend-disputed { padding: 0 5px; border: 1px dashed var(--accent); border-radius: 4px; }
 .noscript { padding: 20px; }
 
@@ -319,4 +351,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
     border-radius: 16px 16px 0 0;
     box-shadow: 0 -8px 32px rgba(0, 0, 0, .14);
   }
+  .details.enter { animation-name: sheet-in; }
+  .details .photo img { height: 150px; }
 }
+@keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }

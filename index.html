@@ -45,6 +45,7 @@
       <div id="grid" class="grid" aria-hidden="true"></div>
       <div id="sync-line" class="sync-line" hidden></div>
       <div id="hover-line" class="hover-line" hidden><span></span></div>
+      <svg id="links" class="links" aria-hidden="true"></svg>
       <div id="lanes" class="lanes"></div>
     </div>
   </main>
@@ -61,7 +62,7 @@
     <h3>Using it</h3>
     <ul>
       <li>Drag or scroll sideways to travel through time. Pinch, Ctrl/⌘ + scroll, or the − / + buttons zoom. More names appear as you zoom in.</li>
-      <li>Tap any bar or dot for details, Scripture references, and what else was happening at that moment.</li>
+      <li>Tap any bar or dot for details, Scripture references, and what else was happening at that moment. Thin lines link it to those other people and events on the chart.</li>
       <li>A <span class="legend-disputed">dashed outline</span> and the mark <b>‡</b> flag dates that scholars dispute; the details explain the main views.</li>
     </ul>
     <h3>How the dates were chosen</h3>
@@ -74,10 +75,12 @@
     </ul>
     <h3>Sources and license</h3>
     <p>Historical dates and facts are public knowledge; Scripture links open the public-domain King James Version (Apocrypha links open the RSV). No accounts, tracking, or fees. The visual design borrows from the public-domain 1871 chart.</p>
+    <p>Pictures come from <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>: Gustave Doré’s public-domain Bible engravings (1866) and photographs of artifacts and sites. Each is public domain or under the Creative Commons license named in its credit, which links to its source. Icons are from <a href="https://lucide.dev/" target="_blank" rel="noopener">Lucide</a> (ISC license).</p>
   </dialog>
 
   <noscript><p class="noscript">This timeline needs JavaScript to draw the chart.</p></noscript>
   <script src="data.js"></script>
+  <script src="media.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

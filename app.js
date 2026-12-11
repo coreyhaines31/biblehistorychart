@@ -3,7 +3,7 @@
   const scroller = $("#scroller"), track = $("#track"), lanesEl = $("#lanes");
   const ticksEl = $("#ticks"), erasEl = $("#eras"), gridEl = $("#grid");
   const syncLine = $("#sync-line"), hoverLine = $("#hover-line");
-  const details = $("#details"), detailsBody = $("#details-body");
+  const details = $("#details"), detailsBody = $("#details-body"), linksEl = $("#links");
   const zoomRange = $("#zoom-range");
 
   const LANE_BY_ID = Object.fromEntries(LANES.map((l) => [l.id, l]));
@@ -14,6 +14,30 @@
 
   let ppy = 1;           // pixels per year
   let selected = null;
+  let related = new Set(); // what happened at the same time as the selected item
+  let linked = new Set();  // the specific people and events among them, which get a line on the chart
+  let gliding = false;
+
+  const LANE_ICON = {
+    events: "book-open", people: "users", israel: "tent", judah: "crown", neighbors: "amphora", egypt: "pyramid",
+    assyria: "swords", babylon: "castle", persia: "gem", greece: "landmark", rome: "shield", religion: "sparkles",
+    europe: "mountain-snow", africa: "sun", southasia: "flower-2", eastasia: "mountain", americas: "wheat", oceania: "sailboat",
+  };
+  const POINT_ICON = {
+    creation: "sun", flood: "waves", babel: "castle", "call-abram": "footprints", covenant: "handshake", sodom: "flame",
+    "isaac-offered": "flame", "to-egypt": "footprints", exodus: "waves", sinai: "scroll-text", jericho: "castle",
+    "ark-taken": "swords", "saul-anointed": "droplets", "david-goliath": "swords", "jerusalem-taken": "castle",
+    "davidic-covenant": "handshake", division: "split", carmel: "flame", "samaria-falls": "swords", "hezekiah-siege": "shield",
+    "josiah-reform": "scroll-text", "deport-605": "footprints", "deport-597": "footprints", "jerusalem-falls": "flame",
+    "cyrus-decree": "scroll-text", "ezra-return": "footprints", walls: "hammer", "ot-closes": "book-open", desecration: "swords",
+    hanukkah: "flame", "herod-temple": "hammer", nativity: "star", baptism: "droplets", crucifixion: "cross", pentecost: "flame",
+    stephen: "cross", conversion: "sparkles", council: "users", "temple-destroyed": "flame", revelation: "scroll-text",
+    qarqar: "swords", carchemish: "swords", "nineveh-falls": "swords", pompey: "swords", "sack-410": "swords", fire: "flame",
+    "spain-711": "swords", "jerusalem-637": "swords", septuagint: "scroll-text", mishnah: "scroll-text", talmud: "scroll-text",
+    zero: "scroll-text", paper: "scroll-text", quran: "book-open", hijra: "footprints", milan: "church", nicaea: "church",
+    "state-church": "church", dome: "landmark",
+  };
+  const icon = (n) => (ICONS[n] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>` : "");
 
   const x = (y) => PAD + (y - RANGE.start) * ppy;
   const yearAt = (px) => RANGE.start + (px - PAD) / ppy;
@@ -54,17 +78,18 @@
     const rows = [], placed = [];
     const limit = trackWidth() - 4;
     const order = [...items].sort((a, b) => (a.id === selected ? 0 : a.rank) - (b.id === selected ? 0 : b.rank));
+    const keep = (it) => it.id === selected || related.has(it.id);
     for (const it of order) {
       const isBar = it.end != null;
-      const w = isBar ? Math.max((it.end - it.start) * ppy, 4) : 12;
-      const left = isBar ? x(it.start) : x(it.start) - 6;
+      const w = isBar ? Math.max((it.end - it.start) * ppy, 4) : 18;
+      const left = isBar ? x(it.start) : x(it.start) - 9;
       const lw = textW(label(it));
       let side = isBar && w >= lw + 12 ? "inside" : "outside";
-      let from = left, to = side === "inside" ? left + w : left + (isBar ? w + 4 : 21) + lw;
-      if (to > limit) { side = side === "inside" ? side : "before"; from = side === "before" ? left - (isBar ? 4 : 9) - lw : left; to = left + w; }
+      let from = left, to = side === "inside" ? left + w : left + (isBar ? w + 4 : 24) + lw;
+      if (to > limit) { side = side === "inside" ? side : "before"; from = side === "before" ? left - (isBar ? 4 : 8) - lw : left; to = left + w; }
       let row = rows.findIndex((spans) => spans.every(([a, b]) => to + 8 <= a || b + 8 <= from));
       if (row === -1) {
-        if (rows.length >= MAX_ROWS && it.rank > 1 && it.id !== selected) continue;
+        if (rows.length >= MAX_ROWS && it.rank > 1 && !keep(it)) continue;
         row = rows.push([]) - 1;
       }
       rows[row].push([from, to]);
@@ -75,10 +100,10 @@
 
   function itemHTML({ it, row, left, w, side }) {
     const isBar = it.end != null;
-    const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected"].filter(Boolean).join(" ");
+    const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected", linked.has(it.id) && "related"].filter(Boolean).join(" ");
     const tip = `${it.title}, ${fmtRange(it)}`;
     const style = `left:${left.toFixed(1)}px;top:${LANE_HEAD + row * ROW_H}px;${isBar ? `width:${w.toFixed(1)}px;` : ""}`;
-    return `<button type="button" class="${cls}" data-id="${it.id}" style="${style}" title="${esc(tip)}" aria-label="${esc(tip)}">${isBar ? '<span class="body"></span>' : ""}<span class="label ${side}">${esc(label(it))}</span></button>`;
+    return `<button type="button" class="${cls}" data-id="${it.id}" style="${style}" title="${esc(tip)}" aria-label="${esc(tip)}">${isBar ? '<span class="body"></span>' : `<span class="dot">${icon(POINT_ICON[it.id] || LANE_ICON[it.lane])}</span>`}<span class="label ${side}">${esc(label(it))}</span></button>`;
   }
 
   const byLane = Object.fromEntries(LANES.map((l) => [l.id, []]));
@@ -88,9 +113,9 @@
   function render() {
     track.style.width = `${trackWidth()}px`;
     const rank = maxRank();
-    layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected)));
+    layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id))));
     lanesEl.innerHTML = LANES.map((lane, i) =>
-      `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
+      `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
     erasEl.innerHTML = ERAS.map((e) => {
       const w = (e.end - e.start) * ppy;
       const text = w > textW(e.title, "600 12px Inter, -apple-system, 'Segoe UI', sans-serif") + 18 ? esc(e.title) : "";
@@ -102,6 +127,46 @@
     stickLabels();
     placeSyncLine();
     renderTicks();
+    drawLinks();
+  }
+
+  /* Curved lines from the selected item to what happened at the same time. Each line ends
+   * where the other item's name starts, so it follows labels that stick to the left edge. */
+  function drawLinks() {
+    if (!selected || gliding) { linksEl.innerHTML = ""; delete linksEl.dataset.for; return; }
+    const base = lanesEl.getBoundingClientRect();
+    const anchor = (id) => {
+      const el = lanesEl.querySelector(`[data-id="${id}"]`);
+      if (!el) return null;
+      const r = (el.querySelector(".dot") || el.querySelector(".label")).getBoundingClientRect();
+      const dot = el.classList.contains("point");
+      return [(dot ? r.left + r.width / 2 : r.left - 4) - base.left, r.top + r.height / 2 - base.top];
+    };
+    const from = anchor(selected);
+    if (!from) return;
+    const ends = [...linked].map((id) => [id, anchor(id)]).filter(([, p]) => p);
+    linksEl.style.top = `${lanesEl.offsetTop}px`;
+    linksEl.setAttribute("width", track.offsetWidth);
+    linksEl.setAttribute("height", lanesEl.offsetHeight);
+    const d = ([tx, ty]) => {
+      const my = (from[1] + ty) / 2;
+      return `M${from[0].toFixed(1)} ${from[1].toFixed(1)}C${from[0].toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${my.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+    };
+    // Same selection: move the existing lines so their draw-in animation isn't restarted.
+    if (linksEl.dataset.for === selected && linksEl.childElementCount === ends.length * 2) {
+      ends.forEach(([, p], i) => {
+        linksEl.children[2 * i].setAttribute("d", d(p));
+        linksEl.children[2 * i + 1].setAttribute("cx", p[0].toFixed(1));
+        linksEl.children[2 * i + 1].setAttribute("cy", p[1].toFixed(1));
+      });
+      return;
+    }
+    linksEl.dataset.for = selected;
+    linksEl.innerHTML = ends.map(([id, p]) =>
+      `<path data-to="${id}" pathLength="1" d="${d(p)}"/><circle data-to="${id}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join("");
+    linksEl.classList.remove("draw");
+    void linksEl.getBoundingClientRect();
+    linksEl.classList.add("draw");
   }
 
   /* A long bar that starts off the left edge keeps its name at the edge of the view. */
@@ -138,6 +203,7 @@
     if (!changed) return;
     if (anchor) scroller.scrollTop = anchor.el.offsetTop - anchor.off;
     gridEl.style.height = `${lanesEl.offsetHeight}px`;
+    drawLinks();
   }
 
   /* Ticks and grid lines are drawn only around the visible window. */
@@ -168,7 +234,32 @@
   const toSlider = (p) => Math.round((1000 * Math.log(p / minPpy())) / Math.log(MAX_PPY / minPpy())) || 0;
   const fromSlider = (v) => minPpy() * Math.pow(MAX_PPY / minPpy(), v / 1000);
 
+  /* Zoom and pan together over a moment, so the reader keeps their place. */
+  let anim = 0;
+  function glide(toPpy, toYear, at, done) {
+    cancelAnimationFrame(anim);
+    toPpy = clamp(toPpy, minPpy(), MAX_PPY);
+    const fromPpy = ppy, fromYear = yearAt(scroller.scrollLeft + at);
+    const T = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380, t0 = performance.now();
+    gliding = true;
+    const frame = (now) => {
+      const t = T ? Math.min(1, (now - t0) / T) : 1, e = 1 - Math.pow(1 - t, 3);
+      ppy = Math.exp(Math.log(fromPpy) + (Math.log(toPpy) - Math.log(fromPpy)) * e);
+      if (t === 1) gliding = false;
+      track.style.width = `${trackWidth()}px`;
+      scroller.scrollLeft = x(fromYear + (toYear - fromYear) * e) - at;
+      render();
+      zoomRange.value = toSlider(ppy);
+      if (t < 1) anim = requestAnimationFrame(frame);
+      else done?.();
+    };
+    anim = requestAnimationFrame(frame);
+  }
+  const glideZoom = (next) => { const at = scroller.clientWidth / 2; glide(next, yearAt(scroller.scrollLeft + at), at); };
+
   function setZoom(next, anchor = scroller.clientWidth / 2) {
+    cancelAnimationFrame(anim);
+    gliding = false;
     const year = yearAt(scroller.scrollLeft + anchor);
     ppy = clamp(next, minPpy(), MAX_PPY);
     render();
@@ -176,14 +267,11 @@
     zoomRange.value = toSlider(ppy);
   }
   function showRange(start, end) {
-    ppy = clamp((scroller.clientWidth - PAD * 2) / ((end - start) * 1.15), minPpy(), MAX_PPY);
-    render();
-    scroller.scrollLeft = x((start + end) / 2) - scroller.clientWidth / 2;
-    zoomRange.value = toSlider(ppy);
+    glide((scroller.clientWidth - PAD * 2) / ((end - start) * 1.15), (start + end) / 2, scroller.clientWidth / 2);
   }
 
-  $("#zoom-in").onclick = () => setZoom(ppy * 1.8);
-  $("#zoom-out").onclick = () => setZoom(ppy / 1.8);
+  $("#zoom-in").onclick = () => glideZoom(ppy * 1.8);
+  $("#zoom-out").onclick = () => glideZoom(ppy / 1.8);
   zoomRange.oninput = () => setZoom(fromSlider(+zoomRange.value));
 
   scroller.addEventListener("wheel", (e) => {
@@ -242,15 +330,15 @@
   let tickFrame = 0, settle = 0;
   scroller.addEventListener("scroll", () => {
     cancelAnimationFrame(tickFrame);
-    tickFrame = requestAnimationFrame(() => { renderTicks(); fitLanes(false); stickLabels(); });
+    tickFrame = requestAnimationFrame(() => { renderTicks(); fitLanes(false); stickLabels(); drawLinks(); });
     clearTimeout(settle);
     settle = setTimeout(() => fitLanes(true), 250);
   });
 
   scroller.addEventListener("keydown", (e) => {
     const page = scroller.clientWidth / 3;
-    if (e.key === "+" || e.key === "=") setZoom(ppy * 1.5);
-    else if (e.key === "-") setZoom(ppy / 1.5);
+    if (e.key === "+" || e.key === "=") glideZoom(ppy * 1.5);
+    else if (e.key === "-") glideZoom(ppy / 1.5);
     else if (e.key === "ArrowRight") scroller.scrollBy({ left: page, behavior: "smooth" });
     else if (e.key === "ArrowLeft") scroller.scrollBy({ left: -page, behavior: "smooth" });
     else if (e.key === "Home") scroller.scrollLeft = 0;
@@ -266,65 +354,90 @@
     return `<a href="https://www.biblegateway.com/passage/?search=${q}&amp;version=${apocrypha ? "RSV" : "KJV"}" target="_blank" rel="noopener">${esc(ref)}</a>`;
   }
 
+  /* Specific people and events first (they get a line on the chart), then the empires and
+   * peoples of the wider world at that moment, up to ten in all, in lane order. */
+  const isSpecific = (o, it) => duration(o) <= Math.max(120, duration(it) * 2);
   function contemporaries(it) {
-    const s = it.start, e = it.end ?? it.start;
-    return ITEMS
-      .filter((o) => o.lane !== it.lane && o.rank <= 2 && o.start <= e && (o.end ?? o.start) >= s)
-      .sort((a, b) => a.rank - b.rank || LANES.indexOf(LANE_BY_ID[a.lane]) - LANES.indexOf(LANE_BY_ID[b.lane]) || a.start - b.start)
-      .slice(0, 10)
-      .sort((a, b) => LANES.indexOf(LANE_BY_ID[a.lane]) - LANES.indexOf(LANE_BY_ID[b.lane]) || a.start - b.start);
+    const s = it.start, e = it.end ?? it.start, mid = (s + e) / 2;
+    const laneIdx = (o) => LANES.indexOf(LANE_BY_ID[o.lane]);
+    const all = ITEMS.filter((o) => o.lane !== it.lane && o.start <= e && (o.end ?? o.start) >= s);
+    const near = (o) => Math.abs((o.start + (o.end ?? o.start)) / 2 - mid);
+    const specific = all.filter((o) => isSpecific(o, it)).sort((a, b) => a.rank - b.rank || near(a) - near(b)).slice(0, 6);
+    const broad = all.filter((o) => o.rank <= 2 && !isSpecific(o, it)).sort((a, b) => a.rank - b.rank || laneIdx(a) - laneIdx(b)).slice(0, 10 - specific.length);
+    return [...specific, ...broad].sort((a, b) => laneIdx(a) - laneIdx(b) || a.start - b.start);
   }
 
-  function showDetails(it) {
+  function photoHTML(id) {
+    const p = PHOTOS[id];
+    if (!p) return "";
+    const credit = `${p.by === "Unknown" || p.cap.includes(p.by) ? "" : `${esc(p.by)} · `}${esc(p.lic)} · <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+    return `<figure class="photo"><a href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="${esc(p.cap)}" decoding="async" onload="this.classList.add('loaded')"></a><figcaption>${esc(p.cap)}<small>${credit}</small></figcaption></figure>`;
+  }
+
+  function showDetails(it, others) {
     const lane = LANE_BY_ID[it.lane];
     const d = duration(it);
-    const others = contemporaries(it);
     detailsBody.innerHTML = `
-      <p class="lane-name" style="color:color-mix(in srgb, ${lane.color} 55%, black)">${esc(lane.name)}</p>
+      <p class="lane-name" style="color:color-mix(in srgb, ${lane.color} 55%, black)">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</p>
       <h2>${esc(it.title)}</h2>
       <p class="date">${fmtRange(it)}${d > 1 ? ` · ${d} years` : ""}</p>
       <p>${esc(it.text)}</p>
+      ${photoHTML(it.id)}
       ${it.refs.length ? `<div class="refs" aria-label="Scripture">${it.refs.map(refLink).join("")}</div>` : ""}
       ${it.disputed ? `<div class="disputed-note"><b>‡ Date disputed.</b> ${esc(it.disputed)}</div>` : ""}
       ${others.length ? `<h3>At the same time</h3><ul>${others.map((o) =>
         `<li><button type="button" data-goto="${o.id}">${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small></li>`).join("")}</ul>` : ""}`;
+    if (details.hidden) { details.classList.remove("enter"); void details.offsetWidth; details.classList.add("enter"); }
     details.hidden = false;
     details.scrollTop = 0;
     document.body.classList.add("details-open");
   }
 
-  function select(id, { center = false } = {}) {
+  function select(id, { center = false, smooth = false } = {}) {
     const it = ITEM_BY_ID[id];
     if (!it) return;
     selected = id;
+    const others = contemporaries(it);
+    related = new Set(others.map((o) => o.id));
+    // Whole empires and eras overlap almost everything, so a line to them says little.
+    linked = new Set(others.filter((o) => isSpecific(o, it)).map((o) => o.id));
     history.replaceState(null, "", `#${id}`);
-    showDetails(it);
-    if (center) {
-      const need = it.rank > 1 ? RANK_PPY[it.rank] * 1.3 : ppy;
-      const span = (it.end ?? it.start) - it.start;
-      ppy = clamp(Math.max(need, span ? Math.min((scroller.clientWidth * 0.6) / span, MAX_PPY) : need, ppy), minPpy(), MAX_PPY);
-      zoomRange.value = toSlider(ppy);
+    showDetails(it, others);
+    if (!center) {
+      render();
+      if (window.innerWidth <= 700) {
+        const el = track.querySelector(`[data-id="${id}"]`);
+        const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        if (top > scroller.clientHeight * 0.4) scroller.scrollTop += top - RULER_H - 50;
+      }
+      return;
     }
-    render();
-    if (!center && window.innerWidth <= 700) {
-      const el = track.querySelector(`[data-id="${id}"]`);
-      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
-      if (top > scroller.clientHeight * 0.4) scroller.scrollTop += top - RULER_H - 50;
-    }
-    if (center) {
-      scroller.scrollLeft = x(it.start) - scroller.clientWidth * (window.innerWidth > 700 && it.end == null ? 0.35 : 0.25);
+    const need = it.rank > 1 ? RANK_PPY[it.rank] * 1.3 : ppy;
+    const span = (it.end ?? it.start) - it.start;
+    const target = clamp(Math.max(need, span ? Math.min((scroller.clientWidth * 0.6) / span, MAX_PPY) : need, ppy), minPpy(), MAX_PPY);
+    const at = scroller.clientWidth * (window.innerWidth > 700 && it.end == null ? 0.35 : 0.25);
+    // Bring the item's row just under the ruler, above the details sheet on phones.
+    const finish = () => {
       fitLanes(true);
       stickLabels();
-      // Bring the item's row just under the ruler, above the details sheet on phones.
       const el = track.querySelector(`[data-id="${id}"]`);
       if (el) scroller.scrollTop += el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - RULER_H - 50;
-    }
+      drawLinks();
+    };
+    if (smooth) return glide(target, it.start, at, finish);
+    ppy = target;
+    zoomRange.value = toSlider(ppy);
+    render();
+    scroller.scrollLeft = x(it.start) - at;
+    finish();
   }
 
   function closeDetails() {
     details.hidden = true;
     document.body.classList.remove("details-open");
     selected = null;
+    related = new Set();
+    linked = new Set();
     history.replaceState(null, "", location.pathname + location.search);
     render();
   }
@@ -339,8 +452,12 @@
   });
   detailsBody.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-goto]");
-    if (btn) select(btn.dataset.goto, { center: true });
+    if (btn) select(btn.dataset.goto, { center: true, smooth: true });
   });
+  // Pointing at a name in "At the same time" highlights its line and its mark on the chart.
+  const hot = (id, on) => track.querySelectorAll(`[data-to="${id}"], .item[data-id="${id}"]`).forEach((el) => el.classList.toggle("hot", on));
+  detailsBody.addEventListener("pointerover", (e) => { const b = e.target.closest("[data-goto]"); if (b) hot(b.dataset.goto, true); });
+  detailsBody.addEventListener("pointerout", (e) => { const b = e.target.closest("[data-goto]"); if (b) hot(b.dataset.goto, false); });
   $("#details-close").onclick = closeDetails;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !details.hidden && !$("#about").open) closeDetails(); });
 
@@ -372,7 +489,7 @@
     results.hidden = true;
     search.value = "";
     search.blur();
-    select(id, { center: true });
+    select(id, { center: true, smooth: true });
   }
   search.addEventListener("input", showResults);
   search.addEventListener("focus", () => { if (search.value) showResults(); });
@@ -391,7 +508,7 @@
   const eraSelect = $("#era-select");
   eraSelect.innerHTML += ERAS.map((e, i) => `<option value="${i}">${esc(e.title)}</option>`).join("");
   eraSelect.onchange = () => {
-    if (eraSelect.value === "all") setZoom(minPpy());
+    if (eraSelect.value === "all") glideZoom(minPpy());
     const era = ERAS[eraSelect.value];
     if (era) showRange(era.start, era.end);
     eraSelect.value = "";
