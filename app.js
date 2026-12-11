@@ -605,6 +605,7 @@
     search.blur();
     select(id, { center: true, smooth: true });
   }
+  $(".search-key").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K";
   search.addEventListener("input", showResults);
   search.addEventListener("focus", () => { if (search.value) showResults(); });
   search.addEventListener("blur", () => setTimeout(() => { results.hidden = true; search.setAttribute("aria-expanded", "false"); }, 150));
@@ -734,6 +735,14 @@
   // Escape closes the details panel first, then the tour. Arrows step the tour unless a control uses them.
   document.addEventListener("keydown", (e) => {
     if (e.defaultPrevented || document.querySelector("dialog[open]")) return;
+    // ⌘K / Ctrl+K from anywhere, or "/" when not typing, jumps to search.
+    const typing = e.target.closest("input, select, textarea, [contenteditable]");
+    if (((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") || (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey)) {
+      e.preventDefault();
+      search.focus();
+      search.select();
+      return;
+    }
     if (e.key === "Escape") {
       if (e.target === search) return;
       if (!details.hidden) closeDetails();

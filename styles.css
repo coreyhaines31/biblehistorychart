@@ -76,6 +76,17 @@ h1 .logo { display: block; width: auto; height: 38px; margin: -9px 0 -9px -9px; 
 .controls :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .search { position: relative; }
 .search input { width: 220px; }
+.search-key {
+  position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
+  min-width: 20px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--ink-faint); font: 500 11.5px/16px var(--sans); text-align: center;
+  pointer-events: none;
+}
+.search input:focus ~ .search-key, .search input:not(:placeholder-shown) ~ .search-key { display: none; }
+/* The hint needs a wider box; below 1200px that would wrap the header, so the
+   shortcut still works there but goes unadvertised. */
+@media (hover: hover) and (min-width: 1200px) { .controls .search input { width: 256px; padding-right: 52px; } }
+@media (hover: none), (max-width: 1199px) { .search-key { display: none; } }
 .search-results {
   position: absolute;
   left: 0;
