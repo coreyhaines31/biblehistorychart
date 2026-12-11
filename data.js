@@ -11,7 +11,7 @@ const RANGE = { start: -4250, end: NOW + 4 };
 
 const LANES = [
   { id: "events",  name: "Events of the Bible",  color: "#6b2417" },
-  { id: "people",  name: "Patriarchs, Prophets & Apostles", color: "#4a3b28" },
+  { id: "people",  name: "Patriarchs, Prophets, & Apostles", color: "#4a3b28" },
   { id: "books",   name: "When the Books Were Written", color: "#9a7b2f" },
   { id: "israel",  name: "Israel",               color: "#4f7d3f" },
   { id: "judah",   name: "Judah & the Jews",     color: "#7b5e2a" },
@@ -674,15 +674,15 @@ const bk = (id, title, s, e, rank, refs, text, note) => add("books", id, title, 
 bk("bk-torah", "Torah (Genesis–Deuteronomy)", -1446, -1406, 2, ["Deuteronomy 31:9–24", "Luke 24:44"], "The five books of Moses: creation, the patriarchs, the Exodus, and the Law.", "Jewish and Christian tradition credits Moses, writing in the wilderness. Most scholars see the Torah woven from older sources and completed in the Persian period, c. 500–400 BC.");
 bk("bk-history", "Joshua to Kings", -1380, -560, 3, ["2 Kings 25:27–30"], "Israel’s history from the conquest to the exile; Kings ends with Jehoiachin released in Babylon in 561 BC.", "Tradition names Joshua, Samuel, and Jeremiah as writers. Many scholars see one ‘Deuteronomistic History’ edited under Josiah and finished in the exile.");
 bk("bk-psalms", "Book of Psalms", -1010, -450, 3, ["Psalm 90", "Psalm 137"], "Israel’s hymnbook: 73 psalms bear David’s name, one Moses’, and some come from the exile.", "Individual psalms span about a thousand years; the book reached its final form after the exile.");
-bk("bk-wisdom", "Proverbs, Ecclesiastes & Song of Songs", -970, -931, 3, ["1 Kings 4:29–34", "Proverbs 25:1"], "Wisdom linked with Solomon; Hezekiah’s scribes add more proverbs about 700 BC.", "Many scholars date Ecclesiastes to the 3rd century BC and see Proverbs as collected over centuries.");
+bk("bk-wisdom", "Proverbs, Ecclesiastes, & Song of Songs", -970, -931, 3, ["1 Kings 4:29–34", "Proverbs 25:1"], "Wisdom linked with Solomon; Hezekiah’s scribes add more proverbs about 700 BC.", "Many scholars date Ecclesiastes to the 3rd century BC and see Proverbs as collected over centuries.");
 bk("bk-prophets", "Writing prophets", -790, -430, 3, ["Amos 1:1", "Malachi 1:1"], "From Amos and Hosea in the 8th century BC to Malachi; their words are written down by them or their disciples.", "Scholars often see later additions within the books, most famously in Isaiah.");
 bk("bk-isaiah", "Book of Isaiah", -740, -681, 2, ["Isaiah 1:1", "Isaiah 40:1", "Isaiah 44:28"], "The prophet’s visions from Uzziah to Hezekiah, including the Servant songs.", "Most scholars hold that chapters 40–55, which name Cyrus, were written by a prophet of the exile c. 540 BC, and 56–66 after the return.");
 bk("bk-daniel", "Book of Daniel", -536, null, 2, ["Daniel 1:21", "Daniel 11"], "Stories of Daniel at the courts of Babylon and Persia, and visions of kingdoms to come.", "Traditionally written by Daniel c. 536 BC. Most critical scholars date its final form to c. 165 BC, because chapter 11 describes Antiochus IV in close detail.");
-bk("bk-chronicles", "Chronicles, Ezra & Nehemiah", -450, -400, 3, ["2 Chronicles 36:22–23", "Ezra 1:1–3"], "Israel’s story retold for the returned exiles.", "Usually dated 450–350 BC; Jewish tradition credits Ezra.");
+bk("bk-chronicles", "Chronicles, Ezra, & Nehemiah", -450, -400, 3, ["2 Chronicles 36:22–23", "Ezra 1:1–3"], "Israel’s story retold for the returned exiles.", "Usually dated 450–350 BC; Jewish tradition credits Ezra.");
 bk("bk-james", "Letter of James", 48, null, 3, ["James 1:1"], "Often thought the earliest New Testament book, from Jesus’ brother in Jerusalem.", "Dated c. 45–62 if by James; some scholars place it late in the 1st century.");
 bk("bk-paul", "Paul’s letters", 49, 67, 2, ["Galatians 1:1", "2 Peter 3:15–16"], "Thirteen letters to churches and co-workers, the earliest writings of the New Testament.", "Seven letters are accepted by nearly all scholars as Paul’s; many doubt he wrote Ephesians, Colossians, 2 Thessalonians, and the letters to Timothy and Titus.");
 bk("bk-mark", "Gospel of Mark", 60, null, 2, ["Mark 1:1"], "By tradition Peter’s memories, written down by Mark in Rome.", "Tradition gives the 50s or 60s; most scholars date it c. 66–70, around the fall of the Temple.");
-bk("bk-matthew-luke", "Matthew, Luke & Acts", 62, 85, 3, ["Luke 1:1–4", "Acts 1:1"], "Two Gospels using Mark, and Luke’s sequel on the early church.", "Acts ends with Paul still in prison c. 62, which some take as its date; most scholars date Matthew and Luke–Acts c. 80–90.");
+bk("bk-matthew-luke", "Matthew, Luke, & Acts", 62, 85, 3, ["Luke 1:1–4", "Acts 1:1"], "Two Gospels using Mark, and Luke’s sequel on the early church.", "Acts ends with Paul still in prison c. 62, which some take as its date; most scholars date Matthew and Luke–Acts c. 80–90.");
 bk("bk-john", "Gospel of John", 90, null, 2, ["John 20:30–31", "John 21:24"], "The fourth Gospel, by tradition written at Ephesus by the beloved disciple.", "Most scholars date it c. 90–100.");
 bk("bk-masoretes", "Masoretic Text", 600, 1000, 3, [], "Jewish scribes in Tiberias add vowels and notes to the Hebrew Bible; the Aleppo Codex (c. 930) is the oldest complete copy.", "Dates of the Masoretes’ work are approximate.");
 
