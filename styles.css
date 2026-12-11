@@ -39,7 +39,9 @@ a { color: var(--accent); }
   border-bottom: 1px solid var(--line);
 }
 h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; }
-h1 span { color: var(--ink-faint); font-weight: 500; }
+/* The lockup file carries its own clear space (a quarter of its height); the
+   negative margins let that space overlap the header padding instead of adding to it. */
+h1 .logo { display: block; width: auto; height: 38px; margin: -9px 0 -9px -9px; }
 .subtitle { margin: 1px 0 0; color: var(--ink-soft); font-size: 12.5px; }
 .masthead .short { display: none; }
 .controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -445,6 +447,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 @media (max-width: 700px) {
   .masthead { gap: 8px; padding: 8px 10px; }
   .subtitle { display: none; }
+  h1 .logo { height: 34px; margin: -8px 0 -8px -8px; }
   .masthead .long { display: none; }
   .masthead .short { display: inline; }
   .controls { order: 3; width: 100%; gap: 6px; margin-left: 0; }
