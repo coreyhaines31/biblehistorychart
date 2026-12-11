@@ -325,6 +325,8 @@ h1 .logo { display: block; width: auto; height: 38px; margin: -9px 0 -9px -9px; 
 .details .photo figcaption small a { color: inherit; }
 .details.enter { animation: panel-in .25s ease-out; }
 @keyframes panel-in { from { opacity: 0; transform: translateX(16px); } }
+.details .read-more { margin: -4px 0 14px; font-weight: 600; }
+.details .read-more a { text-decoration: none; }
 .details .refs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .details .refs a {
   padding: 4px 11px;

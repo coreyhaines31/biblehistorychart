@@ -1,0 +1,336 @@
+#!/usr/bin/env node
+/*
+ * Writes the static article pages (people, eras, king lists, "the world when…")
+ * from the chart's own data (data.js, media.js) plus the hand-checked text in
+ * tools/content/*.json. Run from the repo root:  node tools/build-pages.js
+ * The output is committed, so the site itself still has no build step.
+ */
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.join(__dirname, "..");
+const SITE = "https://biblehistorychart.org";
+const sandbox = {};
+vm.createContext(sandbox);
+for (const f of ["data.js", "media.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8").replace(/^(const|let) /gm, "var "), sandbox);
+}
+const { ITEMS, LANES, ERAS, TIES, FAMILY, PHOTOS, NOTE } = sandbox;
+const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, "content", f), "utf8"));
+const TEXT = { ...read("people-1.json"), ...read("people-2.json"), ...read("people-3.json") };
+const ERA_TEXT = read("eras.json");
+const WORLD_TEXT = read("world.json");
+
+const BY = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
+const LANE = Object.fromEntries(LANES.map((l) => [l.id, l]));
+const overlaps = (o, s, e) => o.start <= e && (o.end ?? o.start) >= s;
+const span = (o) => (o.end ?? o.start) - o.start;
+
+/* ── Formatting (matches the chart) ── */
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const fmtYear = (y) => (y < 0 ? `${-y} BC` : `AD ${y}`);
+function fmtRange(it) {
+  const c = it.approx ? "c. " : "";
+  if (it.ongoing || (it.end != null && it.end >= 2026)) return `${c}${fmtYear(it.start)} – today`;
+  if (it.end == null) return c + fmtYear(it.start);
+  if (it.start < 0 && it.end < 0) return `${c}${-it.start}–${-it.end} BC`;
+  if (it.start > 0) return `${c}AD ${it.start}–${it.end}`;
+  return `${c}${fmtYear(it.start)} – ${fmtYear(it.end)}`;
+}
+const yearsBetween = (a, b) => Math.abs(b - a) - (Math.min(a, b) < 0 && Math.max(a, b) > 0 ? 1 : 0);
+const num = (n) => n.toLocaleString("en-US");
+const slugify = (s) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* ── What gets a page ── */
+const PEOPLE = Object.keys(TEXT);
+for (const id of PEOPLE) if (!BY[id]) throw new Error(`No chart item for ${id}`);
+const ERA_PAGES = ERAS.map((e, i) => ({ ...e, slug: slugify(e.title), i }));
+const WORLD = [
+  ["jesus-was-born", "Jesus was born", -5, -5, "nativity"],
+  ["jesus-was-crucified", "Jesus was crucified", 30, 30, "crucifixion"],
+  ["the-exodus", "Moses led the Exodus", -1446, -1446, "exodus"],
+  ["abraham-lived", "Abraham lived", -2166, -1991, "abraham"],
+  ["david-was-king", "David was king", -1010, -970, "david"],
+  ["solomon-built-the-temple", "Solomon built the Temple", -966, -959, "first-temple"],
+  ["jerusalem-fell-to-babylon", "Jerusalem fell to Babylon", -586, -586, "jerusalem-falls"],
+  ["the-jews-returned-from-exile", "the Jews returned from exile", -538, -515, "cyrus-decree"],
+  ["noahs-flood", "Noah’s flood happened", -2458, -2458, "flood"],
+  ["the-pyramids-were-built", "the pyramids were built", -2600, -2500, "giza"],
+].map(([slug, phrase, s, e, anchor]) => ({ slug, phrase, s, e, anchor }));
+const LISTS = {
+  "kings-of-judah": "Kings of Judah in Order",
+  "kings-of-israel": "Kings of Israel in Order",
+  "kings-of-israel-and-judah": "Kings of Israel and Judah Side by Side",
+  "prophets-timeline": "Timeline of the Prophets",
+};
+
+const URL = {};
+for (const id of PEOPLE) URL[id] = `/people/${id}/`;
+const eraUrl = (e) => `/eras/${e.slug}/`;
+const href = (id) => URL[id] || `/#${id}`;
+const eraOf = (y) => ERA_PAGES.find((e) => y >= e.start && y < e.end) || ERA_PAGES[ERA_PAGES.length - 1];
+
+const isKing = (i) => i.disputed === NOTE.thiele && !/^Kingdom of/.test(i.title);
+const JUDAH_KINGS = ITEMS.filter((i) => i.lane === "judah" && isKing(i));
+const ISRAEL_KINGS = ITEMS.filter((i) => i.lane === "israel" && isKing(i));
+const UNITED = ["saul", "david", "solomon"].map((id) => BY[id]);
+const PROPHETS = ["moses", "deborah", "samuel", "nathan", "elijah", "elisha", "jonah", "amos", "hosea", "isaiah", "micah",
+  "jeremiah", "ezekiel", "daniel", "haggai", "john-baptist"].map((id) => BY[id]);
+
+/* ── Shared pieces ── */
+const BIBLE_LANES = ["people", "israel", "judah", "events"];
+const EMPIRE_LANES = ["neighbors", "egypt", "assyria", "babylon", "persia", "greece", "rome"];
+const WORLD_LANES = ["europe", "africa", "southasia", "eastasia", "americas", "oceania", "religion", "church"];
+
+function refLink(ref) {
+  const q = encodeURIComponent(ref.replace(/–/g, "-"));
+  return `<a href="https://www.biblegateway.com/passage/?search=${q}&amp;version=${/Maccabees/.test(ref) ? "RSV" : "KJV"}" rel="noopener">${esc(ref)}</a>`;
+}
+const itemLink = (it) => `<a href="${href(it.id)}">${esc(it.title)}</a>`;
+const paras = (list) => list.map((p) => `<p>${esc(p)}</p>`).join("\n");
+
+function itemList(items) {
+  if (!items.length) return "";
+  return `<ul class="items">${items.map((o) =>
+    `<li><span class="sw" style="--c:${LANE[o.lane].color}"></span><span>${itemLink(o)} <span class="d">${esc(fmtRange(o))}</span>${o.text ? `<br><small>${esc(o.text)}</small>` : ""}</span></li>`).join("")}</ul>`;
+}
+
+/* A small static chart: one row per lane, bars placed by year within the window. */
+function miniChart(s, e, items, focusId) {
+  const pad = Math.max(10, Math.round((e - s) * 0.15));
+  const a = s - pad, b = e + pad, w = b - a;
+  const pct = (y) => `${(((Math.min(Math.max(y, a), b) - a) / w) * 100).toFixed(2)}%`;
+  const shown = (o) => o.end == null ? o.start >= a && o.start <= b : Math.min(o.end, b) - Math.max(o.start, a) >= w * 0.12;
+  const rows = LANES.map((l) => [l, items.filter((o) => o.lane === l.id && shown(o))]).filter(([, list]) => list.length);
+  const body = rows.map(([l, list]) => `<div class="mc-row"><div class="mc-lane">${esc(l.name)}</div><div class="mc-track">${list.slice(0, 4).map((o, k) => {
+    const end = o.end ?? o.start;
+    const left = pct(o.start), width = `max(6px, calc(${pct(end)} - ${left}))`;
+    return `<a class="mc-bar${o.id === focusId ? " focus" : ""}${o.end == null ? " pt" : ""}" href="${href(o.id)}" style="--c:${l.color};left:${left};width:${width};top:${k * 22}px" title="${esc(o.title)}: ${esc(fmtRange(o))}"><span>${esc(o.title)}</span></a>`;
+  }).join("")}</div></div>`).join("");
+  return `<figure class="mini-chart"><div class="mc-axis"><span>${fmtYear(a)}</span><span>${fmtYear(b)}</span></div>${body}<figcaption><a href="/#${focusId}">Open this moment on the full chart →</a></figcaption></figure>`;
+}
+const contemporaries = (s, e, lanes, skip, rank = 2) =>
+  ITEMS.filter((o) => o.id !== skip && lanes.includes(o.lane) && o.rank <= rank && overlaps(o, s, e))
+    .sort((x, y) => x.start - y.start);
+
+function photo(id) {
+  const p = PHOTOS[id];
+  if (!p) return "";
+  return `<figure class="photo"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy" decoding="async"><figcaption>${esc(p.cap)}<small>${esc(p.lic)} · <a href="${esc(p.page)}" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>`;
+}
+
+function page({ url, title, description, crumbs, main, schema = [] }) {
+  const ld = [{
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [["Bible History Chart", "/"], ...crumbs].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })),
+  }, ...schema];
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${SITE}${url}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${SITE}${url}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${SITE}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pages.css">
+  <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
+</head>
+<body>
+  <header class="top"><a href="/"><img src="/logo.svg" alt="Bible History Chart" width="228" height="38"></a><a class="open" href="/">Open the chart</a></header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Chart</a>${crumbs.map(([n, u], i) => i === crumbs.length - 1 ? ` › <span>${esc(n)}</span>` : ` › <a href="${u}">${esc(n)}</a>`).join("")}</nav>
+  <main>
+${main}
+  </main>
+  <p class="foot">Dates follow a conservative chronology; ‡ and the notes mark where scholars disagree. Scripture links open the King James Version. <a href="/">Bible History Chart</a> is free, with no accounts or ads.</p>
+</body>
+</html>
+`;
+}
+
+const article = (title, description, url) => ({
+  "@context": "https://schema.org", "@type": "Article", headline: title, description, url: SITE + url,
+  publisher: { "@type": "Organization", name: "Bible History Chart", url: SITE }, image: `${SITE}/og.png`,
+});
+
+/* ── People ── */
+const ANCHORS = ["abraham", "moses", "david", "jesus"];
+function personPage(id) {
+  const it = BY[id], t = TEXT[id], end = it.end ?? it.start, era = eraOf(it.start);
+  const url = URL[id], name = it.title;
+  const title = `${name}: When Did ${name.replace(/ \(.*\)$/, "")} Live? (${fmtRange(it)})`;
+  const description = t.lede.length > 158 ? t.lede.slice(0, 155).replace(/\s\S*$/, "") + "…" : t.lede;
+  const bible = contemporaries(it.start, end, BIBLE_LANES.filter((l) => l !== "events"), id, 3)
+    .filter((o) => !/^(Kingdom of|United Kingdom|Rule of)/.test(o.title));
+  const events = contemporaries(it.start, end, ["events"], id, 3);
+  const empires = contemporaries(it.start, end, EMPIRE_LANES, id);
+  const world = contemporaries(it.start, end, WORLD_LANES, id);
+  const parents = (FAMILY[id] || []).map(([p, note]) => BY[p] && `${itemLink(BY[p])}${note ? ` <small>(${esc(note)})</small>` : ""}`).filter(Boolean);
+  const children = Object.entries(FAMILY).filter(([, ps]) => ps.some(([p]) => p === id)).map(([c]) => BY[c] && itemLink(BY[c])).filter(Boolean);
+  const ties = TIES.filter((x) => x.a === id || x.b === id).map((x) => {
+    const o = BY[x.a === id ? x.b : x.a];
+    return o ? `<li>${itemLink(o)} <span class="d">${esc(fmtRange(o))}</span><br><small>${esc(x.note)}</small></li>` : "";
+  }).join("");
+  const rel = ANCHORS.filter((a) => a !== id).map((a) => {
+    const o = BY[a], n = yearsBetween(o.start, it.start);
+    if (n < 15) return `<li>${itemLink(o)} lived at about the same time.</li>`;
+    return `<li>About ${num(Math.round(n / 10) * 10)} years ${it.start > o.start ? "after" : "before"} ${itemLink(o)} <span class="d">(${esc(fmtRange(o))})</span></li>`;
+  }).join("");
+  const sec = (h, list) => list.length ? `<section><h2>${h}</h2>${itemList(list)}</section>` : "";
+  const main = `
+<article>
+  <p class="kicker">${esc(LANE[it.lane].name)} · <a href="${eraUrl(era)}">${esc(era.title)}</a></p>
+  <h1>${esc(name)}</h1>
+  <p class="dates">${esc(fmtRange(it))}${it.end != null ? ` · ${num(yearsBetween(it.start, it.end))} years` : ""}${it.disputed ? " ‡" : ""}</p>
+  <p class="lede">${esc(t.lede)}</p>
+  ${photo(id)}
+  ${paras(t.body)}
+  ${it.refs.length ? `<p class="refs"><b>Read it:</b> ${it.refs.map(refLink).join(" ")}</p>` : ""}
+  ${it.disputed ? `<aside class="note"><b>‡ How sure are these dates?</b> ${esc(it.disputed)}</aside>` : ""}
+  <section><h2>${esc(name)} on the timeline</h2>${miniChart(it.start, end, [it, ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), id)}</section>
+  ${sec("Kings, prophets, and leaders of the same time", bible)}
+  ${sec("Events of the Bible in these years", events)}
+  ${sec("The empires and neighbors around Israel", empires)}
+  ${sec("Elsewhere in the world", world)}
+  ${parents.length || children.length ? `<section><h2>Family line</h2><ul class="plain">${parents.length ? `<li>Parent: ${parents.join(", ")}</li>` : ""}${children.length ? `<li>Children on the chart: ${children.join(", ")}</li>` : ""}</ul></section>` : ""}
+  ${ties ? `<section><h2>Connected across time</h2><ul class="plain">${ties}</ul></section>` : ""}
+  ${rel ? `<section><h2>How long before or after…</h2><ul class="plain">${rel}</ul></section>` : ""}
+  <p class="cta"><a href="/#${id}">See ${esc(name)} on the full chart →</a></p>
+</article>`;
+  return page({ url, title, description, crumbs: [["People", "/people/"], [name, url]], main,
+    schema: [{ ...article(title, description, url), about: { "@type": "Person", name, description: it.text } }] });
+}
+
+/* ── Eras ── */
+function eraPage(e) {
+  const t = ERA_TEXT.eras[e.slug], url = eraUrl(e), end = Math.min(e.end, 2026);
+  const dates = `${fmtYear(e.start)} – ${e.end >= 2026 ? "today" : fmtYear(e.end)}`;
+  const title = `${e.title} Timeline (${dates}): Bible and World History`;
+  const inEra = (lanes, rank) => ITEMS.filter((o) => lanes.includes(o.lane) && o.rank <= rank && overlaps(o, e.start, end - 1) && o.start >= e.start - 60)
+    .sort((x, y) => x.start - y.start);
+  const people = PEOPLE.map((id) => BY[id]).filter((o) => o.start >= e.start && o.start < e.end);
+  const prev = ERA_PAGES[e.i - 1], next = ERA_PAGES[e.i + 1];
+  const main = `
+<article>
+  <p class="kicker">Era ${e.i + 1} of ${ERA_PAGES.length}</p>
+  <h1>${esc(e.title)}</h1>
+  <p class="dates">${esc(dates)}</p>
+  <p class="lede">${esc(t.lede)}</p>
+  ${paras(t.body)}
+  ${people.length ? `<section><h2>People of this era</h2><ul class="chips">${people.map((o) => `<li><a href="${href(o.id)}">${esc(o.title)}</a></li>`).join("")}</ul></section>` : ""}
+  <section><h2>Bible and Israel</h2>${itemList(inEra([...BIBLE_LANES, "books"], 2))}</section>
+  <section><h2>Empires and neighbors</h2>${itemList(inEra(EMPIRE_LANES, 2))}</section>
+  <section><h2>Elsewhere in the world</h2>${itemList(inEra(WORLD_LANES, 2))}</section>
+  <nav class="pager">${prev ? `<a href="${eraUrl(prev)}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="${eraUrl(next)}">${esc(next.title)} →</a>` : ""}</nav>
+  <p class="cta"><a href="/">Explore the ${esc(e.title)} on the full chart →</a></p>
+</article>`;
+  const description = t.lede.length > 158 ? t.lede.slice(0, 155).replace(/\s\S*$/, "") + "…" : t.lede;
+  return page({ url, title, description, crumbs: [["Eras", "/eras/"], [e.title, url]], main, schema: [article(title, description, url)] });
+}
+
+/* ── King and prophet lists ── */
+const kingRows = (list) => list.map((k, i) => `<tr><td>${i + 1}</td><td>${itemLink(k)}</td><td>${esc(fmtRange(k))}</td><td>${k.end != null ? yearsBetween(k.start, k.end) || "&lt;1" : "&lt;1"}</td><td>${k.refs.slice(0, 1).map(refLink).join("")}</td></tr>`).join("");
+const kingTable = (list) => `<table><thead><tr><th>#</th><th>Ruler</th><th>Reign</th><th>Years</th><th>Scripture</th></tr></thead><tbody>${kingRows(list)}</tbody></table>`;
+function listPage(slug) {
+  const t = ERA_TEXT.lists[slug], h1 = LISTS[slug], url = `/lists/${slug}/`;
+  let table;
+  if (slug === "kings-of-judah") table = `<h2>The united kingdom</h2>${kingTable(UNITED)}<h2>Kings of Judah</h2>${kingTable(JUDAH_KINGS)}`;
+  else if (slug === "kings-of-israel") table = `<h2>The united kingdom</h2>${kingTable(UNITED)}<h2>Kings of Israel (the northern kingdom)</h2>${kingTable(ISRAEL_KINGS)}`;
+  else if (slug === "prophets-timeline") table = `<table><thead><tr><th>Prophet</th><th>Active</th><th>Kings of the time</th><th>Scripture</th></tr></thead><tbody>${PROPHETS.map((p) => {
+    const kings = [...UNITED, ...JUDAH_KINGS, ...ISRAEL_KINGS, BY.herod].filter((k) => overlaps(k, p.start, p.end ?? p.start));
+    return `<tr><td>${itemLink(p)}</td><td>${esc(fmtRange(p))}</td><td>${kings.map(itemLink).join(", ") || "–"}</td><td>${p.refs.slice(0, 1).map(refLink).join("")}</td></tr>`;
+  }).join("")}</tbody></table>`;
+  else {
+    const years = [...new Set([...JUDAH_KINGS, ...ISRAEL_KINGS].map((k) => k.start))].sort((a, b) => a - b);
+    table = `<table class="side"><thead><tr><th>Year</th><th>Judah (south)</th><th>Israel (north)</th></tr></thead><tbody>${years.map((y) =>
+      `<tr><td>${fmtYear(y)}</td><td>${JUDAH_KINGS.filter((k) => k.start === y).map((k) => `${itemLink(k)} <span class="d">${esc(fmtRange(k))}</span>`).join("<br>")}</td><td>${ISRAEL_KINGS.filter((k) => k.start === y).map((k) => `${itemLink(k)} <span class="d">${esc(fmtRange(k))}</span>`).join("<br>")}</td></tr>`).join("")}</tbody></table>`;
+  }
+  const title = `${h1} (with Dates and Scripture) | Bible History Chart`;
+  const main = `
+<article>
+  <h1>${esc(h1)}</h1>
+  <p class="lede">${esc(t.lede)}</p>
+  ${paras(t.body)}
+  <aside class="note"><b>‡ About these dates:</b> ${esc(NOTE.thiele)}</aside>
+  <div class="table-wrap">${table}</div>
+  <p class="cta"><a href="/#southern">See the kings on the full chart →</a></p>
+</article>`;
+  return page({ url, title, description: t.lede.slice(0, 158), crumbs: [["Lists", "/lists/"], [h1, url]], main, schema: [article(h1, t.lede, url)] });
+}
+
+/* ── The world when… ── */
+function worldPage(w) {
+  const t = WORLD_TEXT[w.slug], url = `/world-when/${w.slug}/`, anchor = BY[w.anchor];
+  const q = `What was happening in the world when ${w.phrase}?`;
+  const items = ITEMS.filter((o) => o.lane !== "books" && o.id !== w.anchor && overlaps(o, w.s - 30, w.e + 30)).sort((x, y) => x.start - y.start);
+  const regions = LANES.filter((l) => l.id !== "books").map((l) => [l, items.filter((o) => o.lane === l.id)]).filter(([, list]) => list.length);
+  const main = `
+<article>
+  <p class="kicker">${esc(fmtRange(anchor))}</p>
+  <h1>${esc(q)}</h1>
+  <p class="lede">${esc(t.lede)}</p>
+  ${photo(w.anchor)}
+  ${paras(t.body)}
+  <section><h2>The world at a glance</h2>${miniChart(w.s, w.e, [anchor, ...items.filter((o) => o.rank <= 2)], w.anchor)}</section>
+  ${regions.map(([l, list]) => `<section><h2>${esc(l.name)}</h2>${itemList(list)}</section>`).join("")}
+  <p class="cta"><a href="/#${w.anchor}">See this moment on the full chart →</a></p>
+</article>`;
+  return page({ url, title: q, description: t.lede.slice(0, 158), crumbs: [["The world when…", "/world-when/"], [w.phrase, url]], main, schema: [article(q, t.lede, url)] });
+}
+
+/* ── Hubs ── */
+function hub(url, h1, intro, groups) {
+  const main = `
+<article>
+  <h1>${esc(h1)}</h1>
+  <p class="lede">${esc(intro)}</p>
+  ${groups.map(([h, links]) => `<section>${h ? `<h2>${h}</h2>` : ""}<ul class="chips">${links.map(([n, u, d]) => `<li><a href="${u}">${esc(n)}</a>${d ? ` <span class="d">${esc(d)}</span>` : ""}</li>`).join("")}</ul></section>`).join("")}
+</article>`;
+  return page({ url, title: `${h1} | Bible History Chart`, description: intro, crumbs: [[h1, url]], main });
+}
+
+/* ── Write everything ── */
+const out = {};
+for (const id of PEOPLE) out[URL[id]] = personPage(id);
+for (const e of ERA_PAGES) out[eraUrl(e)] = eraPage(e);
+for (const slug of Object.keys(LISTS)) out[`/lists/${slug}/`] = listPage(slug);
+for (const w of WORLD) out[`/world-when/${w.slug}/`] = worldPage(w);
+out["/people/"] = hub("/people/", "People of the Bible", "When each major figure of the Bible lived, and who else was alive at the same time, era by era.",
+  ERA_PAGES.map((e) => [e.title, PEOPLE.map((id) => BY[id]).filter((o) => eraOf(o.start) === e).map((o) => [o.title, URL[o.id], fmtRange(o)])]).filter(([, l]) => l.length));
+out["/eras/"] = hub("/eras/", "Eras of Bible History", "Nineteen eras from Creation to today, each with the people, kingdoms, and empires of its time.",
+  [["", ERA_PAGES.map((e) => [e.title, eraUrl(e), `${fmtYear(e.start)} – ${e.end >= 2026 ? "today" : fmtYear(e.end)}`])]]);
+out["/lists/"] = hub("/lists/", "Kings and Prophets Lists", "The kings of Israel and Judah in order, side by side, and the prophets who spoke to them.",
+  [["", Object.entries(LISTS).map(([s, n]) => [n, `/lists/${s}/`])]]);
+out["/world-when/"] = hub("/world-when/", "The World When…", "What was happening across the world at the great moments of the Bible, region by region.",
+  [["", WORLD.map((w) => [`…${w.phrase}`, `/world-when/${w.slug}/`, `${fmtYear(w.s)}${w.s !== w.e ? ` – ${fmtYear(w.e)}` : ""}`])]]);
+
+for (const dir of ["people", "eras", "lists", "world-when"]) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+for (const [u, html] of Object.entries(out)) {
+  const f = path.join(ROOT, u, "index.html");
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, html);
+}
+
+// Which chart items have a page, for the details panel's "Read more" link.
+fs.writeFileSync(path.join(ROOT, "pages.js"), `/* Generated by tools/build-pages.js. */\nconst PAGES = ${JSON.stringify(Object.fromEntries(PEOPLE.map((id) => [id, URL[id]])))};\n`);
+
+const urls = ["/", ...Object.keys(out)].sort();
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Wrote ${Object.keys(out).length} pages and sitemap.xml`);

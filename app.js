@@ -485,6 +485,7 @@
       <h2>${esc(it.title)}</h2>
       <p class="date">${fmtRange(it)}${d > 1 && !it.ongoing ? ` · ${d} years` : ""}</p>
       <p>${esc(it.text)}</p>
+      ${PAGES[it.id] ? `<p class="read-more"><a href="${PAGES[it.id]}">Read more about ${esc(it.title)} →</a></p>` : ""}
       ${ties.length ? `<h3>Connected across time</h3><ul class="ties">${ties.map((t) => { const o = ITEM_BY_ID[t.id]; return `<li><button type="button" data-goto="${o.id}">${icon("link")}${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small><p>${esc(t.note)}</p></li>`; }).join("")}</ul>` : ""}
       ${photoHTML(it.id)}
       ${mapHTML(it)}
