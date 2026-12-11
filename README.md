@@ -40,6 +40,8 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
+Every push to `main` deploys biblehistorychart.org through Vercel. Files listed in `.vercelignore` stay in the repo but aren't published on the site.
+
 ## Sources and dates
 
 Biblical dates follow a conservative chronology (Creation about 4000 BC, the Exodus about 1446 BC). Where scholars disagree, the item is marked ‡ and its details give the other views. Scripture links open the public-domain King James Version.
