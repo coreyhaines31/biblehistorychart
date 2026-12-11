@@ -50,3 +50,10 @@ Biblical dates follow a conservative chronology (Creation about 4000 BC, the Exo
 - Logo wordmark: [Newsreader](https://github.com/productiontype/Newsreader), SIL Open Font License 1.1.
 
 Corrections are welcome: open an issue with the item and a source.
+
+## License
+
+- **Code** (`index.html`, `styles.css`, `app.js`): [MIT](LICENSE).
+- **Timeline content** (`data.js`: the dates, descriptions, and tours): [CC BY 4.0](LICENSE-CONTENT). Share and adapt it freely; credit "Bible History Chart (biblehistorychart.org)".
+- **Pictures, icons, map outlines, and the font** keep their own licenses, listed under Sources above.
+- **The name and logo** are not covered by either license.
