@@ -1,0 +1,52 @@
+# Bible History Chart
+
+A free, interactive timeline of 6,000 years of history, from Creation to today: the people, events, and books of the Bible side by side with Israel and Judah, the empires around them, world religions, and what was happening on every continent.
+
+**Live at [biblehistorychart.org](https://biblehistorychart.org)**
+
+![Bible History Chart](og.png)
+
+It takes its idea from Sebastian Adams' *Synchronological Chart or Map of History* (1871), a long fold-out chart that runs the streams of nations in parallel through time. This version scrolls and zooms instead of folding.
+
+## What it does
+
+- Scroll or drag sideways through time; pinch, Ctrl/⌘ + scroll, or the − / + buttons zoom.
+- Tap any bar or dot for details, Scripture references, a picture, a small map, and what else was happening at the same moment.
+- Lines link family trees (Adam to Abraham, the kings of Judah) and connections across centuries, such as Ishmael and the rise of Islam.
+- Guided tours walk through a story stop by stop.
+- Search with ⌘K / Ctrl+K or `/`. Hide rows you don't need with one click.
+- Disputed dates are marked ‡ and explained in the details.
+
+No accounts, tracking, ads, or fees.
+
+## How it's built
+
+Plain HTML, CSS, and JavaScript. There is no build step and no dependencies.
+
+| File | Holds |
+| --- | --- |
+| `index.html` | The page, dialogs, and About text |
+| `styles.css` | All styles |
+| `app.js` | Layout, zoom, scrolling, details panel, search, tours |
+| `data.js` | Rows, eras, events, people, books, and tours |
+| `media.js` | Icons and picture credits |
+| `maps.js` | Map outlines |
+
+To run it locally, serve the folder with any static server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Sources and dates
+
+Biblical dates follow a conservative chronology (Creation about 4000 BC, the Exodus about 1446 BC). Where scholars disagree, the item is marked ‡ and its details give the other views. Scripture links open the public-domain King James Version.
+
+- Pictures: [Wikimedia Commons](https://commons.wikimedia.org/), including Gustave Doré's public-domain Bible engravings (1866). Each is public domain or under the Creative Commons license named in its credit.
+- Icons: [Lucide](https://lucide.dev/), ISC license.
+- Map outlines: [Natural Earth](https://www.naturalearthdata.com/), public domain.
+- Logo wordmark: [Newsreader](https://github.com/productiontype/Newsreader), SIL Open Font License 1.1.
+
+Corrections are welcome: open an issue with the item and a source.
