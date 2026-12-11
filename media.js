@@ -36,6 +36,13 @@ const ICONS = {
 };
 
 const PHOTOS = {
+ "job": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/119.Job_Speaks_with_His_Friends.jpg/960px-119.Job_Speaks_with_His_Friends.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:119.Job_Speaks_with_His_Friends.jpg",
+  "by": "Gustave Doré",
+  "lic": "Public domain",
+  "cap": "“Job Speaks with His Friends”, Gustave Doré"
+ },
  "creation": {
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/001.The_Creation_of_Light.jpg/960px-001.The_Creation_of_Light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://commons.wikimedia.org/wiki/File:001.The_Creation_of_Light.jpg",
