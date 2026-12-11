@@ -1,0 +1,419 @@
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const scroller = $("#scroller"), track = $("#track"), lanesEl = $("#lanes");
+  const ticksEl = $("#ticks"), erasEl = $("#eras"), gridEl = $("#grid");
+  const syncLine = $("#sync-line"), hoverLine = $("#hover-line");
+  const details = $("#details"), detailsBody = $("#details-body");
+  const zoomRange = $("#zoom-range");
+
+  const LANE_BY_ID = Object.fromEntries(LANES.map((l) => [l.id, l]));
+  const ITEM_BY_ID = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
+  const SPAN = RANGE.end - RANGE.start;
+  const PAD = 30, MAX_PPY = 60, ROW_H = 30, LANE_HEAD = 28, MAX_ROWS = window.innerWidth <= 700 ? 3 : 4, RULER_H = 50;
+  const RANK_PPY = { 2: 0.9, 3: 3 }; // pixels per year at which rank 2 and 3 items appear
+
+  let ppy = 1;           // pixels per year
+  let selected = null;
+
+  const x = (y) => PAD + (y - RANGE.start) * ppy;
+  const yearAt = (px) => RANGE.start + (px - PAD) / ppy;
+  const minPpy = () => Math.min(MAX_PPY, (scroller.clientWidth - PAD * 2) / SPAN);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const maxRank = () => (ppy >= RANK_PPY[3] ? 3 : ppy >= RANK_PPY[2] ? 2 : 1);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  // Years: negative = BC, positive = AD (there is no year 0).
+  const fmtYear = (y) => (y < 0 ? `${-Math.round(y)} BC` : `AD ${Math.max(1, Math.round(y))}`);
+  function fmtRange(it) {
+    const c = it.approx ? "c. " : "";
+    if (it.end == null) return c + fmtYear(it.start);
+    if (it.start < 0 && it.end < 0) return `${c}${-it.start}–${-it.end} BC`;
+    if (it.start > 0) return `${c}AD ${it.start}–${it.end}`;
+    return `${c}${fmtYear(it.start)} – ${fmtYear(it.end)}`;
+  }
+  const duration = (it) => (it.end == null ? 0 : it.end - it.start - (it.start < 0 && it.end > 0 ? 1 : 0));
+  const label = (it) => it.title + (it.disputed ? " ‡" : "");
+
+  const ctx = document.createElement("canvas").getContext("2d");
+  const widths = new Map();
+  function textW(s, font = "600 13px Inter, -apple-system, 'Segoe UI', sans-serif") {
+    const key = font + s;
+    if (!widths.has(key)) { ctx.font = font; widths.set(key, Math.ceil(ctx.measureText(s).width)); }
+    return widths.get(key);
+  }
+
+  /* ── Layout: pack each lane's items into rows so no label collides with another mark ──
+   * Rows are assigned once per zoom level, so items never jump between rows while panning.
+   * Near the end of the chart a label flips to the left of its mark instead of running off it.
+   * Major items claim rows first, so they sit near the top of their lane. Minor items
+   * that find no free row are left out until the reader zooms in. */
+  const trackWidth = () => PAD * 2 + SPAN * ppy;
+  let layout = [];
+
+  function layoutLane(items) {
+    const rows = [], placed = [];
+    const limit = trackWidth() - 4;
+    const order = [...items].sort((a, b) => (a.id === selected ? 0 : a.rank) - (b.id === selected ? 0 : b.rank));
+    for (const it of order) {
+      const isBar = it.end != null;
+      const w = isBar ? Math.max((it.end - it.start) * ppy, 4) : 12;
+      const left = isBar ? x(it.start) : x(it.start) - 6;
+      const lw = textW(label(it));
+      let side = isBar && w >= lw + 12 ? "inside" : "outside";
+      let from = left, to = side === "inside" ? left + w : left + (isBar ? w + 4 : 21) + lw;
+      if (to > limit) { side = side === "inside" ? side : "before"; from = side === "before" ? left - (isBar ? 4 : 9) - lw : left; to = left + w; }
+      let row = rows.findIndex((spans) => spans.every(([a, b]) => to + 8 <= a || b + 8 <= from));
+      if (row === -1) {
+        if (rows.length >= MAX_ROWS && it.rank > 1 && it.id !== selected) continue;
+        row = rows.push([]) - 1;
+      }
+      rows[row].push([from, to]);
+      placed.push({ it, row, left, w, side, from, to });
+    }
+    return placed;
+  }
+
+  function itemHTML({ it, row, left, w, side }) {
+    const isBar = it.end != null;
+    const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected"].filter(Boolean).join(" ");
+    const tip = `${it.title}, ${fmtRange(it)}`;
+    const style = `left:${left.toFixed(1)}px;top:${LANE_HEAD + row * ROW_H}px;${isBar ? `width:${w.toFixed(1)}px;` : ""}`;
+    return `<button type="button" class="${cls}" data-id="${it.id}" style="${style}" title="${esc(tip)}" aria-label="${esc(tip)}">${isBar ? '<span class="body"></span>' : ""}<span class="label ${side}">${esc(label(it))}</span></button>`;
+  }
+
+  const byLane = Object.fromEntries(LANES.map((l) => [l.id, []]));
+  for (const it of ITEMS) byLane[it.lane].push(it);
+  for (const list of Object.values(byLane)) list.sort((a, b) => a.start - b.start || (b.end ?? b.start) - (a.end ?? a.start));
+
+  function render() {
+    track.style.width = `${trackWidth()}px`;
+    const rank = maxRank();
+    layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected)));
+    lanesEl.innerHTML = LANES.map((lane, i) =>
+      `<section class="lane" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
+    erasEl.innerHTML = ERAS.map((e) => {
+      const w = (e.end - e.start) * ppy;
+      const text = w > textW(e.title, "600 12px Inter, -apple-system, 'Segoe UI', sans-serif") + 18 ? esc(e.title) : "";
+      return `<div class="era" data-era="${esc(e.title)}" title="${esc(e.title)}: ${fmtYear(e.start)} – ${fmtYear(e.end)}" style="left:${x(e.start)}px;width:${Math.max(w - 2, 1)}px;border-bottom:3px solid ${e.color}"><span>${text}</span></div>`;
+    }).join("");
+    stickyEras = ERAS.map((e, i) => ({ left: x(e.start), el: erasEl.children[i].firstChild, room: (e.end - e.start) * ppy - textW(e.title, "600 12px Inter, -apple-system, 'Segoe UI', sans-serif") - 20 }));
+    stickyBars = layout.flat().filter((p) => p.side === "inside").map((p) => ({ ...p, el: lanesEl.querySelector(`[data-id="${p.it.id}"] .label`), room: p.w - textW(label(p.it)) - 14 }));
+    fitLanes(true);
+    stickLabels();
+    placeSyncLine();
+    renderTicks();
+  }
+
+  /* A long bar that starts off the left edge keeps its name at the edge of the view. */
+  let stickyBars = [], stickyEras = [];
+  function stickLabels() {
+    const edge = scroller.scrollLeft + 6;
+    for (const b of [...stickyBars, ...stickyEras]) {
+      const shift = clamp(edge - b.left, 0, b.room);
+      b.el.style.transform = shift ? `translateX(${shift.toFixed(1)}px)` : "";
+    }
+  }
+
+  /* Each lane is only as tall as the rows it uses on screen, so empty stretches of a lane
+   * collapse to its name. Lanes grow at once while panning and shrink when panning stops;
+   * the lane at the top of the view stays put so the chart doesn't jump vertically. */
+  function laneHeight(i) {
+    const lo = scroller.scrollLeft - 40, hi = scroller.scrollLeft + scroller.clientWidth + 40;
+    let rows = 0;
+    for (const p of layout[i]) if (p.to >= lo && p.from <= hi) rows = Math.max(rows, p.row + 1);
+    return LANE_HEAD + rows * ROW_H + (rows ? 6 : 2);
+  }
+
+  function fitLanes(shrink) {
+    const lanes = lanesEl.children;
+    const top = scroller.scrollTop + RULER_H;
+    let anchor = null;
+    for (const el of lanes) if (el.offsetTop + el.offsetHeight > top) { anchor = { el, off: el.offsetTop - scroller.scrollTop }; break; }
+    let changed = false;
+    layout.forEach((placed, i) => {
+      const h = laneHeight(i);
+      const cur = lanes[i].offsetHeight;
+      if (h > cur || (shrink && h < cur)) { lanes[i].style.height = `${h}px`; changed = true; }
+    });
+    if (!changed) return;
+    if (anchor) scroller.scrollTop = anchor.el.offsetTop - anchor.off;
+    gridEl.style.height = `${lanesEl.offsetHeight}px`;
+  }
+
+  /* Ticks and grid lines are drawn only around the visible window. */
+  function renderTicks() {
+    const step = [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000].find((s) => s * ppy >= 75) || 1000;
+    const major = step >= 100 ? 1000 : step >= 10 ? 100 : 10;
+    const vw = scroller.clientWidth;
+    const from = Math.max(RANGE.start, yearAt(scroller.scrollLeft - vw));
+    const to = Math.min(RANGE.end, yearAt(scroller.scrollLeft + 2 * vw));
+    let ticks = "", lines = "";
+    for (let y = Math.ceil(from / step) * step; y <= to; y += step) {
+      const cls = y % major === 0 ? " major" : "";
+      const text = y === 0 ? "BC | AD" : fmtYear(y);
+      ticks += `<div class="tick${cls}" style="left:${x(y)}px">${text}</div>`;
+      lines += `<div class="gridline${cls}" style="left:${x(y)}px"></div>`;
+    }
+    ticksEl.innerHTML = ticks + `<div class="hover-tag" hidden></div>`;
+    gridEl.innerHTML = lines;
+  }
+
+  function placeSyncLine() {
+    const it = selected && ITEM_BY_ID[selected];
+    syncLine.hidden = !it;
+    if (it) syncLine.style.left = `${x(it.start)}px`;
+  }
+
+  /* ── Zoom ── */
+  const toSlider = (p) => Math.round((1000 * Math.log(p / minPpy())) / Math.log(MAX_PPY / minPpy())) || 0;
+  const fromSlider = (v) => minPpy() * Math.pow(MAX_PPY / minPpy(), v / 1000);
+
+  function setZoom(next, anchor = scroller.clientWidth / 2) {
+    const year = yearAt(scroller.scrollLeft + anchor);
+    ppy = clamp(next, minPpy(), MAX_PPY);
+    render();
+    scroller.scrollLeft = x(year) - anchor;
+    zoomRange.value = toSlider(ppy);
+  }
+  function showRange(start, end) {
+    ppy = clamp((scroller.clientWidth - PAD * 2) / ((end - start) * 1.15), minPpy(), MAX_PPY);
+    render();
+    scroller.scrollLeft = x((start + end) / 2) - scroller.clientWidth / 2;
+    zoomRange.value = toSlider(ppy);
+  }
+
+  $("#zoom-in").onclick = () => setZoom(ppy * 1.8);
+  $("#zoom-out").onclick = () => setZoom(ppy / 1.8);
+  zoomRange.oninput = () => setZoom(fromSlider(+zoomRange.value));
+
+  scroller.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    setZoom(ppy * Math.exp(-e.deltaY * 0.01), e.clientX - scroller.getBoundingClientRect().left);
+  }, { passive: false });
+
+  // Two-finger pinch on touch screens.
+  let pinch = null;
+  const touchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  scroller.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 2) return;
+    const mid = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+    pinch = { d: touchDist(e.touches), ppy, anchor: mid - scroller.getBoundingClientRect().left };
+  }, { passive: true });
+  scroller.addEventListener("touchmove", (e) => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    setZoom(pinch.ppy * touchDist(e.touches) / pinch.d, pinch.anchor);
+  }, { passive: false });
+  scroller.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
+
+  // Drag to pan with a mouse (touch already pans natively).
+  let drag = null, dragged = false;
+  scroller.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, left: scroller.scrollLeft, top: scroller.scrollTop };
+    dragged = false;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!dragged && Math.hypot(dx, dy) > 5) { dragged = true; scroller.classList.add("dragging"); }
+      if (dragged) { scroller.scrollLeft = drag.left - dx; scroller.scrollTop = drag.top - dy; }
+    }
+  });
+  window.addEventListener("pointerup", () => { drag = null; scroller.classList.remove("dragging"); });
+  scroller.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+
+  // Year under the mouse.
+  scroller.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const px = scroller.scrollLeft + e.clientX - scroller.getBoundingClientRect().left;
+    const tag = ticksEl.querySelector(".hover-tag");
+    hoverLine.hidden = tag.hidden = false;
+    hoverLine.style.left = tag.style.left = `${px}px`;
+    tag.textContent = fmtYear(yearAt(px));
+  });
+  scroller.addEventListener("pointerleave", () => {
+    hoverLine.hidden = true;
+    const tag = ticksEl.querySelector(".hover-tag");
+    if (tag) tag.hidden = true;
+  });
+
+  let tickFrame = 0, settle = 0;
+  scroller.addEventListener("scroll", () => {
+    cancelAnimationFrame(tickFrame);
+    tickFrame = requestAnimationFrame(() => { renderTicks(); fitLanes(false); stickLabels(); });
+    clearTimeout(settle);
+    settle = setTimeout(() => fitLanes(true), 250);
+  });
+
+  scroller.addEventListener("keydown", (e) => {
+    const page = scroller.clientWidth / 3;
+    if (e.key === "+" || e.key === "=") setZoom(ppy * 1.5);
+    else if (e.key === "-") setZoom(ppy / 1.5);
+    else if (e.key === "ArrowRight") scroller.scrollBy({ left: page, behavior: "smooth" });
+    else if (e.key === "ArrowLeft") scroller.scrollBy({ left: -page, behavior: "smooth" });
+    else if (e.key === "Home") scroller.scrollLeft = 0;
+    else if (e.key === "End") scroller.scrollLeft = scroller.scrollWidth;
+    else return;
+    e.preventDefault();
+  });
+
+  /* ── Selection and details ── */
+  function refLink(ref) {
+    const apocrypha = /Maccabees/.test(ref);
+    const q = encodeURIComponent(ref.replace(/–/g, "-"));
+    return `<a href="https://www.biblegateway.com/passage/?search=${q}&amp;version=${apocrypha ? "RSV" : "KJV"}" target="_blank" rel="noopener">${esc(ref)}</a>`;
+  }
+
+  function contemporaries(it) {
+    const s = it.start, e = it.end ?? it.start;
+    return ITEMS
+      .filter((o) => o.lane !== it.lane && o.rank <= 2 && o.start <= e && (o.end ?? o.start) >= s)
+      .sort((a, b) => a.rank - b.rank || LANES.indexOf(LANE_BY_ID[a.lane]) - LANES.indexOf(LANE_BY_ID[b.lane]) || a.start - b.start)
+      .slice(0, 10)
+      .sort((a, b) => LANES.indexOf(LANE_BY_ID[a.lane]) - LANES.indexOf(LANE_BY_ID[b.lane]) || a.start - b.start);
+  }
+
+  function showDetails(it) {
+    const lane = LANE_BY_ID[it.lane];
+    const d = duration(it);
+    const others = contemporaries(it);
+    detailsBody.innerHTML = `
+      <p class="lane-name" style="color:color-mix(in srgb, ${lane.color} 55%, black)">${esc(lane.name)}</p>
+      <h2>${esc(it.title)}</h2>
+      <p class="date">${fmtRange(it)}${d > 1 ? ` · ${d} years` : ""}</p>
+      <p>${esc(it.text)}</p>
+      ${it.refs.length ? `<div class="refs" aria-label="Scripture">${it.refs.map(refLink).join("")}</div>` : ""}
+      ${it.disputed ? `<div class="disputed-note"><b>‡ Date disputed.</b> ${esc(it.disputed)}</div>` : ""}
+      ${others.length ? `<h3>At the same time</h3><ul>${others.map((o) =>
+        `<li><button type="button" data-goto="${o.id}">${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small></li>`).join("")}</ul>` : ""}`;
+    details.hidden = false;
+    details.scrollTop = 0;
+    document.body.classList.add("details-open");
+  }
+
+  function select(id, { center = false } = {}) {
+    const it = ITEM_BY_ID[id];
+    if (!it) return;
+    selected = id;
+    history.replaceState(null, "", `#${id}`);
+    showDetails(it);
+    if (center) {
+      const need = it.rank > 1 ? RANK_PPY[it.rank] * 1.3 : ppy;
+      const span = (it.end ?? it.start) - it.start;
+      ppy = clamp(Math.max(need, span ? Math.min((scroller.clientWidth * 0.6) / span, MAX_PPY) : need, ppy), minPpy(), MAX_PPY);
+      zoomRange.value = toSlider(ppy);
+    }
+    render();
+    if (!center && window.innerWidth <= 700) {
+      const el = track.querySelector(`[data-id="${id}"]`);
+      const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      if (top > scroller.clientHeight * 0.4) scroller.scrollTop += top - RULER_H - 50;
+    }
+    if (center) {
+      scroller.scrollLeft = x(it.start) - scroller.clientWidth * (window.innerWidth > 700 && it.end == null ? 0.35 : 0.25);
+      fitLanes(true);
+      stickLabels();
+      // Bring the item's row just under the ruler, above the details sheet on phones.
+      const el = track.querySelector(`[data-id="${id}"]`);
+      if (el) scroller.scrollTop += el.getBoundingClientRect().top - scroller.getBoundingClientRect().top - RULER_H - 50;
+    }
+  }
+
+  function closeDetails() {
+    details.hidden = true;
+    document.body.classList.remove("details-open");
+    selected = null;
+    history.replaceState(null, "", location.pathname + location.search);
+    render();
+  }
+
+  lanesEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".item");
+    if (btn) select(btn.dataset.id);
+  });
+  erasEl.addEventListener("click", (e) => {
+    const era = ERAS.find((r) => r.title === e.target.closest(".era")?.dataset.era);
+    if (era) showRange(era.start, era.end);
+  });
+  detailsBody.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-goto]");
+    if (btn) select(btn.dataset.goto, { center: true });
+  });
+  $("#details-close").onclick = closeDetails;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !details.hidden && !$("#about").open) closeDetails(); });
+
+  /* ── Search and era jump ── */
+  const search = $("#search"), results = $("#search-results");
+  let hits = [], active = 0;
+  if (window.innerWidth <= 700) { search.placeholder = "Search…"; $("#era-select").options[0].text = "Era…"; }
+  function matches(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return [];
+    const score = (it) => {
+      const t = it.title.toLowerCase();
+      return t === q ? 0 : t.startsWith(q) ? 1 : t.split(/[\s(&;,]+/).some((w) => w.startsWith(q)) ? 2 : t.includes(q) ? 3 : 9;
+    };
+    return ITEMS.map((it) => [score(it), it]).filter(([s]) => s < 9)
+      .sort((a, b) => a[0] - b[0] || a[1].rank - b[1].rank || a[1].start - b[1].start)
+      .slice(0, 8).map(([, it]) => it);
+  }
+  function showResults() {
+    hits = matches(search.value);
+    active = 0;
+    results.hidden = !search.value.trim();
+    results.innerHTML = hits.length
+      ? hits.map((it, i) => `<li role="option" data-id="${it.id}" aria-selected="${i === active}"><b>${esc(it.title)}</b><small>${esc(LANE_BY_ID[it.lane].name)} · ${fmtRange(it)}</small></li>`).join("")
+      : `<li class="empty">No matches</li>`;
+  }
+  function choose(id) {
+    if (!id) return;
+    results.hidden = true;
+    search.value = "";
+    search.blur();
+    select(id, { center: true });
+  }
+  search.addEventListener("input", showResults);
+  search.addEventListener("focus", () => { if (search.value) showResults(); });
+  search.addEventListener("blur", () => setTimeout(() => { results.hidden = true; }, 150));
+  search.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") choose(hits[active]?.id);
+    else if (e.key === "Escape") { search.value = ""; results.hidden = true; }
+    else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      active = clamp(active + (e.key === "ArrowDown" ? 1 : -1), 0, hits.length - 1);
+      [...results.children].forEach((li, i) => li.setAttribute("aria-selected", i === active));
+    }
+  });
+  results.addEventListener("pointerdown", (e) => { e.preventDefault(); choose(e.target.closest("[data-id]")?.dataset.id); });
+
+  const eraSelect = $("#era-select");
+  eraSelect.innerHTML += ERAS.map((e, i) => `<option value="${i}">${esc(e.title)}</option>`).join("");
+  eraSelect.onchange = () => {
+    if (eraSelect.value === "all") setZoom(minPpy());
+    const era = ERAS[eraSelect.value];
+    if (era) showRange(era.start, era.end);
+    eraSelect.value = "";
+  };
+
+  $("#about-btn").onclick = () => $("#about").showModal();
+
+  // The details panel sits just under the header, whose height changes as it wraps.
+  const placeDetails = () => document.documentElement.style.setProperty("--head-h", `${$(".masthead").offsetHeight}px`);
+  window.addEventListener("resize", () => { placeDetails(); setZoom(ppy); });
+  placeDetails();
+
+  /* ── Start ── */
+  const narrow = window.innerWidth <= 700;
+  ppy = narrow ? 0.5 : minPpy();
+  render();
+  zoomRange.value = toSlider(ppy);
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (ITEM_BY_ID[hash]) select(hash, { center: true });
+  window.addEventListener("hashchange", () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (ITEM_BY_ID[id] && id !== selected) select(id, { center: true });
+  });
+  document.fonts?.ready.then(() => { widths.clear(); render(); placeDetails(); });
+})();

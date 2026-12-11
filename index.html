@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bible History Chart: from Creation to the rise of Islam</title>
+  <meta name="description" content="A free, interactive timeline of Bible history from Creation to the rise of Islam, with Israel, Judah, and the empires and religions around them side by side.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="title-block">
+      <h1>Bible History <span>Chart</span></h1>
+      <p class="subtitle">From the Creation to the rise of Islam, with the nations, empires &amp; religions around them</p>
+    </div>
+    <nav class="controls" aria-label="Chart controls">
+      <div class="search">
+        <label class="visually-hidden" for="search">Find a person or event</label>
+        <input id="search" type="search" placeholder="Find a person or event…" autocomplete="off" role="combobox" aria-controls="search-results" aria-autocomplete="list">
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <label class="era-jump">
+        <span class="visually-hidden">Jump to an era</span>
+        <select id="era-select"><option value="">Jump to…</option><option value="all">Whole timeline</option></select>
+      </label>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <input id="zoom-range" type="range" min="0" max="1000" value="0" aria-label="Zoom level">
+        <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
+      <button id="about-btn" type="button" class="about-btn" aria-label="About this chart"><span class="long">About</span><span class="short">?</span></button>
+    </nav>
+  </header>
+
+  <main id="scroller" class="scroller" tabindex="0" aria-label="Timeline. Drag or scroll to move through time; pinch or use the zoom buttons to zoom.">
+    <div id="track" class="track">
+      <div id="ruler" class="ruler" aria-hidden="true">
+        <div id="eras" class="eras"></div>
+        <div id="ticks" class="ticks"></div>
+      </div>
+      <div id="grid" class="grid" aria-hidden="true"></div>
+      <div id="sync-line" class="sync-line" hidden></div>
+      <div id="hover-line" class="hover-line" hidden><span></span></div>
+      <div id="lanes" class="lanes"></div>
+    </div>
+  </main>
+
+  <aside id="details" class="details" hidden aria-live="polite">
+    <button id="details-close" type="button" class="close" aria-label="Close details">×</button>
+    <div id="details-body"></div>
+  </aside>
+
+  <dialog id="about" class="about">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2>About this chart</h2>
+    <p>This free chart is a modern, explorable homage to Sebastian Adams’ <em>Synchronological Chart or Map of History</em> (1871), a long fold-out chart that ran the nations of the world side by side so a reader could see at a glance who lived and ruled at the same time.</p>
+    <h3>Using it</h3>
+    <ul>
+      <li>Drag or scroll sideways to travel through time. Pinch, Ctrl/⌘ + scroll, or the − / + buttons zoom. More names appear as you zoom in.</li>
+      <li>Tap any bar or dot for details, Scripture references, and what else was happening at that moment.</li>
+      <li>A <span class="legend-disputed">dashed outline</span> and the mark <b>‡</b> flag dates that scholars dispute; the details explain the main views.</li>
+    </ul>
+    <h3>How the dates were chosen</h3>
+    <ul>
+      <li><b>Genesis 1–11</b>: counted back from the Hebrew (Masoretic) ages in Genesis 5 and 11, anchored at Abraham. Adams used Archbishop Ussher’s 4004 BC for Creation; the Greek Septuagint gives far older dates; science dates the earth in billions of years.</li>
+      <li><b>Patriarchs to the Judges</b>: the “early” Exodus date of 1446 BC from 1 Kings 6:1. Many scholars prefer a 13th-century Exodus.</li>
+      <li><b>Kings of Israel and Judah</b>: Edwin Thiele’s chronology, which ties the kings to Assyrian records. Other systems differ by a few years.</li>
+      <li><b>Peoples without written records</b>, such as early Australia, the Pacific, and the Americas, are dated by archaeology, mostly radiocarbon, and their dates are broad estimates.</li>
+      <li><b>Egypt and Mesopotamia</b>: conventional dates (Egyptian dynasties after Shaw’s <em>Oxford History of Ancient Egypt</em>; Mesopotamia on the “middle chronology”). Early dates are approximate.</li>
+    </ul>
+    <h3>Sources and license</h3>
+    <p>Historical dates and facts are public knowledge; Scripture links open the public-domain King James Version (Apocrypha links open the RSV). No accounts, tracking, or fees. The visual design borrows from the public-domain 1871 chart.</p>
+  </dialog>
+
+  <noscript><p class="noscript">This timeline needs JavaScript to draw the chart.</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
