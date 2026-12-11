@@ -20,6 +20,12 @@
   let related = new Set(); // what happened at the same time as the selected item
   let linked = new Set();  // the specific people and events among them, which get a line on the chart
   let tied = new Set();    // items centuries away with a known connection (TIES in data.js)
+  let kin = new Set();     // parents and children of the selected person (FAMILY in data.js)
+  const PARENTS = {}, CHILDREN = {};
+  for (const [c, ps] of Object.entries(FAMILY)) for (const [p, note] of ps) {
+    (PARENTS[c] ||= []).push({ id: p, note });
+    (CHILDREN[p] ||= []).push({ id: c, note });
+  }
   const TIES_BY = {};
   for (const t of TIES) for (const [from, to] of [[t.a, t.b], [t.b, t.a]]) (TIES_BY[from] ||= []).push({ id: to, note: t.note });
   let gliding = false;
@@ -94,7 +100,7 @@
     const rows = [], placed = [];
     const limit = trackWidth() - 4;
     const order = [...items].sort((a, b) => (a.id === selected ? 0 : a.rank) - (b.id === selected ? 0 : b.rank));
-    const keep = (it) => it.id === selected || related.has(it.id) || tied.has(it.id);
+    const keep = (it) => it.id === selected || related.has(it.id) || tied.has(it.id) || kin.has(it.id);
     for (const it of order) {
       const isBar = it.end != null;
       const w = isBar ? Math.max((it.end - it.start) * ppy, 4) : 18;
@@ -116,7 +122,7 @@
 
   function itemHTML({ it, row, left, w, side }) {
     const isBar = it.end != null;
-    const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected", (linked.has(it.id) || tied.has(it.id)) && "related"].filter(Boolean).join(" ");
+    const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected", (linked.has(it.id) || tied.has(it.id) || kin.has(it.id)) && "related"].filter(Boolean).join(" ");
     const tip = `${it.title}, ${fmtRange(it)}`;
     const style = `left:${left.toFixed(1)}px;top:${LANE_HEAD + row * ROW_H}px;${isBar ? `width:${w.toFixed(1)}px;` : ""}`;
     return `<button type="button" class="${cls}" data-id="${it.id}" style="${style}" title="${esc(tip)}" aria-label="${esc(tip)}">${isBar ? '<span class="body"></span>' : `<span class="dot">${icon(POINT_ICON[it.id] || LANE_ICON[it.lane])}</span>`}<span class="label ${side}">${esc(label(it))}</span></button>`;
@@ -129,7 +135,7 @@
   function render() {
     track.style.width = `${trackWidth()}px`;
     const rank = maxRank();
-    layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id))));
+    layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id) || kin.has(it.id))));
     lanesEl.innerHTML = LANES.map((lane, i) =>
       `<section class="lane${hiddenLanes.has(lane.id) ? " off" : ""}" style="--c:${lane.color};height:${laneHeight(i)}px" aria-label="${esc(lane.name)}"><div class="lane-head">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</div>${layout[i].map(itemHTML).join("")}</section>`).join("");
     erasEl.innerHTML = ERAS.map((e) => {
@@ -161,7 +167,8 @@
     };
     const from = anchor(selected);
     if (!from) return;
-    const ends = [...[...linked].filter((id) => !tied.has(id)).map((id) => [id, anchor(id), ""]), ...[...tied].map((id) => [id, anchor(id), "tie"])]
+    const ends = [...[...linked].filter((id) => !tied.has(id) && !kin.has(id)).map((id) => [id, anchor(id), ""]),
+      ...[...kin].map((id) => [id, anchor(id), "kin"]), ...[...tied].map((id) => [id, anchor(id), "tie"])]
       .filter(([, p]) => p);
     linksEl.style.top = `${lanesEl.offsetTop}px`;
     linksEl.setAttribute("width", track.offsetWidth);
@@ -181,7 +188,7 @@
     }
     linksEl.dataset.for = selected;
     linksEl.innerHTML = ends.map(([id, p, k]) =>
-      `<path class="${k}" data-to="${id}" ${k ? "" : 'pathLength="1"'} d="${d(p)}"/><circle class="${k}" data-to="${id}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join("");
+      `<path class="${k}" data-to="${id}" ${k === "tie" ? "" : 'pathLength="1"'} d="${d(p)}"/><circle class="${k}" data-to="${id}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join("");
     linksEl.classList.remove("draw");
     void linksEl.getBoundingClientRect();
     linksEl.classList.add("draw");
@@ -393,6 +400,42 @@
     return `<figure class="photo"><a href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="${esc(p.cap)}" decoding="async" onload="this.classList.add('loaded')"></a><figcaption>${esc(p.cap)}<small>${credit}</small></figcaption></figure>`;
   }
 
+  /* Family line: parents, children, and the line of descent back to its earliest member. */
+  function familyHTML(id) {
+    const ps = PARENTS[id] || [], cs = CHILDREN[id] || [];
+    if (!ps.length && !cs.length) return "";
+    const link = (r) => `<button type="button" data-goto="${r.id}">${esc(ITEM_BY_ID[r.id].title)}</button>${r.note ? ` <small>(${esc(r.note)})</small>` : ""}`;
+    const line = [];
+    for (let p = ps[0]?.id; p && line.length < 80; p = PARENTS[p]?.[0]?.id) line.unshift(p);
+    const shown = line.length > 7 ? [line[0], null, ...line.slice(-5)] : line;
+    const chain = line.length > 1 ? `<p class="lineage">${shown.map((p) => (p ? `<button type="button" data-goto="${p}">${esc(ITEM_BY_ID[p].title)}</button>` : "<span>…</span>")).join("<i>›</i>")}<i>›</i><b>${esc(ITEM_BY_ID[id].title)}</b></p>` : "";
+    return `<h3>Family line</h3><ul class="family">${ps.length ? `<li><small>${ps.length > 1 ? "Parents" : "Parent"}</small> ${ps.map(link).join(", ")}</li>` : ""}${cs.length ? `<li><small>${cs.length > 1 ? "Children" : "Child"}</small> ${cs.map(link).join(", ")}</li>` : ""}</ul>${chain}`;
+  }
+
+  /* Locator map: the Bible lands when the place is in them, otherwise the world. */
+  function placeOf(it) {
+    const w = it.id in WHERE ? WHERE[it.id] : LANE_WHERE[it.lane];
+    return typeof w === "string" ? PLACES[w] : w || null;
+  }
+  function mapHTML(it) {
+    const pl = placeOf(it);
+    if (!pl) return "";
+    const [lon, lat, name] = pl, R = MAPS.region, W = MAPS.world;
+    const near = lon >= R.box[0] && lon <= R.box[1] && lat >= R.box[2] && lat <= R.box[3];
+    const m = near ? R : W;
+    const pt = (lo, la) => (near ? [(lo - R.box[0]) * R.k * R.s, (R.box[3] - la) * R.s] : [(lo - W.box[0]) * W.s, (W.box[3] - la) * W.s]);
+    const [px, py] = pt(lon, lat);
+    const vw = near ? 300 : 400, vh = vw * 0.5;
+    const vx = clamp(px - vw / 2, 0, m.w - vw), vy = clamp(py - vh / 2, 0, m.h - vh);
+    const [jx, jy] = pt(35.23, 31.78);
+    const ref = near && Math.hypot(jx - px, jy - py) > 12 ? `<circle class="ref" cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="2.6"/><text x="${(jx + 5).toFixed(1)}" y="${(jy + 3).toFixed(1)}">Jerusalem</text>` : "";
+    return `<figure class="map"><svg viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw} ${vh}" role="img" aria-label="Map showing ${esc(name)}">
+      <rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" class="sea"/><path class="land" d="${m.land}"/>
+      ${near ? `<path class="lake" d="${R.lakes}"/><path class="river" d="${R.rivers}"/>` : ""}${ref}
+      <circle class="halo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="9"/><circle class="pin" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4"/>
+    </svg><figcaption>${icon("map-pin")}${esc(name)}</figcaption></figure>`;
+  }
+
   function showDetails(it, others) {
     const ties = TIES_BY[it.id] || [];
     const lane = LANE_BY_ID[it.lane];
@@ -404,6 +447,8 @@
       <p>${esc(it.text)}</p>
       ${ties.length ? `<h3>Connected across time</h3><ul class="ties">${ties.map((t) => { const o = ITEM_BY_ID[t.id]; return `<li><button type="button" data-goto="${o.id}">${icon("link")}${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small><p>${esc(t.note)}</p></li>`; }).join("")}</ul>` : ""}
       ${photoHTML(it.id)}
+      ${mapHTML(it)}
+      ${familyHTML(it.id)}
       ${it.refs.length ? `<div class="refs" aria-label="Scripture">${it.refs.map(refLink).join("")}</div>` : ""}
       ${it.disputed ? `<div class="disputed-note"><b>‡ Date disputed.</b> ${esc(it.disputed)}</div>` : ""}
       ${others.length ? `<h3>At the same time</h3><ul>${others.map((o) =>
@@ -424,6 +469,7 @@
     if (!it) return;
     selected = id;
     tied = new Set((TIES_BY[id] || []).map((t) => t.id));
+    kin = new Set([...(PARENTS[id] || []), ...(CHILDREN[id] || [])].map((r) => r.id));
     const others = contemporaries(it).filter((o) => !tied.has(o.id));
     related = new Set(others.map((o) => o.id));
     // Whole empires and eras overlap almost everything, so a line to them says little.
@@ -467,6 +513,7 @@
     related = new Set();
     linked = new Set();
     tied = new Set();
+    kin = new Set();
     history.replaceState(null, "", location.pathname + location.search);
     render();
   }
@@ -558,10 +605,10 @@
     ovWin.style.width = `max(6px, calc((100% - 32px) * ${((b - a) / SPAN).toFixed(5)}))`;
     ov.setAttribute("aria-valuenow", Math.round((a + b) / 2));
     ov.setAttribute("aria-valuetext", `${fmtYear(a)} to ${fmtYear(b)}`);
-    const key = selected ? selected + [...tied].join() : "";
+    const key = selected ? selected + [...tied].join() + [...kin].join() : "";
     if (ovMarks.dataset.key === key) return;
     ovMarks.dataset.key = key;
-    ovMarks.innerHTML = selected ? [selected, ...tied].map((id, i) => `<i class="${i ? "tie" : ""}" style="left:${pct(ITEM_BY_ID[id].start)}" title="${esc(ITEM_BY_ID[id].title)}"></i>`).join("") : "";
+    ovMarks.innerHTML = selected ? [selected, ...kin, ...tied].map((id, i) => `<i class="${!i ? "" : kin.has(id) ? "kin" : "tie"}" style="left:${pct(ITEM_BY_ID[id].start)}" title="${esc(ITEM_BY_ID[id].title)}"></i>`).join("") : "";
   }
   let ovDrag = null;
   const ovYear = (e) => { const r = ov.getBoundingClientRect(); return RANGE.start + clamp((e.clientX - r.left - 16) / (r.width - 32), 0, 1) * SPAN; };

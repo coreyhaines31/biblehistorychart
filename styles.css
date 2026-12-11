@@ -242,6 +242,8 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .links circle { fill: var(--accent); opacity: .7; }
 .links path.tie, .links.draw path.tie { stroke: #7c3aed; stroke-dasharray: 6 5; stroke-width: 2; opacity: .85; animation: fade-in .5s both; }
 .links circle.tie { fill: #7c3aed; }
+.links path.kin { stroke: #15803d; stroke-width: 2; opacity: .75; }
+.links circle.kin { fill: #15803d; }
 .links .hot { opacity: 1; stroke-width: 2.2; }
 .links.draw path { stroke-dasharray: 1; animation: draw-link .6s cubic-bezier(.3, .7, .3, 1) both; }
 .links.draw circle { animation: fade-in .3s .45s both; }
@@ -297,6 +299,25 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .details li button { padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; text-align: left; }
 @media (hover: hover) { .details li button:hover { color: var(--accent); } }
 .details .ties button { color: #6d28d9; }
+.details .family button, .details .lineage button { color: #166534; }
+.details .family li small:first-child { display: inline-block; min-width: 58px; font-weight: 600; }
+.details .lineage { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 6px 0 14px; font-size: 13px; line-height: 1.5; }
+.details .lineage button { padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; }
+.details .lineage i { font-style: normal; color: var(--ink-faint); }
+.details .lineage span { color: var(--ink-faint); }
+.details .map { margin: 0 0 14px; }
+.details .map svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+.details .map .sea { fill: #e8f0f6; }
+.details .map .land { fill: #fbfaf7; stroke: #cfd6dc; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.details .map .lake { fill: #e8f0f6; stroke: #b9cfe0; stroke-width: .8; vector-effect: non-scaling-stroke; }
+.details .map .river { fill: none; stroke: #9cc3dc; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.details .map .ref { fill: var(--ink-soft); }
+.details .map text { font-size: 8px; font-weight: 600; fill: var(--ink-soft); }
+.details .map .halo { fill: var(--accent); opacity: .2; transform-box: fill-box; transform-origin: center; animation: pin-pulse 1.8s ease-out infinite; }
+.details .map .pin { fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
+.details .map figcaption { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12.5px; color: var(--ink-soft); }
+.details .map figcaption svg { width: 13px; height: 13px; }
+@keyframes pin-pulse { from { transform: scale(.5); opacity: .45; } to { transform: scale(1.6); opacity: 0; } }
 .details .ties button svg { width: 13px; height: 13px; margin: 0 5px -2px 0; }
 .details .ties p { margin: 3px 0 8px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
 .details li small { color: var(--ink-faint); font-size: 12.5px; }
@@ -357,6 +378,7 @@ h1 span { color: var(--ink-faint); font-weight: 500; }
 .ov-marks { top: 4px; height: 10px; }
 .ov-marks i { position: absolute; top: 0; width: 10px; height: 10px; margin-left: -5px; border: 2px solid #fff; border-radius: 50%; background: var(--accent); }
 .ov-marks i.tie { background: #7c3aed; }
+.ov-marks i.kin { background: #15803d; }
 .ov-window {
   position: absolute;
   top: 3px;
