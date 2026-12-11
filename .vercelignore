@@ -1,0 +1,6 @@
+# The live site is only the page and its assets; keep repo-only files off it.
+.agents
+.amp
+README.md
+LICENSE
+LICENSE-CONTENT
