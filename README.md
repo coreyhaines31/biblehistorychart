@@ -18,7 +18,7 @@ It takes its idea from Sebastian Adams' *Synchronological Chart or Map of Histor
 - Choose an illustrated era, open Map with `M`, or use Split on larger screens to explore places alongside the chart. Choose a journey to play it stop by stop.
 - Dashed outlines flag disputed dates. Open the details for alternative views.
 
-No accounts, tracking, ads, or fees.
+No accounts, ads, or fees. Anonymous page analytics load through TracerKit.
 
 ## How it's built
 
