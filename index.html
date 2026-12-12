@@ -48,6 +48,7 @@
       </div>
     </nav>
     <div class="actions">
+      <button id="map-btn" type="button" class="about-btn pill" aria-label="Map" aria-pressed="false" aria-keyshortcuts="M" title="Map (M)"><span>Map</span></button>
       <button id="tours-btn" type="button" class="about-btn pill" aria-label="Guided tours"><span>Tours</span></button>
       <button id="rows-btn" type="button" class="about-btn pill" aria-label="Choose rows"><span>Rows</span></button>
       <button id="about-btn" type="button" class="about-btn" aria-label="About this chart"><span class="long">About</span><span class="short">?</span></button>
@@ -74,6 +75,19 @@
     <div class="ov-marks"></div>
     <div class="ov-window"></div>
   </div>
+
+  <section id="atlas" class="atlas" hidden aria-label="Map of the years on screen">
+    <div class="atlas-head">
+      <b>Where</b><span class="atlas-years"></span>
+      <div class="atlas-scope" role="group" aria-label="Map area">
+        <button type="button" data-scope="holy">Holy Land</button><button type="button" data-scope="region">Bible lands</button><button type="button" data-scope="world">World</button>
+      </div>
+      <button type="button" id="atlas-close" class="close" aria-label="Close map">×</button>
+    </div>
+    <svg class="atlas-map" role="img" aria-label="Places of the people and events on screen"></svg>
+    <p class="atlas-foot"></p>
+    <div class="atlas-routes"></div>
+  </section>
 
   <section id="tour" class="tour" hidden aria-live="polite">
     <p class="tour-step"></p>

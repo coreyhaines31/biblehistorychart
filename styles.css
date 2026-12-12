@@ -527,3 +527,68 @@ h1 .logo { display: block; width: auto; height: 38px; margin: -9px 0 -9px -9px; 
   .details .photo img { height: 150px; }
 }
 @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
+
+/* ── Map panel: where the people and events on screen happened ── */
+.atlas {
+  position: fixed;
+  left: 16px;
+  bottom: calc(var(--ov-safe) + 14px);
+  z-index: 14;
+  width: min(440px, calc(100vw - 32px));
+  padding: 10px 12px 10px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--line), 0 16px 40px rgba(0, 0, 0, .16);
+  animation: sheet-in .25s ease-out;
+}
+.atlas-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding-right: 30px; }
+.atlas-head b { font-size: 13px; }
+.atlas-years { color: var(--ink-soft); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.atlas-scope { display: flex; gap: 2px; margin-left: auto; padding: 2px; border-radius: 14px; background: var(--surface); }
+.atlas-scope button { height: 24px; padding: 0 9px; border: 0; border-radius: 12px; background: none; font-size: 12px; font-weight: 600; color: var(--ink-soft); cursor: pointer; white-space: nowrap; }
+.atlas-scope button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
+.atlas .close { top: 8px; right: 8px; width: 28px; height: 28px; }
+.atlas-map { display: block; width: 100%; height: auto; max-height: 38vh; border-radius: 10px; }
+.atlas-map .sea, .route-map .sea { fill: #e8f0f6; }
+.atlas-map .land, .route-map .land { fill: #fbfaf7; stroke: #cfd6dc; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.atlas-map .lake, .route-map .lake { fill: #e8f0f6; stroke: #b9cfe0; stroke-width: .8; vector-effect: non-scaling-stroke; }
+.atlas-map .river, .route-map .river { fill: none; stroke: #9cc3dc; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.atlas-map .pin { cursor: pointer; }
+.atlas-map .pin .dot { fill: var(--c); stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.atlas-map .pin.sel .dot { fill: var(--accent); }
+.atlas-map .pin .halo { fill: var(--accent); opacity: .2; transform-box: fill-box; transform-origin: center; animation: pin-pulse 1.8s ease-out infinite; }
+.atlas-map text, .route-map text { font-family: var(--sans); font-weight: 600; fill: var(--ink-soft); paint-order: stroke; stroke: rgba(255, 255, 255, .9); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.atlas-map .pin-label.sel, .route-map .stop-label.end, .atlas-map .stop-label.end { fill: var(--ink); }
+@media (hover: hover) { .atlas-map .pin:hover .dot { stroke: var(--ink); } }
+.route { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; opacity: .35; }
+.route.strong { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 1; animation: route-draw 1.4s ease-out .15s forwards; }
+.arrowhead { fill: var(--accent); opacity: .35; }
+.arrowhead.strong { opacity: 0; animation: fade-in .3s ease-out 1.4s forwards; }
+.stop { fill: #fff; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.stop.start { fill: var(--accent); }
+@keyframes route-draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+.atlas-foot { margin: 6px 0 0; color: var(--ink-soft); font-size: 12px; }
+.atlas-foot button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+.atlas-routes { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+.atlas-routes span { flex: none; align-self: center; color: var(--ink-faint); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.atlas-routes button { flex: none; height: 26px; padding: 0 10px; border: 0; border-radius: 13px; background: var(--surface); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.atlas-routes button.on { background: #fdeee6; color: var(--accent); }
+@media (hover: hover) { .atlas-routes button:not(.on):hover, .atlas-scope button:not([aria-pressed="true"]):hover { background: #ebebef; } }
+.pill.open { background: var(--ink); color: #fff; }
+.route-map .route-note { margin: 4px 0 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.45; }
+.route-map figcaption b { font-weight: 600; color: var(--ink); }
+/* Room to scroll the lowest rows clear of the panel, and keep the tour card beside it. */
+.atlas-open .lanes { padding-bottom: 46vh; }
+@media (min-width: 701px) {
+  .atlas-open .tour { left: calc(min(440px, 100vw - 32px) + 28px); width: min(380px, calc(100vw - 440px - 360px - 60px)); }
+  .atlas-open:not(.details-open) .tour { width: min(420px, calc(100vw - 440px - 60px)); }
+}
+@media (max-width: 700px) {
+  .atlas { left: 8px; right: 8px; width: auto; bottom: calc(var(--ov-safe) + 8px); padding: 8px 10px; }
+  .atlas-map { max-height: 30vh; }
+  .atlas-years { display: none; }
+  /* The details sheet has its own map, and the tour card sits at the bottom. */
+  .details-open .atlas { display: none; }
+  .touring .atlas { top: calc(var(--head-h, 56px) + 8px); bottom: auto; }
+}

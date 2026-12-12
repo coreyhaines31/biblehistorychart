@@ -159,6 +159,7 @@
     renderTicks();
     drawLinks();
     updateOverview();
+    updateAtlas();
   }
 
   /* Only items within a screen's width of the view are in the page, so redraws stay cheap at any
@@ -396,7 +397,7 @@
   scroller.addEventListener("scroll", () => {
     if (gliding) return; // each glide frame already redraws everything
     cancelAnimationFrame(tickFrame);
-    tickFrame = requestAnimationFrame(() => { if (nearEdge()) drawItems(); renderTicks(); fitLanes(false); stickLabels(); drawLinks(); updateOverview(); });
+    tickFrame = requestAnimationFrame(() => { if (nearEdge()) drawItems(); renderTicks(); fitLanes(false); stickLabels(); drawLinks(); updateOverview(); updateAtlas(); });
     clearTimeout(settle);
     settle = setTimeout(() => fitLanes(true), 250);
   });
@@ -458,6 +459,7 @@
     return typeof w === "string" ? PLACES[w] : w || null;
   }
   function mapHTML(it) {
+    if (ROUTES[it.id]) return routeHTML(it);
     const pl = placeOf(it);
     if (!pl) return "";
     const [lon, lat, name] = pl, R = MAPS.region, W = MAPS.world;
@@ -764,6 +766,7 @@
       search.select();
       return;
     }
+    if (e.key.toLowerCase() === "m" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) return toggleAtlas();
     if (e.key === "Escape") {
       if (e.target === search) return;
       if (!details.hidden) closeDetails();
@@ -778,9 +781,175 @@
   window.addEventListener("resize", () => { placeDetails(); setZoom(ppy); });
   placeDetails();
 
+  /* ── Maps: route lines for journeys, and the map panel of the years on screen ── */
+  const RM = MAPS.region, WM = MAPS.world;
+  const inRegion = ([lo, la]) => lo >= RM.box[0] && lo <= RM.box[1] && la >= RM.box[2] && la <= RM.box[3];
+  const proj = (m, [lo, la]) => (m === RM ? [(lo - RM.box[0]) * RM.k * RM.s, (RM.box[3] - la) * RM.s] : [(lo - WM.box[0]) * WM.s, (WM.box[3] - la) * WM.s]);
+  const stopOf = (s) => (typeof s === "string" ? PLACES[s] : s);
+  const landSVG = (m) => `<path class="land" d="${m.land}"/>${m === RM ? `<path class="lake" d="${RM.lakes}"/><path class="river" d="${RM.rivers}"/>` : ""}`;
+  const n1 = (v) => v.toFixed(1);
+  /* A label goes right of its point, or left if that is taken, or nowhere. `taken` collects boxes across calls. */
+  let view = null; // the map's viewBox, so labels stay inside it
+  function labelAt([x, y], text, f, taken, cls = "") {
+    const w = text.length * f * 0.56, h = f * 1.1;
+    for (const [lx, anchor] of [[x + f * 0.5, "start"], [x - f * 0.5, "end"]]) {
+      const box = [anchor === "start" ? lx : lx - w, y - h * 0.6, w, h];
+      if (view && (box[0] < view[0] || box[0] + box[2] > view[0] + view[2] || box[1] < view[1] || box[1] + box[3] > view[1] + view[3])) continue;
+      if (taken.some((t) => box[0] < t[0] + t[2] && t[0] < box[0] + box[2] && box[1] < t[1] + t[3] && t[1] < box[1] + box[3])) continue;
+      taken.push(box);
+      return `<text class="${cls}" x="${n1(lx)}" y="${n1(y + f * 0.35)}" text-anchor="${anchor}" style="font-size:${n1(f)}px">${esc(text)}</text>`;
+    }
+    return "";
+  }
+  /* Lines, arrowheads, stops, and labels for one journey, sized for a view vw units wide. */
+  function routeLayer(r, m, vw, { strong = true, taken = [] } = {}) {
+    const sw = vw / (strong ? 190 : 320), f = vw / 34, dot = vw / 150;
+    let out = "";
+    for (const p of r.paths) {
+      const xy = p.map((s) => proj(m, stopOf(s)));
+      const [px, py] = xy[xy.length - 2], [qx, qy] = xy[xy.length - 1], ang = Math.atan2(qy - py, qx - px), L = sw * 4.5;
+      const head = [[qx, qy], [qx - L * Math.cos(ang - 0.45), qy - L * Math.sin(ang - 0.45)], [qx - L * Math.cos(ang + 0.45), qy - L * Math.sin(ang + 0.45)]];
+      out += `<polyline class="route${strong ? " strong" : ""}" ${strong ? 'pathLength="1"' : ""} points="${xy.map(([x, y]) => `${n1(x)},${n1(y)}`).join(" ")}" style="stroke-width:${n1(sw * 10) / 10}${strong ? "" : `;stroke-dasharray:${n1(sw * 3)} ${n1(sw * 3)}`}"/>`;
+      out += `<path class="arrowhead${strong ? " strong" : ""}" d="M${head.map(([x, y]) => `${n1(x)} ${n1(y)}`).join("L")}Z"/>`;
+    }
+    if (!strong) return out;
+    // Each named stop once; the start and the ends first, so they keep their labels.
+    const stops = new Map();
+    r.paths.forEach((p) => p.forEach((s, i) => {
+      const st = stopOf(s), end = i === p.length - 1 || (i === 0 && !r.rays);
+      if (!stops.has(st[2])) stops.set(st[2], { xy: proj(m, st), end, start: i === 0 });
+      else if (end) stops.get(st[2]).end = true;
+    }));
+    const list = [...stops].sort((a, b) => b[1].end - a[1].end);
+    for (const [, s] of list) out += `<circle class="stop${s.start ? " start" : ""}" cx="${n1(s.xy[0])}" cy="${n1(s.xy[1])}" r="${n1(s.start ? dot * 1.5 : dot)}"/>`;
+    for (const [name, s] of list) out += labelAt(s.xy, name, s.end ? f : f * 0.85, taken, s.end ? "stop-label end" : "stop-label");
+    return out;
+  }
+  function routeHTML(it) {
+    const r = ROUTES[it.id], all = r.paths.flat().map((s) => proj(RM, stopOf(s)));
+    const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let w = Math.max(x1 - x0, 26) * 1.45, h = Math.max(y1 - y0, 17) * 1.45;
+    if (w / h < 1.5) w = h * 1.5; else h = w / 1.5;
+    const vx = (x0 + x1) / 2 - w / 2, vy = (y0 + y1) / 2 - h / 2;
+    view = [vx, vy, w, h];
+    return `<figure class="map route-map"><svg viewBox="${n1(vx)} ${n1(vy)} ${n1(w)} ${n1(h)}" role="img" aria-label="Map of ${esc(r.title)}">
+      <rect x="${n1(vx)}" y="${n1(vy)}" width="${n1(w)}" height="${n1(h)}" class="sea"/>${landSVG(RM)}${routeLayer(r, RM, w)}
+    </svg><figcaption>${icon("map")}<b>${esc(r.title)}</b></figcaption><p class="route-note">${esc(r.note)}</p></figure>`;
+  }
+
+  const atlas = $("#atlas"), atlasSvg = atlas.querySelector("svg"), mapBtn = $("#map-btn");
+  const SCOPES = {
+    holy: { m: RM, box: [206.3, 143, 58.7, 44] },
+    region: { m: RM, box: [0, 5, RM.w, RM.w * 0.75] },
+    world: { m: WM, box: [0, 0, WM.w, WM.h] },
+  };
+  let atlasOpen = false, scope = "region", atlasKey = "";
+  try { atlasOpen = localStorage.getItem("atlas") === "1"; scope = SCOPES[localStorage.getItem("atlasScope")] ? localStorage.getItem("atlasScope") : "region"; } catch {}
+  let baseKey = "";
+  function drawAtlasBase(m = SCOPES[scope].m, box = SCOPES[scope].box) {
+    const k = box.map(n1).join(" ");
+    atlas.querySelectorAll("[data-scope]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.scope === scope));
+    if (k === baseKey) return;
+    baseKey = k;
+    atlasSvg.setAttribute("viewBox", k);
+    atlasSvg.innerHTML = `<rect class="sea" x="${n1(box[0])}" y="${n1(box[1])}" width="${n1(box[2])}" height="${n1(box[3])}"/>${landSVG(m)}<g class="dyn"></g>`;
+    atlasKey = "";
+  }
+  /* A selected journey gets the map fitted to it, at the panel's shape, never closer than the Holy Land view. */
+  function routeBox(r, aspect) {
+    const all = r.paths.flat().map((s) => proj(RM, stopOf(s))), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let w = Math.max((x1 - x0) * 1.5, SCOPES.holy.box[2]), h = Math.max((y1 - y0) * 1.35, w / aspect);
+    w = Math.max(w, h * aspect);
+    return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, w / aspect];
+  }
+  function setScope(s) {
+    scope = s;
+    try { localStorage.setItem("atlasScope", s); } catch {}
+    updateAtlas();
+  }
+  function updateAtlas() {
+    if (!atlasOpen) return;
+    const a = Math.max(RANGE.start, yearAt(scroller.scrollLeft)), b = Math.min(RANGE.end, yearAt(scroller.scrollLeft + scroller.clientWidth));
+    atlas.querySelector(".atlas-years").textContent = `${fmtYear(a)} – ${b >= NOW ? "today" : fmtYear(b)}`;
+    const rank = maxRank();
+    const items = ITEMS.filter((it) => (it.rank <= rank || it.id === selected) && !hiddenLanes.has(it.lane) && it.start <= b && (it.end ?? it.start) >= a && placeOf(it));
+    const sc = SCOPES[scope], fit = sc.m === RM && ROUTES[selected];
+    const m = sc.m, box = fit ? routeBox(ROUTES[selected], sc.box[2] / sc.box[3]) : sc.box;
+    drawAtlasBase(m, box);
+    const key = `${baseKey}|${selected}|${items.map((i) => i.id).join()}`;
+    if (key === atlasKey) return;
+    atlasKey = key;
+    const [vx, vy, vw, vh] = box;
+    view = box;
+    const fits = (pl) => { const [x, y] = proj(m, pl); return (m !== RM || inRegion(pl)) && x >= vx && x <= vx + vw && y >= vy && y <= vy + vh; };
+    // Pins that would sit within a few pixels of each other share one, led by the most important item.
+    const order = [...items].sort((p, q) => (q.id === selected) - (p.id === selected) || p.rank - q.rank || p.start - q.start);
+    const near = vw * 0.03, clusters = [];
+    let away = 0;
+    for (const it of order) {
+      const pl = placeOf(it);
+      if (!fits(pl)) { away++; continue; }
+      const p = proj(m, pl), c = clusters.find((c) => Math.hypot(c.p[0] - p[0], c.p[1] - p[1]) < near);
+      if (c) { c.items.push(it); c.places.push(pl[2]); } else clusters.push({ p, places: [pl[2]], items: [it] });
+    }
+    // A shared pin is named for the place most of its items share.
+    for (const c of clusters) c.place = c.places.sort((u, v) => c.places.filter((q) => q === v).length - c.places.filter((q) => q === u).length)[0];
+    const taken = [], f = vw / 36, r0 = vw / 110;
+    const stopNames = new Set(ROUTES[selected] ? ROUTES[selected].paths.flat().map((st) => stopOf(st)[2]) : []);
+    const routeIds = Object.keys(ROUTES).filter((id) => id === selected || (m === RM && items.some((i) => i.id === id)));
+    let html = routeIds.filter((id) => id !== selected).map((id) => routeLayer(ROUTES[id], m, vw, { strong: false })).join("");
+    if (routeIds.includes(selected)) html += routeLayer(ROUTES[selected], m, vw, { taken });
+    const pins = clusters.map((c, i) => {
+      const top = c.items[0], n = c.items.length, sel = c.items.some((it) => it.id === selected);
+      const r = r0 * (1 + 0.2 * Math.min(n - 1, 5)), [x, y] = c.p;
+      // One item shows its name; a crowded place shows the place and a count.
+      const one = top.title.length > 24 ? `${top.title.slice(0, 22)}…` : top.title, place = c.place.replace(/ \(.*\)$/, "");
+      const text = sel && n > 1 ? `${ITEM_BY_ID[selected].title.slice(0, 24)} · ${place}` : n > 1 ? `${place} · ${n}` : one;
+      const label = (i < 12 || sel) && !(stopNames.has(c.place) && !sel) ? labelAt(c.p, text, sel ? f * 1.1 : f, taken, sel ? "pin-label sel" : "pin-label") : "";
+      return `<g class="pin${sel ? " sel" : ""}" data-pins="${c.items.map((it) => it.id).join(" ")}" style="--c:${LANE_BY_ID[top.lane].color}">
+        <title>${esc(c.place)}: ${esc(c.items.map((it) => it.title).join(", "))}</title>
+        ${sel ? `<circle class="halo" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 2.4)}"/>` : ""}<circle class="dot" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}"/>${label}</g>`;
+    });
+    // The selected pin draws last, on top.
+    atlasSvg.querySelector(".dyn").innerHTML = html + pins.slice(1).join("") + (pins[0] || "");
+    const foot = atlas.querySelector(".atlas-foot");
+    foot.innerHTML = `${clusters.length ? `${items.length - away} ${items.length - away === 1 ? "item" : "items"} on this map` : "Nothing on this map in these years"}${away && scope !== "world" ? ` · <button type="button" data-scope="world">${away} more elsewhere in the world</button>` : ""}`;
+    atlas.querySelectorAll("[data-route]").forEach((btn) => btn.classList.toggle("on", btn.dataset.route === selected));
+  }
+  atlas.querySelector(".atlas-routes").innerHTML = `<span>Journeys</span>` + Object.entries(ROUTES).map(([id, r]) => `<button type="button" data-route="${id}">${esc(r.title)}</button>`).join("");
+  atlas.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-scope]")?.dataset.scope;
+    if (s) return setScope(s);
+    const route = e.target.closest("[data-route]")?.dataset.route;
+    if (route) {
+      // Widen the map if the journey runs off it.
+      const { m, box: [vx, vy, vw, vh] } = SCOPES[scope];
+      if (m === RM && ROUTES[route].paths.flat().some((st) => { const [x, y] = proj(RM, stopOf(st)); return x < vx || x > vx + vw || y < vy || y > vy + vh; })) setScope("region");
+      return select(route, { center: true, smooth: true });
+    }
+    const ids = e.target.closest("[data-pins]")?.dataset.pins.split(" ");
+    // Tapping a shared pin again steps through the items at that place.
+    if (ids) select(ids.includes(selected) ? ids[(ids.indexOf(selected) + 1) % ids.length] : ids[0], { center: true, smooth: true });
+  });
+  function toggleAtlas(open = !atlasOpen) {
+    atlasOpen = open;
+    try { localStorage.setItem("atlas", open ? "1" : "0"); } catch {}
+    atlas.hidden = !open;
+    document.body.classList.toggle("atlas-open", open);
+    mapBtn.classList.toggle("open", open);
+    mapBtn.setAttribute("aria-pressed", open);
+    if (open) { baseKey = ""; updateAtlas(); }
+  }
+  mapBtn.insertAdjacentHTML("afterbegin", icon("map"));
+  mapBtn.onclick = () => toggleAtlas();
+  $("#atlas-close").onclick = () => toggleAtlas(false);
+
   /* ── Start ── */
   const narrow = window.innerWidth <= 700;
   ppy = narrow ? 0.5 : minPpy();
+  toggleAtlas(atlasOpen);
   render();
   zoomRange.value = toSlider(ppy);
   // "#hezekiah" opens an item; "#era-divided-kingdom" shows an era (links from the article pages).
