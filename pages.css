@@ -100,3 +100,5 @@ article a:not(.mc-bar):hover, .crumbs a:hover { text-decoration: underline; }
   .mc-track { min-height: calc(100% - 11px); }
   .mc-axis { margin-left: 24%; }
 }
+.foot.family { border-top: 0; padding-top: 0; margin-top: -24px; }
+.foot.family b { font-weight: 600; }

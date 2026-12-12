@@ -24,6 +24,7 @@ for (const [url, distance] of depth) {
   if (path === "/") assert(types.includes("WebSite"));
   else assert(types.includes("BreadcrumbList"), `Missing breadcrumbs: ${url}`);
   if (path === "/" || /^\/study-tools\/.+\/$/.test(path)) assert(types.includes("WebApplication"), url);
+  else if (path === "/about/") assert(types.includes("AboutPage"), url);
   else if (path.split("/").length === 3 && path !== "/methodology/") assert(types.includes("CollectionPage"), url);
   else assert(types.includes("Article"), url);
   for (const [, ref] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
