@@ -1,0 +1,12 @@
+.reference-list { padding-left: 2rem; overflow-wrap: anywhere; }
+.reference-list li { padding: 14px 0 14px 6px; border-bottom: 1px solid var(--line); }
+.reference-list li::marker { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.reference-list strong { font: 600 21px/1.3 var(--serif); }
+.reference-list .refs { margin-top: 4px; }
+.reference-filter:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--ink-soft); font-size: 14px; font-weight: 600; }
+.reference-filter input { flex: 1 1 200px; min-width: 0; padding: 9px 12px; font: 16px var(--sans); color: var(--ink); background: white; border: 1px solid var(--ink-faint); border-radius: 8px; }
+.reference-filter output { font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .reference-filter input { order: 1; flex-basis: 100%; }
+  .reference-filter output { margin-left: auto; }
+}

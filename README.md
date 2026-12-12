@@ -43,7 +43,9 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-The article pages in `people/`, `eras/`, `lists/`, and `world-when/`, plus `sitemap.xml` and `pages.js`, are generated from `data.js` and the hand-checked text in `tools/content/`. After changing either, run `node tools/build-pages.js` and commit the output.
+The [study library](https://biblehistorychart.org/library/) includes maps, family trees, timelines, comparisons, reference lists, interactive tools, and printable charts. The reading plan saves checked books in the current browser only.
+
+Edit `data.js`, `tools/content/`, or the relevant generator under `tools/`, then run `node tools/build-pages.js` and commit the output. This replaces the generated article and library directories, `sitemap.xml`, and `pages.js`. The PDFs in `downloads/` are separate static assets.
 
 Every push to `main` deploys biblehistorychart.org through Vercel. Files listed in `.vercelignore` stay in the repo but aren't published on the site.
 

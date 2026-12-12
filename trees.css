@@ -1,0 +1,22 @@
+.branches, #kinship { background: #fff; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
+.branch { border-top: 1px solid var(--line); }
+.branch summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
+.branch summary::marker, .branch summary:hover { color: var(--accent); }
+.branch > div { margin-left: 16px; font: 20px/1.6 var(--serif); }
+.branch .chips { font-family: var(--sans); }
+.branch .refs { margin: 10px 0 16px 16px; }
+.twigs { margin: 8px 0 0 6px; padding-left: 14px; border-left: 2px solid var(--accent); }
+.branches button, #kinship button { cursor: pointer; background: var(--accent); color: white; border: none; border-radius: 24px; padding: 10px 16px; min-height: 44px; font: 600 14px var(--sans); }
+.branches button { background: var(--surface); color: var(--accent); margin-bottom: 12px; }
+#kinship form { display: grid; gap: 12px; align-items: end; }
+#kinship label { font-size: 14px; font-weight: 600; min-width: 0; }
+#kinship select { display: block; width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--ink-faint); padding: 8px; font: 16px var(--sans); min-height: 44px; border-radius: 8px; }
+#kinship [aria-live]:not(:empty) { margin-top: 18px; }
+#kinship h2 { margin-top: 0; }
+#kinship ol { margin: 12px 0 0; padding-left: 26px; }
+#kinship li { border-top: 1px solid var(--line); padding: 8px 0; }
+#kinship li::marker { color: var(--ink-faint); font-size: 14px; }
+#kinship small { display: block; }
+@media (min-width: 640px) {
+  #kinship form { grid-template-columns: 1fr 1fr auto; }
+}

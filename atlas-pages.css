@@ -1,0 +1,40 @@
+.atlas, .atlas-scheme {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+.atlas-scheme { padding: 16px; background: #f4edda; }
+.atlas-scheme td + td, .atlas-scheme dd { padding-left: 14px; border-left: 3px solid #82b2bf; }
+.atlas-scheme dt { font-weight: 600; }
+.atlas-scheme dd { margin: 0 0 8px 4px; }
+.atlas svg { display: block; width: 100%; height: clamp(276px, 60vw, 364px); background: #c6dfe5; }
+.atlas svg text { font: 600 13px var(--sans); stroke: #fffdf3; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+.atlas svg [data-name] { cursor: pointer; }
+.atlas svg [data-name]:hover { fill: var(--accent); }
+.atlas-bar, .atlas-layers { display: flex; gap: 6px; padding: 10px; }
+.atlas-layers { flex-wrap: wrap; }
+.atlas-layers:empty { display: none; }
+.atlas button, .atlas input, .atlas select {
+  font: 500 16px var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 39px;
+  padding: 6px 9px;
+}
+.atlas input { width: calc(100% - 20px); margin: 10px; }
+.atlas select { flex: 1; min-width: 0; }
+.atlas button { min-width: 38px; cursor: pointer; }
+.atlas button:disabled { opacity: .45; cursor: default; }
+.atlas-layers button { flex: auto; font-size: 14px; border-bottom-width: 4px; }
+.atlas button:hover:not(:disabled), .atlas button[aria-pressed=true] { background: var(--ink); color: white; }
+.atlas-caption { padding: 0 12px; font-size: 15px; }
+.atlas-caption a { font-weight: 600; }
+.atlas small { display: block; font-size: 12px; padding: 4px 12px 12px; }
+@media print {
+  .atlas, .atlas-scheme { break-inside: avoid; }
+  .atlas input, .atlas-bar { display: none; }
+}

@@ -1,0 +1,240 @@
+{
+  "adam-and-eve": {
+    "title":"Adam and Eve’s Family Tree", "lede":"Genesis names three sons of Adam and Eve: Cain, Abel, and Seth. Two lines continue in the story, and some names occur in both.",
+    "ids":["adam","seth","enosh"], "branches":["eden","cain","seth","enoch"],
+    "question":"Were these their only children?",
+    "answer":["Genesis 5:4 mentions other sons and daughters without naming them. Genesis 4 has already introduced Cain’s wife but never gives her name or identifies her parents. The family list leaves that question open.","Eve names Seth after Cain kills Abel. Where the story of Cain’s descendants ends with Lamech’s boast about vengeance, the account of Seth’s son Enosh turns to people calling on the name of the Lord."],
+    "refs":["Genesis 4:8–17","Genesis 4:23–26","Genesis 5:3–5"], "related":["cain","adam-to-noah","adam-to-jesus"]
+  },
+  "cain": {
+    "title":"Cain’s Family Tree", "lede":"Cain names a city after his son Enoch. Six generations down the list from Cain, the story turns from city life to tents, music, and metalwork.",
+    "ids":["adam","seth"], "branches":["eden","cain","adah","zillah"],
+    "question":"Which Enoch and which Lamech?",
+    "answer":["Cain’s Enoch is the father of Irad. The Enoch who walks with God is a son of Jared in Seth’s line. Likewise, the Lamech who addresses Adah and Zillah is not the Lamech who names Noah in Genesis 5.","Jabal is associated with herders living in tents, Jubal with players of string and wind instruments, and Tubal-cain with bronze and iron. The text names their sister Naamah but gives her no occupation."],
+    "refs":["Genesis 4:17–24","Genesis 5:18–29"], "related":["adam-and-eve","adam-to-noah"]
+  },
+  "adam-to-noah": {
+    "title":"Adam to Noah: Ten Names in Genesis 5", "lede":"Count Adam as the first name and Noah as the tenth. The genealogy runs through Seth, not Cain, and repeats Jared below to join the two sections.",
+    "ids":["adam","seth","enoch","methuselah","noah"], "branches":["seth","enoch","noah"],
+    "question":"Can the ages date the flood?",
+    "answer":["Genesis 5 usually supplies an age at the birth of the next named son, the remaining years, and a total. Enoch breaks the rhythm: instead of the usual notice of death, the writer says that God took him.","Adding the fatherhood ages in the Hebrew Masoretic text gives 1,056 years to Noah’s birth. Genesis 7 adds 600 years to the flood. The Greek and Samaritan textual traditions have different figures, and converting any total to a BC date requires a separate anchor."],
+    "refs":["Genesis 5:1–32","Genesis 7:6"], "related":["adam-and-eve","noah-to-abraham"]
+  },
+  "noah": {
+    "title":"Noah’s Family Tree", "lede":"Shem, Ham, and Japheth are the three sons who leave the ark with Noah. Genesis 10 follows their branches in the opposite order, saving Shem for last.",
+    "ids":["noah","shem","peleg"], "branches":["noah","japheth","ham","shem","eber"],
+    "question":"Why are places on a family tree?",
+    "answer":["The Table of Nations groups peoples by kinship, land, and language. Mizraim is also the Hebrew name for Egypt. The list moves between individual stories, such as Nimrod’s, and whole communities. It does not map neatly onto modern nations or racial categories.","Noah’s words in Genesis 9 name Canaan, not Ham or all of Ham’s descendants, as the object of a curse. Claims of a curse on an entire race go beyond the passage."],
+    "refs":["Genesis 9:18–27","Genesis 10:6–12","Genesis 10:31–32"], "related":["shem","adam-to-noah","noah-to-abraham"]
+  },
+  "shem": {
+    "title":"Shem’s Family Tree", "lede":"Shem has five named sons in the Table of Nations. Genesis follows Arphaxad’s branch to Eber, then divides it between Peleg and Joktan.",
+    "ids":["shem","peleg","terah"], "branches":["shem","peleg","eber","terah"],
+    "question":"Where does Joktan’s line go?",
+    "answer":["Genesis 10 lists thirteen sons of Joktan and describes the extent of their settlements. Genesis 11 returns to the other brother, Peleg. Reading straight through the chapters can make these parallel branches look like one long sequence.","Peleg’s name is linked to a division of the earth. The account of Babel follows soon after, but the writer does not specify exactly how the division occurred or date it to an independently known event."],
+    "refs":["Genesis 10:21–31","Genesis 11:1–9","Genesis 11:16–20"], "related":["noah","noah-to-abraham"]
+  },
+  "noah-to-abraham": {
+    "title":"Noah to Abraham: The Line Through Shem", "lede":"Follow Shem, Arphaxad, Shelah, Eber, and Peleg to Reu, Serug, Nahor, Terah, and finally Abram, later called Abraham.",
+    "ids":["noah","shem","peleg","terah","abraham"], "branches":["noah","peleg","terah","sons"],
+    "question":"Why do some lists have another name?",
+    "answer":["Luke 3:36 includes Cainan between Arphaxad and Shelah in many editions, as does a Greek tradition of Genesis. The Hebrew text of Genesis 11 followed here goes straight from Arphaxad to Shelah.","A second difficulty concerns Terah’s age. Genesis 11:26 groups three sons under the age seventy. It doesn’t say they were triplets or that Abram, named first, was the eldest. A chronology that fixes Abram’s birth must make an interpretive choice."],
+    "refs":["Genesis 11:10–32","Genesis 17:5","Luke 3:34–36","Acts 7:2–4"], "related":["adam-to-noah","terah","adam-to-jesus"]
+  },
+  "terah": {
+    "title":"Terah’s Family Tree", "lede":"Terah’s sons are Abram, Nahor, and Haran. Haran’s children connect the stories of Lot and Rebekah, even though the two households travel in different directions.",
+    "ids":["terah","abraham","rebekah"], "branches":["sons","haran","nahor","bethuel"],
+    "question":"Why does Nahor appear twice?",
+    "answer":["Terah’s father and one of his sons share a name. The younger Nahor marries Milcah, the daughter of his brother Haran. Their son Bethuel becomes the father of Rebekah, who marries Abraham’s son Isaac.","Genesis distinguishes Haran the man, who dies in Ur, from Haran the stopping place on Terah’s journey. English spellings often hide the different initial consonants in Hebrew."],
+    "refs":["Genesis 11:22–32","Genesis 22:20–24","Genesis 24:15"], "related":["lot","abraham","rebekah"]
+  },
+  "lot": {
+    "title":"Lot’s Family Tree", "lede":"Lot is Abraham’s nephew, the son of Abraham’s brother Haran. Genesis traces two neighboring peoples, Moab and Ammon, to Lot’s household.",
+    "ids":["abraham","terah"], "branches":["sons","haran","lot"],
+    "question":"Why is Lot sometimes called Abraham’s brother?",
+    "answer":["Genesis 14:12 identifies Lot as the son of Abram’s brother. A few verses later some translations call Lot his brother, using a kinship term broadly. Their rescue story makes sense alongside the earlier account of the two men dividing their grazing land.","After the destruction of Sodom, Genesis describes Lot’s two daughters getting him drunk and conceiving children by him. The account names their sons Moab and Ben-ammi but gives neither daughter a name. Deuteronomy remembers both peoples as descendants of Lot."],
+    "refs":["Genesis 13:5–12","Genesis 14:12–16","Genesis 19:30–38","Deuteronomy 2:9,19"], "related":["terah","ruth"]
+  },
+  "abraham": {
+    "title":"Abraham’s Family Tree", "lede":"Abraham has eight named sons in Genesis: Ishmael by Hagar, Isaac by Sarah, and six by Keturah. The family reaches well beyond the line of Isaac and Jacob.",
+    "ids":["abraham","sarah","ishmael","isaac"], "branches":["hagar","sarah","keturah","midian","twins","ishmael"],
+    "question":"Why does the story follow Isaac?",
+    "answer":["When Abraham asks about Ishmael, God promises him twelve chiefs and a great nation, then names Isaac as the child through whom the covenant will continue. The distinction between a blessing and this particular covenant matters for reading the two family lists.","Genesis 25 gives Isaac the estate and describes gifts sent east with the other sons. At Abraham’s burial the story brings Isaac and Ishmael back together at the cave of Machpelah, where Abraham had buried Sarah."],
+    "refs":["Genesis 17:18–21","Genesis 23:19","Genesis 25:1–10"], "related":["terah","sarah","hagar","ishmael","isaac","abraham-judaism-christianity-islam","abraham-to-jesus"]
+  },
+  "sarah": {
+    "title":"Sarah’s Family Tree", "lede":"Sarah gives birth to Isaac and becomes the grandmother of Esau and Jacob. Genesis records her death before Isaac meets Rebekah.",
+    "ids":["sarah","abraham","isaac","rebekah"], "branches":["sarah","twins","hagar"],
+    "question":"Was Sarah also related to Abraham by birth?",
+    "answer":["In his explanation to Abimelech, Abraham says Sarah is his father’s daughter but not his mother’s daughter. Genesis 11 lists her as Terah’s daughter-in-law and does not name her mother. The account gives no explicit identification of Sarah with Haran’s daughter Iscah.","Sarah’s place in Isaac’s life continues after her death. The narrator ends the long search for a wife with Isaac taking Rebekah into Sarah’s tent and finding comfort after losing his mother."],
+    "refs":["Genesis 11:29–31","Genesis 20:10–13","Genesis 24:67"], "related":["abraham","hagar","isaac"]
+  },
+  "hagar": {
+    "title":"Hagar’s Family Tree", "lede":"Hagar, Sarah’s Egyptian servant, is Ishmael’s mother. In the wilderness she receives a promise about descendants, and later she finds her son a wife from Egypt.",
+    "ids":["ishmael","sarah","abraham"], "branches":["hagar","ishmael","mahalath","esau"],
+    "question":"What changes between the two wilderness stories?",
+    "answer":["In Genesis 16 Hagar is pregnant and fleeing harsh treatment. A messenger tells her to return and gives her son a name associated with God hearing her affliction. In Genesis 21 she leaves Abraham’s household with Ishmael after Isaac’s weaning. This time God hears the boy, and Hagar sees a well.","Genesis 21 closes their story in Paran. The next family list names Ishmael’s sons but never supplies a personal name for the Egyptian wife Hagar chose."],
+    "refs":["Genesis 16:1–16","Genesis 21:8–21"], "related":["sarah","ishmael","abraham"]
+  },
+  "ishmael": {
+    "title":"Ishmael’s Descendants and Islamic Tradition", "lede":"Genesis names twelve sons of Ishmael and a daughter who marries Esau. Muslim tradition also traces Muhammad’s ancestry to Ishmael. The sources tell different parts of that story.",
+    "ids":["ishmael","abraham","isaac"], "branches":["hagar","ishmael","mahalath","esau"],
+    "question":"Does Genesis give a line to Muhammad?",
+    "answer":["Genesis 25 describes twelve chiefs and their settlements from Havilah to Shur. The twelve recall the promise made to Abraham in Genesis 17, before Isaac’s birth. The list does not extend through later Arabian generations or identify all Arabs with one family.","The Qur’an describes Abraham and Ishmael raising the foundations of the House (Qur’an 2:125–129), understood in Islam as the Kaaba in Mecca. Muslim genealogical tradition connects Muhammad, of the Quraysh, with Ishmael through Adnan. The intervening names vary and cannot be independently verified generation by generation. For that reason there is no continuous line here to Muhammad."],
+    "refs":["Genesis 17:20","Genesis 25:12–18","Genesis 28:9"], "related":["hagar","esau","abraham-judaism-christianity-islam"]
+  },
+  "abraham-judaism-christianity-islam": {
+    "title":"Abraham in Judaism, Christianity, and Islam", "lede":"Abraham’s sons Isaac and Ishmael are brothers. To see why three faiths look back to one patriarch, it helps to separate family descent from covenant and religious belonging.",
+    "ids":["abraham","ishmael","isaac","jacob"], "branches":["sarah","hagar","twins","ishmael"],
+    "question":"What does it mean to call Abraham a father?",
+    "answer":["In Jewish tradition Abraham stands with Isaac and Jacob among the patriarchs. Genesis names Isaac in the covenant promise. Jacob receives the name Israel, the name also borne by the people. The family story alone does not describe all the ways people become Jewish.","In Christianity Matthew introduces Jesus as a descendant of Abraham through Isaac and Jacob. Paul also calls people of faith children of Abraham, an argument that includes Gentiles without claiming that their biological ancestry has changed.","In Islam Ibrahim is a prophet and an example of devotion to one God (Qur’an 3:65–68). The Qur’an associates him with Ismail at the House in Mecca and records his thanks for both Ismail and Ishaq (2:127; 14:39). Muslim identity does not require descent from Ishmael."],
+    "refs":["Genesis 17:19–21","Genesis 35:9–12","Matthew 1:1–2","Galatians 3:6–9"], "related":["abraham","ishmael","abraham-to-jesus"]
+  },
+  "isaac": {
+    "title":"Isaac’s Family Tree", "lede":"Isaac and Rebekah have twin sons: Esau, born first, and Jacob, born holding his brother’s heel. Their descendants appear as Edom and Israel.",
+    "ids":["isaac","abraham","rebekah","jacob"], "branches":["sarah","twins","edom","leah","rachel"],
+    "question":"Did Jacob buy the blessing?",
+    "answer":["Genesis tells two separate stories. Esau sells his birthright to Jacob for food in chapter 25. In chapter 27 Jacob disguises himself as Esau and receives the blessing Isaac intended for his older son. Esau himself recalls both moments when he learns what happened.","The next blessing takes place openly. Isaac sends Jacob to Rebekah’s family to find a wife and invokes the blessing of Abraham. Much later the twins come together to bury Isaac."],
+    "refs":["Genesis 25:29–34","Genesis 27:30–38","Genesis 28:1–5","Genesis 35:27–29"], "related":["rebekah","esau","jacob"]
+  },
+  "rebekah": {
+    "title":"Rebekah’s Family Tree", "lede":"Rebekah is the daughter of Bethuel, sister of Laban, and mother of Jacob and Esau. Her brother’s daughters Leah and Rachel become her daughters-in-law.",
+    "ids":["rebekah","isaac","jacob","rachel-leah"], "branches":["bethuel","twins","laban","nahor","sons"],
+    "question":"How are Isaac and Rebekah related?",
+    "answer":["Trace the line back one generation at a time. Isaac’s father Abraham and Bethuel’s father Nahor are brothers. Isaac and Bethuel are therefore first cousins, making Isaac and Bethuel’s daughter Rebekah first cousins once removed through this branch.","The same family connection shapes Jacob’s journey. Rebekah tells him to take refuge with her brother Laban. Isaac tells him to marry one of Laban’s daughters. Both instructions point to the same household."],
+    "refs":["Genesis 24:15,24","Genesis 27:41–45","Genesis 28:1–5"], "related":["terah","isaac","rachel-and-leah"]
+  },
+  "esau": {
+    "title":"Esau’s Family Tree", "lede":"Esau, also called Edom, has five named sons in Genesis 36. His eldest, Eliphaz, is the father of Amalek by Timna.",
+    "ids":["isaac","rebekah","jacob","ishmael"], "branches":["twins","edom","amalek","mahalath","esau"],
+    "question":"Why do the names of Esau’s wives change?",
+    "answer":["Genesis 28 calls Ishmael’s daughter Mahalath. Genesis 36 calls a wife Basemath and gives the same two clues: daughter of Ishmael and sister of Nebaioth. Elsewhere Basemath is the name of a daughter of Elon. Some readers propose alternate names; the passages themselves provide no complete key.","The list of sons here follows Genesis 36 without assigning the children to names from the earlier accounts. It locates their births in Canaan before describing Esau’s move to the hill country of Seir."],
+    "refs":["Genesis 26:34–35","Genesis 28:9","Genesis 36:1–12"], "related":["isaac","ishmael","jacob"]
+  },
+  "jacob": {
+    "title":"Jacob’s Family Tree", "lede":"Jacob, also called Israel, has twelve named sons and a daughter, Dinah, in the birth narratives. Follow the children by their mothers: Leah, Bilhah, Zilpah, and Rachel.",
+    "ids":["jacob","rachel-leah","joseph"], "branches":["leah","bilhah","zilpah","rachel","joseph"],
+    "question":"Is this the birth order?",
+    "answer":["Grouping by mother separates siblings who appear together in the birth story. Leah first bears Reuben, Simeon, Levi, and Judah. Bilhah’s Dan and Naphtali and Zilpah’s Gad and Asher appear before Leah’s Issachar, Zebulun, and Dinah. Then comes Rachel’s Joseph.","Benjamin arrives later, on the journey near Ephrath. Rachel dies giving birth. The account pauses to record two names for the boy: Ben-oni from his mother and Benjamin from his father."],
+    "refs":["Genesis 29:31–35","Genesis 30:1–24","Genesis 35:16–20"], "related":["rachel-and-leah","twelve-tribes-of-israel","joseph","judah","levi"]
+  },
+  "rachel-and-leah": {
+    "title":"Rachel and Leah’s Family Tree", "lede":"Leah and Rachel are sisters, daughters of Laban and first cousins of Jacob through his mother Rebekah. Four women bear the children in Jacob’s household.",
+    "ids":["rachel-leah","jacob","rebekah","joseph"], "branches":["laban","bethuel","leah","rachel","bilhah","zilpah"],
+    "question":"Why keep Bilhah and Zilpah separate?",
+    "answer":["Rachel gives her servant Bilhah to Jacob and takes part in naming Dan and Naphtali. Leah does the same with Zilpah, naming Gad and Asher. The women who name the children and the women who bear them are different in these accounts.","When Genesis 46 counts the people going to Egypt, it groups even the grandchildren under Leah, Zilpah, Rachel, and Bilhah. The totals for each group count descendants, not just children born to the four women."],
+    "refs":["Genesis 29:16–30","Genesis 30:1–13","Genesis 46:8–25"], "related":["rebekah","jacob","twelve-tribes-of-israel"]
+  },
+  "twelve-tribes-of-israel": {
+    "title":"The Twelve Tribes of Israel: Family Tree", "lede":"Start with Jacob’s twelve sons. In the land allotments, Joseph’s sons Ephraim and Manasseh take two places, and Levi has towns instead of a single tribal territory.",
+    "ids":["jacob","joseph","moses","joshua"], "branches":["leah","bilhah","zilpah","rachel","joseph","levi"],
+    "question":"How can two different lists both count twelve?",
+    "answer":["For the blessings in Genesis 49, count Reuben, Simeon, Levi, Judah, Zebulun, Issachar, Dan, Gad, Asher, Naphtali, Joseph, and Benjamin. Dinah is part of the family but does not head a tribe in that list.","For the land division, subtract Levi and Joseph and add Ephraim and Manasseh. Jacob had already claimed those two grandsons alongside his sons. Joshua 14 spells out the change. The two half-tribes of Manasseh on either side of the Jordan still represent one son of Joseph."],
+    "refs":["Genesis 48:5–6","Genesis 49:1–28","Joshua 13:29–33","Joshua 14:1–5"], "related":["jacob","joseph","levi"]
+  },
+  "joseph": {
+    "title":"Joseph’s Family Tree", "lede":"Joseph and Benjamin are the sons of Jacob and Rachel. In Egypt Joseph marries Asenath, daughter of Potiphera, priest of On, and becomes father to Manasseh and Ephraim.",
+    "ids":["joseph","jacob","rachel-leah"], "branches":["rachel","joseph","manasseh"],
+    "question":"Why is the younger son often named first?",
+    "answer":["Joseph positions Manasseh, his firstborn, by Jacob’s right hand for the blessing. Jacob crosses his hands and puts his right hand on Ephraim. When Joseph tries to correct him, Jacob says he knows what he is doing and predicts a greater future for the younger brother.","Both boys receive a place in the inheritance. Genesis 50 ends with Joseph living to see more generations, including children of Manasseh’s son Machir."],
+    "refs":["Genesis 41:45–52","Genesis 48:8–20","Genesis 50:22–23"], "related":["jacob","twelve-tribes-of-israel"]
+  },
+  "judah": {
+    "title":"Judah and Tamar’s Family Tree", "lede":"Judah is the father of Er, Onan, and Shelah, and later of twins by Tamar. The line to David runs through Perez, one of those twins.",
+    "ids":["jacob","joseph","ruth","david"], "branches":["leah","judah","tamar","perez","ruth","obed"],
+    "question":"How can Tamar be Judah’s daughter-in-law and the mother of his sons?",
+    "answer":["Tamar marries Er and is widowed. Onan then dies after refusing to provide offspring for his brother. Judah promises Shelah to Tamar but does not give him to her. Tamar disguises herself and takes Judah’s seal, cord, and staff as pledges. When she presents them, Judah acknowledges his own failure.","At the twins’ birth a thread marks Zerah’s hand, but Perez emerges first. Centuries later, in the story of Ruth, Bethlehem’s elders explicitly invoke the house of Perez in their blessing for Boaz."],
+    "refs":["Genesis 38:6–30","Ruth 4:11–12","Matthew 1:3"], "related":["jacob","ruth","david"]
+  },
+  "levi": {
+    "title":"Levi’s Family Tree", "lede":"Gershon, Kohath, and Merari head three Levitical families. Moses, Aaron, and Miriam belong to the branch of Kohath through Amram.",
+    "ids":["jacob","moses","aaron"], "branches":["leah","levi","kohath","amram","aaron"],
+    "question":"Was every Levite a priest?",
+    "answer":["Numbers assigns the Levites to help Aaron and his sons. The Gershonites care for coverings and curtains, the Kohathites for sacred furnishings, and the Merarites for structural pieces such as frames and pillars. The priesthood in this arrangement is reserved to Aaron’s family.","Exodus 6 starts a list with Reuben and Simeon, follows Levi down to Aaron’s grandson Phinehas, then stops. The closing verses identify Moses and Aaron. The list explains who these leaders are rather than surveying all twelve tribes."],
+    "refs":["Numbers 3:5–10","Numbers 3:21–37","Exodus 6:14–27"], "related":["moses","aaron","twelve-tribes-of-israel"]
+  },
+  "moses": {
+    "title":"Moses’ Family Tree", "lede":"Moses is the son of Amram and Jochebed, brother of Aaron and Miriam, and husband of Zipporah. Their sons are Gershom and Eliezer.",
+    "ids":["moses","aaron","miriam","joshua"], "branches":["amram","moses","levi","kohath","aaron"],
+    "question":"What became of Moses’ sons?",
+    "answer":["When Jethro brings the family to Moses in the wilderness, Exodus explains each boy’s name. Gershom recalls life as a foreigner; Eliezer recalls the help that saved Moses from Pharaoh. Chronicles counts their descendants among the Levites and names Shebuel and Rehabiah in the next generation.","Neither son takes Moses’ place as leader. Numbers describes Joshua son of Nun receiving that commission. The short sequence from Levi to Moses in Exodus 6 establishes a family line; its names alone cannot settle how long Israel spent in Egypt."],
+    "refs":["Exodus 18:1–6","1 Chronicles 23:14–17","Numbers 27:15–23"], "related":["levi","aaron"]
+  },
+  "aaron": {
+    "title":"Aaron’s Family Tree", "lede":"Aaron and Elisheba have four sons: Nadab, Abihu, Eleazar, and Ithamar. Only the younger two continue the priestly lines in the wilderness account.",
+    "ids":["aaron","moses","miriam"], "branches":["amram","aaron","eleazar"],
+    "question":"Who succeeds Aaron?",
+    "answer":["Numbers records that Nadab and Abihu died without children after presenting unauthorized fire. At Mount Hor, Moses removes Aaron’s garments and puts them on Eleazar before Aaron dies. The transfer of clothing marks the passage of office.","Phinehas is Eleazar’s son, not a fifth son of Aaron. Although the story turns to this branch, Ithamar’s descendants also serve. Chronicles later organizes priestly divisions from both houses."],
+    "refs":["Numbers 3:1–4","Numbers 20:22–29","1 Chronicles 24:1–6"], "related":["levi","moses"]
+  },
+  "ruth": {
+    "title":"Ruth and Boaz’s Family Tree", "lede":"Ruth is David’s great-grandmother. Her son Obed is the father of Jesse, and Jesse is David’s father. Naomi’s part in the story calls for a second branch.",
+    "ids":["ruth","david"], "branches":["ruth","obed","naomi","mahlon","perez"],
+    "question":"Why do the neighbors say Naomi has a son?",
+    "answer":["Ruth is Naomi’s daughter-in-law through Mahlon, who dies in Moab. At Bethlehem’s gate Boaz ties his marriage to Ruth to preserving the dead man’s name with his inheritance. The women celebrate the restoration of Naomi’s household when she takes the baby into her arms.","The closing list names Boaz as Obed’s father. Matthew also names Ruth as his mother. Reading the neighbors’ celebration alongside the genealogy keeps Naomi’s care for the child distinct from giving birth to him."],
+    "refs":["Ruth 1:1–5","Ruth 4:9–22","Matthew 1:5–6"], "related":["judah","david","abraham-to-jesus"]
+  },
+  "saul": {
+    "title":"King Saul’s Family Tree", "lede":"Jonathan and Michal connect Saul’s household to David in different ways: Jonathan makes a covenant with David, and Michal becomes David’s wife.",
+    "ids":["saul","jonathan","david"], "branches":["saul","michal","jonathan"],
+    "question":"Who is the Mephibosheth at David’s table?",
+    "answer":["In 2 Samuel 9 David seeks a survivor of Saul’s house for Jonathan’s sake. He restores land to Jonathan’s son Mephibosheth and gives him a place at the royal table. This Mephibosheth has a son of his own named Mica.","Another Mephibosheth is a son of Saul by Rizpah. The account in 2 Samuel 21 distinguishes them in adjacent verses: David spares Jonathan’s son because of their covenant. The children named in 1 Samuel 14 therefore do not exhaust Saul’s family."],
+    "refs":["1 Samuel 18:1–4","2 Samuel 9:1–13","2 Samuel 21:7–8"], "related":["david","solomon"]
+  },
+  "david": {
+    "title":"David’s Family Tree", "lede":"David is a son of Jesse and great-grandson of Ruth and Boaz. His children include Absalom and Adonijah in Hebron, and Nathan and Solomon in Jerusalem.",
+    "ids":["david","ruth","bathsheba","solomon"], "branches":["jesse","bathsheba","hebron","ruth","obed","michal","rehoboam"],
+    "question":"Why does Solomon succeed David instead of an older son?",
+    "answer":["Amnon dies on Absalom’s orders, and Absalom dies during his revolt. Adonijah gathers supporters while David is still alive. Bathsheba and the prophet Nathan bring the matter to David, who orders Solomon to be anointed. The prophet is a different Nathan from David’s son in the tree.","These are selected children. Chronicles also names Tamar and other sons. It numbers David seventh among Jesse’s sons, while 1 Samuel describes eight sons with David youngest. Neither passage explains the difference."],
+    "refs":["2 Samuel 13:28–29","2 Samuel 18:14–15","1 Kings 1:5–40","1 Chronicles 3:1–9","1 Samuel 17:12–14"], "related":["ruth","saul","solomon","matthew-vs-luke"]
+  },
+  "solomon": {
+    "title":"Solomon’s Family Tree", "lede":"Solomon is the son of David and Bathsheba. His son Rehoboam, whose mother is Naamah the Ammonite, continues David’s royal line in Judah.",
+    "ids":["solomon","david","rehoboam","jeroboam1"], "branches":["bathsheba","rehoboam","kings","omitted"],
+    "question":"Were Rehoboam and Jeroboam brothers?",
+    "answer":["Their similar names mark a fork in the political story, not two sons of Solomon. Jeroboam is introduced as the son of Nebat and Zeruah, an Ephraimite who worked for Solomon. Rehoboam inherits the throne but rejects a request to ease his father’s burdens.","The northern tribes turn to Jeroboam. From this point the succession of northern kings and the family line of David in Judah need separate lists. Rehoboam’s son Abijah appears as Abijam in Kings."],
+    "refs":["1 Kings 11:26–28","1 Kings 12:1–20","1 Kings 14:21,31","2 Chronicles 12:16"], "related":["david","kings-of-judah"]
+  },
+  "kings-of-judah": {
+    "title":"Family Tree of the Kings of Judah", "lede":"Trace Solomon’s descendants from Rehoboam to Jehoiachin. The line of fathers and sons differs from the order in which rulers took the throne.",
+    "ids":["rehoboam","uzziah","hezekiah","josiah","jehoiachin"], "branches":["rehoboam","kings","omitted","judahKings","exile","return"],
+    "question":"Which rulers disappear from a line of descent?",
+    "answer":["Athaliah rules between the death of her son Ahaziah and the enthronement of her grandson Joash. Following the father’s line from Ahaziah to Joash skips her reign entirely. The tree uses Uzziah for the king called Azariah in 1 Chronicles 3.","At the other end, Jehoiachin is succeeded by his uncle, whom the Babylonian king renames Zedekiah. A list of reigns ends with Zedekiah, but Matthew follows the exiled Jehoiachin, also called Jeconiah, into the next generation."],
+    "refs":["2 Kings 11:1–4","2 Kings 24:12–18","1 Chronicles 3:10–17","Matthew 1:11–12"], "related":["solomon","abraham-to-jesus"]
+  },
+  "jesus": {
+    "title":"Jesus’ Family Tree", "lede":"Mary is Jesus’ mother. Joseph of Nazareth is her husband and raises Jesus with her. The Gospels trace the family back to David but give different names along the way.",
+    "ids":["jesus","mary","john-baptist","james"], "branches":["mary","household","marriage","brothers","maryKin","john","return","luke"],
+    "question":"What do the Gospels mean by family?",
+    "answer":["Matthew repeatedly names a father and then a son, but at Joseph the sentence changes. Joseph is the husband of Mary, of whom Jesus was born. Joseph gives the child his name. Luke calls Jesus the supposed son of Joseph and describes Mary and Joseph searching for him together in Jerusalem.","Mark names four brothers and mentions sisters without naming them. Christian traditions differ over whether these are other children of Mary, children of Joseph from a prior marriage or other close relatives. The tree keeps Mark’s wording without assigning them parents."],
+    "refs":["Matthew 1:16–25","Luke 2:41–52","Luke 3:23","Mark 6:3"], "related":["mary","matthew-vs-luke","adam-to-jesus","abraham-to-jesus"]
+  },
+  "mary": {
+    "title":"Mary’s Family Tree", "lede":"Luke connects the households of Mary and Elizabeth before either Jesus or John is born. Their precise relationship is harder to pin down than the familiar word “cousin” suggests.",
+    "ids":["mary","jesus","john-baptist"], "branches":["maryKin","john","mary","marriage","household"],
+    "question":"Were Jesus and John the Baptist second cousins?",
+    "answer":["The King James Version calls Elizabeth Mary’s cousin in Luke 1:36. The Greek kinship term can mean a female relative without specifying which generation or how close. Calling the boys second cousins would require more information about their mothers’ parents.","Luke places Elizabeth among Aaron’s descendants and identifies her husband Zechariah as a priest. That tells us about John’s family but does not establish Mary’s tribal affiliation. The canonical Gospels do not give the names of Mary’s parents."],
+    "refs":["Luke 1:5–7","Luke 1:26–45","Luke 1:57–66"], "related":["jesus","aaron","matthew-vs-luke"]
+  },
+  "adam-to-jesus": {
+    "title":"Adam to Jesus: A Family Tree Across the Bible", "lede":"Follow the names from Adam to Noah, through Abraham and Judah to David, then compare the routes to Joseph of Nazareth. The joins between books are part of the story.",
+    "ids":["adam","noah","abraham","david","jesus"], "branches":["seth","enoch","noah","peleg","terah","sons","sarah","twins","leah","tamar","perez","ruth","obed","bathsheba","rehoboam","kings","omitted","judahKings","exile","return","luke","household","mary"],
+    "question":"Does one passage cover the whole distance?",
+    "answer":["Luke 3 works backward from Jesus to Adam and finally to God. Read it from the bottom up to follow the direction of this chart. One difference appears early: Luke includes Cainan between Arphaxad and Shelah where the Hebrew Genesis list does not.","This overview uses Genesis and Ruth to reach David, then shows the kings in Chronicles and the post-exile line in Matthew. Luke’s shorter display here is an alternative route from David, not a continuation of Matthew. Neither the number of printed names nor the timeline establishes an exact span of years."],
+    "refs":["Luke 3:23–38","Genesis 11:10–26","Ruth 4:18–22","Matthew 1:1–17"], "related":["adam-to-noah","noah-to-abraham","abraham-to-jesus","matthew-vs-luke"]
+  },
+  "abraham-to-jesus": {
+    "title":"Abraham to Jesus: The Line Through David", "lede":"Matthew opens with Abraham, David, and Jesus. Follow the family through Judah, Perez, and Boaz to David, then through Solomon’s royal house to the exile and Joseph of Nazareth.",
+    "ids":["abraham","david","zerubbabel","jesus"], "branches":["sarah","twins","leah","tamar","perez","ruth","obed","bathsheba","rehoboam","kings","omitted","judahKings","exile","return","marriage","mary","household"],
+    "question":"Why does the chart have more names than Matthew?",
+    "answer":["Matthew arranges the genealogy in three groups of fourteen around David and the deportation to Babylon. Compare Jehoram and Uzziah in Matthew with Chronicles: Ahaziah, Joash, and Amaziah stand between them in the longer record. This tree restores those kings and also shows Jehoiakim between Josiah and Jehoiachin.","Matthew draws attention to Tamar, Rahab, Ruth, and the wife of Uriah before naming Mary. At Mary the repeated pattern changes. Joseph is her husband and names Jesus, not the biological father in Matthew’s birth account."],
+    "refs":["Matthew 1:1–25","1 Chronicles 3:10–16"], "related":["abraham","judah","kings-of-judah","matthew-vs-luke"]
+  },
+  "matthew-vs-luke": {
+    "title":"Jesus’ Genealogy: Matthew vs. Luke", "lede":"Matthew moves from Abraham toward Jesus. Luke starts with Jesus and works back to Adam. The clearest fork comes at David: Matthew follows Solomon, Luke follows Nathan.",
+    "ids":["jesus","mary","john-baptist"], "branches":["bathsheba","luke","return","marriage","household","mary"],
+    "question":"Who is Joseph’s father, Jacob or Heli?",
+    "answer":["Matthew 1:16 names Jacob as Joseph’s father. Luke 3:23 places Heli after Joseph. Even where the lists share the names Shealtiel and Zerubbabel, the surrounding names differ: Matthew has Jeconiah before them and Abiud after, Luke has Neri and Rhesa when read toward Jesus.","Some harmonizations suggest legal and biological lines, or that Luke traces Mary’s ancestry. Neither Gospel says Heli was Mary’s father or explains the difference that way. It is safer to compare the two sequences separately.","Placement gives another clue to each writer’s purpose. Matthew begins his book with the genealogy and its groups of fourteen. Luke places his after Jesus’ baptism, between the voice calling Jesus Son and the testing of that identity in the wilderness."],
+    "refs":["Matthew 1:1–17","Luke 3:21–38","Luke 4:1–4"], "related":["jesus","adam-to-jesus","abraham-to-jesus"]
+  }
+}

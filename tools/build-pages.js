@@ -155,7 +155,7 @@ function photo(id) {
   return `<figure class="photo"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy" decoding="async"><figcaption>${esc(p.cap)}<small>${esc(p.lic)} · <a href="${esc(p.page)}" rel="noopener">Wikimedia Commons</a></small></figcaption></figure>`;
 }
 
-function page({ url, title, description, crumbs, main, schema = [] }) {
+function page({ url, title, description, crumbs, main, schema = [], css, js = [] }) {
   const ld = [{
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [["Bible History Chart", "/"], ...crumbs].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + u })),
@@ -180,7 +180,7 @@ function page({ url, title, description, crumbs, main, schema = [] }) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/pages.css">${css ? `\n  <link rel="stylesheet" href="/${css}">` : ""}${js.map((file) => `\n  <script defer src="/${file}"></script>`).join("")}
   <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
 <body>
@@ -428,6 +428,7 @@ function hub(url, h1, intro, groups) {
 <article>
   <h1>${esc(h1)}</h1>
   <p class="lede">${esc(intro)}</p>
+  <p><a href="/library/">Browse the study library →</a></p>
   ${groups.map(([h, links]) => `<section>${h ? `<h2>${h}</h2>` : ""}<ul class="chips">${links.map(([n, u, d]) => `<li><a href="${u}">${esc(n)}</a>${d ? ` <span class="d">${esc(d)}</span>` : ""}</li>`).join("")}</ul></section>`).join("")}
 </article>`;
   return page({ url, title: `${h1} | Bible History Chart`, description: intro, crumbs: [[h1, url]], main });
@@ -447,14 +448,15 @@ if (EVENTS.length) out["/events/"] = hub("/events/", "Events of Bible History", 
   ERA_PAGES.map((e) => [e.title, EVENTS.map((id) => BY[id]).filter((o) => eraOf(o.start) === e).sort((x, y) => x.start - y.start).map((o) => [pname(o.id), URL[o.id], fmtRange(o)])]).filter(([, l]) => l.length));
 out["/eras/"] = hub("/eras/", "Eras of Bible History", "Nineteen eras from Creation to today, each with the people, kingdoms, and empires of its time.",
   [["", ERA_PAGES.map((e) => [e.title, eraUrl(e), `${fmtYear(e.start)} – ${e.end >= 2026 ? "today" : fmtYear(e.end)}`])]]);
-out["/lists/"] = hub("/lists/", "Kings and Prophets Lists", "The patriarchs from Adam to Abraham, the judges, the kings of Israel and Judah in order and side by side, and the prophets who spoke to them.",
-  [["", Object.entries(LISTS).map(([s, n]) => [n, `/lists/${s}/`])]]);
 out["/books/"] = hub("/books/", "When Each Book of the Bible Was Written", "All 66 books of the Bible, with when and by whom each was written, according to tradition and to scholars who date them differently.",
   [["Old Testament", BOOKS.filter((b) => !b.nt).map((b) => [b.name, bookUrl(b), bookRange(b)])], ["New Testament", BOOKS.filter((b) => b.nt).map((b) => [b.name, bookUrl(b), bookRange(b)])]]);
 out["/world-when/"] = hub("/world-when/", "The World When…", "What was happening across the world at the great moments of the Bible, region by region.",
   [["", WORLD.map((w) => [`…${w.phrase}`, `/world-when/${w.slug}/`, `${fmtYear(w.s)}${w.s !== w.e ? ` – ${fmtYear(w.e)}` : ""}`])]]);
 
-for (const dir of ["people", "events", "eras", "lists", "world-when", "books"]) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+require("./library")({ out, page, article, ITEMS, BY, LANE, sandbox, esc, href, fmtYear, fmtRange, refLink, miniChart, yearsBetween, BOOKS, pname, itemList, LISTS });
+for (const dir of ["books", "eras", "people", "events", "lists", "world-when", "maps", "places", "timelines", "religions", "family-trees", "years-between", "contemporaries", "library", "study-tools", "printables"]) {
+  fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+}
 for (const [u, html] of Object.entries(out)) {
   const f = path.join(ROOT, u, "index.html");
   fs.mkdirSync(path.dirname(f), { recursive: true });
