@@ -1,0 +1,380 @@
+{
+  "matthew": {
+    "name": "Matthew",
+    "group": "bk-matthew-luke",
+    "written": [62, 68],
+    "approx": true,
+    "author": "Traditionally Matthew (Levi), the tax collector who became one of the twelve apostles",
+    "covers": [-5, 30],
+    "disputed": "Most scholars date Matthew c. 80–90, after the fall of the Temple, because it draws on Mark, and many doubt the apostle himself wrote it.",
+    "lede": "The Gospel of Matthew was written about AD 62–68, traditionally by the apostle Matthew, the former tax collector, to show Jewish readers that Jesus of Nazareth is the promised Messiah, the son of David.",
+    "body": [
+      "The Gospel does not name its author, but the early church credited it to Matthew, also called Levi, the tax collector Jesus called to follow him (Matthew 9:9). Papias, an early bishop quoted by the church historian Eusebius, said Matthew collected the sayings of Jesus in the Hebrew language. Its many Old Testament quotations and its focus on Jesus as the son of David and the fulfillment of prophecy suggest it was written for Jewish believers. It covers Jesus’ life from his birth in Bethlehem c. 5 BC to his death and resurrection in AD 30.",
+      "On this chart’s dating, Matthew was written while Nero ruled the Roman Empire (AD 54–68) and Judea was still a Roman province with its Temple standing. Jesus’ warning that the Temple’s stones would be thrown down (Matthew 24:1–2) came true when Rome destroyed it in AD 70. Because Matthew draws on Mark, most scholars date it c. 80–90, after that event, and many doubt the apostle wrote it."
+    ]
+  },
+  "mark": {
+    "name": "Mark",
+    "group": "bk-mark",
+    "written": [60, 60],
+    "approx": true,
+    "author": "Traditionally John Mark, recording the preaching of Peter",
+    "covers": [28, 30],
+    "disputed": "Tradition places Mark in the 50s or 60s; most scholars date it c. 66–70, during the Jewish revolt and around the fall of the Temple.",
+    "lede": "The Gospel of Mark was written about AD 60, traditionally by John Mark in Rome, who set down the apostle Peter’s preaching about Jesus in what most readers consider the earliest of the four Gospels.",
+    "body": [
+      "Mark does not name its author. Papias, an early bishop quoted by the church historian Eusebius, said Mark had been Peter’s interpreter and wrote down what Peter remembered of Jesus’ words and deeds. John Mark appears in Acts as a companion of Paul and Barnabas (Acts 12:25), and Peter calls him “Marcus my son” (1 Peter 5:13). Tradition says Mark wrote in Rome for Gentile believers, which fits his habit of explaining Jewish customs (Mark 7:3–4).",
+      "The shortest Gospel, Mark begins with John the Baptist and Jesus’ baptism c. AD 28 and moves quickly to the cross and the empty tomb in AD 30. When it was written, Nero ruled the Roman Empire (AD 54–68), Peter (c. 1 BC–AD 64) was still alive, and Judea was a Roman province a few years before the First Jewish Revolt broke out in AD 66. The date is debated: tradition places Mark in the 50s or 60s, while most scholars date it c. 66–70."
+    ]
+  },
+  "luke": {
+    "name": "Luke",
+    "group": "bk-matthew-luke",
+    "written": [62, 62],
+    "approx": true,
+    "author": "Traditionally Luke, the physician and travel companion of Paul",
+    "covers": [-5, 30],
+    "disputed": "Some date Luke shortly before Acts, c. 62; most scholars date Luke and Acts c. 80–90 and debate whether Paul’s companion wrote them.",
+    "lede": "The Gospel of Luke was written about AD 62, traditionally by Luke, a doctor and Paul’s travel companion, as the first of two volumes addressed to Theophilus, with the book of Acts as its sequel.",
+    "body": [
+      "Luke opens by explaining that he carefully investigated the events from the beginning, drawing on eyewitnesses, and wrote an orderly account for Theophilus (Luke 1:1–4). Early church writers such as Irenaeus named Luke as the author, and Paul calls him “the beloved physician” (Colossians 4:14). The story runs from the announcements of the births of John the Baptist and Jesus, around 5 BC, through Jesus’ ministry to his death, resurrection, and ascension in AD 30.",
+      "On the traditional view, Luke wrote shortly before Acts, which ends with Paul still under house arrest in Rome around AD 62. Nero ruled the Roman Empire (AD 54–68), and Judea was a Roman province heading toward the First Jewish Revolt of AD 66. Luke records Jesus’ warning that armies would surround Jerusalem (Luke 21:20), fulfilled when Rome destroyed the Temple in AD 70. Most scholars date Luke c. 80–90, after that event, while conservative scholars argue for the earlier date."
+    ]
+  },
+  "john": {
+    "name": "John",
+    "group": "bk-john",
+    "written": [90, 90],
+    "approx": true,
+    "author": "Traditionally the apostle John, the beloved disciple",
+    "covers": [28, 30],
+    "disputed": "Most scholars date John c. 90–100, and many think it was completed by a circle of John’s followers rather than by the apostle himself.",
+    "lede": "The Gospel of John was written about AD 90, traditionally by the apostle John, the beloved disciple, at Ephesus, which makes it the last of the four Gospels to be written.",
+    "body": [
+      "The Gospel never names its author, but it says it rests on the witness of “the disciple whom Jesus loved” (John 21:20–24). Irenaeus, a bishop who as a boy had heard Polycarp, a disciple of John, wrote that John published his Gospel while living at Ephesus. John states his purpose plainly: these things were written so that readers might believe Jesus is the Christ, the Son of God (John 20:31). After a prologue on the eternal Word (John 1:1–18), it covers Jesus’ public ministry from c. AD 28 to his death and resurrection in AD 30, adding much the other Gospels leave out.",
+      "By the time it was written, Rome had destroyed the Temple (AD 70), Vespasian and Titus (AD 69–81) had crushed the First Jewish Revolt (AD 66–73), and both Peter and Paul had died. The church was spreading across the Roman Empire. Most scholars agree on a date near the end of the century, c. 90–100, but many think the Gospel was shaped by John’s followers rather than written by the apostle alone."
+    ]
+  },
+  "acts": {
+    "name": "Acts",
+    "group": "bk-matthew-luke",
+    "written": [62, 62],
+    "approx": true,
+    "author": "Traditionally Luke, the physician and travel companion of Paul",
+    "covers": [30, 62],
+    "disputed": "Acts ends with Paul still in prison c. 62, which some take as its date; most scholars date it c. 80–90.",
+    "lede": "The book of Acts was written about AD 62, traditionally by Luke, Paul’s companion, as the sequel to his Gospel, telling how the church spread from Jerusalem to Rome in the years after Jesus’ resurrection.",
+    "body": [
+      "Acts is addressed to the same Theophilus as Luke’s Gospel and refers back to “the former treatise” (Acts 1:1). In several passages the narrator switches to “we” and joins Paul on his travels (Acts 16:10–17), which tradition takes as Luke’s own eyewitness record. The book runs from Jesus’ ascension and Pentecost in AD 30, through the ministry of Peter and the missionary journeys of Paul, to Paul’s two years under house arrest in Rome, ending around AD 62 (Acts 28:30–31).",
+      "Acts stops with Paul still awaiting trial. It says nothing of his death (c. AD 65), the First Jewish Revolt (AD 66–73), or the Temple’s destruction in AD 70, which is why many conservative scholars date it c. 62. At that time Nero ruled the Roman Empire (AD 54–68) and Judea was a Roman province governed from Rome. Most scholars, however, date Acts c. 80–90 and see the abrupt ending as a choice of the author rather than a sign of its date."
+    ]
+  },
+  "romans": {
+    "name": "Romans",
+    "group": "bk-paul",
+    "written": [56, 57],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Nearly all scholars accept that Paul wrote Romans; most date it c. 55–58, near the end of his third journey.",
+    "lede": "Paul’s letter to the Romans was written about AD 56–57 from Corinth, near the end of his third missionary journey, to a church in Rome that he had not yet visited but hoped to see.",
+    "body": [
+      "The letter names Paul as its author (Romans 1:1), and almost no scholar doubts it. Paul dictated it to a scribe named Tertius (Romans 16:22) while staying with Gaius, apparently in Corinth (Romans 16:23), and he commended Phoebe of nearby Cenchrea, who probably carried it (Romans 16:1). He was about to take a gift from the Greek churches to the poor believers in Jerusalem before heading west to Rome and Spain (Romans 15:24–26).",
+      "Romans is Paul’s fullest explanation of the gospel: all have sinned, and both Jews and Gentiles are made right with God through faith in Christ. When he wrote, Nero had recently become emperor (AD 54–68), and Rome governed Judea as a province (AD 6–66). Paul did reach Rome a few years later, but as a prisoner (Acts 28:16). Scholars agree closely on the date, placing it c. 55–58."
+    ]
+  },
+  "1-corinthians": {
+    "name": "1 Corinthians",
+    "group": "bk-paul",
+    "written": [53, 55],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Paul’s authorship is almost universally accepted; scholars date the letter c. 53–57, during his long stay in Ephesus.",
+    "lede": "Paul’s first letter to the Corinthians was written about AD 53–55 from Ephesus, during his third missionary journey, to the church he had founded in the Greek city of Corinth a few years earlier.",
+    "body": [
+      "The letter opens in the names of Paul and Sosthenes (1 Corinthians 1:1), and nearly all scholars accept that Paul wrote it. He says he will stay at Ephesus until Pentecost (1 Corinthians 16:8), which fits Acts’ account of his long ministry there (Acts 19). He writes in answer to reports from Chloe’s household (1 Corinthians 1:11) and to questions the Corinthians had sent him in a letter (1 Corinthians 7:1).",
+      "Corinth was a busy Roman port city, and the young church struggled with divisions, sexual immorality, lawsuits, disorder at the Lord’s Supper, and the use of spiritual gifts. Paul answers with the famous chapter on love (1 Corinthians 13) and the fullest early teaching on the resurrection (1 Corinthians 15). At the time Nero had just come to power in Rome (AD 54–68), and Judea was a Roman province. Scholars agree on the general period, c. 53–57."
+    ]
+  },
+  "2-corinthians": {
+    "name": "2 Corinthians",
+    "group": "bk-paul",
+    "written": [55, 56],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Paul’s authorship is accepted; many scholars think the letter joins two or more of Paul’s letters, written c. 55–57.",
+    "lede": "Paul’s second letter to the Corinthians was written about AD 55–56 from Macedonia, during his third missionary journey, a short time after 1 Corinthians, to the same church in the Greek city of Corinth.",
+    "body": [
+      "The letter is from Paul and Timothy (2 Corinthians 1:1), and its authorship is not seriously doubted. Paul writes after leaving Ephesus and arriving in Macedonia, where Titus met him with news from Corinth (2 Corinthians 7:5–7). He also urges the church to finish its collection for the poor believers in Jerusalem (2 Corinthians 8–9).",
+      "This is Paul’s most personal letter. He defends his ministry against rivals he calls “false apostles” (2 Corinthians 11:13), lists his beatings, shipwrecks, and dangers (2 Corinthians 11:23–28), and speaks of a “thorn in the flesh” (2 Corinthians 12:7). When he wrote, Nero ruled the Roman Empire (AD 54–68) and Judea was a Roman province. Scholars debate whether the letter as we have it was one letter or several joined together, but most date the material c. 55–57."
+    ]
+  },
+  "galatians": {
+    "name": "Galatians",
+    "group": "bk-paul",
+    "written": [49, 49],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Paul’s authorship is undisputed. Many scholars place the readers in northern Galatia and date the letter c. 53–57; others date it c. 48–49, before the Jerusalem council.",
+    "lede": "Paul’s letter to the Galatians was written about AD 49, after his first missionary journey, to churches in the Roman province of Galatia, which may make it the earliest of his surviving letters.",
+    "body": [
+      "The letter names Paul as its author (Galatians 1:1), and no serious scholar doubts it. It is written to “the churches of Galatia” (Galatians 1:2), likely the towns Paul and Barnabas visited on their first journey (Acts 13–14). Paul recounts his conversion and his visits to Jerusalem (Galatians 1:18; 2:1) but does not mention the decision of the apostles in Acts 15, which is one reason conservative scholars date the letter before that meeting.",
+      "Paul writes with alarm because teachers were telling Gentile believers they must be circumcised and keep the law of Moses. He insists that a person is justified by faith in Christ, not by the works of the law (Galatians 2:16). At the time the Roman Empire ruled the Mediterranean world and Judea was a Roman province. Scholars debate the readers and the date: many place the letter c. 53–57, while others hold to c. 48–49."
+    ]
+  },
+  "ephesians": {
+    "name": "Ephesians",
+    "group": "bk-paul",
+    "written": [60, 62],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Many scholars think a follower of Paul wrote Ephesians c. 80–90; those who accept Paul’s authorship date it to his Roman imprisonment, c. 60–62.",
+    "lede": "Paul’s letter to the Ephesians was written about AD 60–62, while he was a prisoner in Rome, to believers at Ephesus and probably the other churches of the Roman province of Asia.",
+    "body": [
+      "The letter names Paul as its author (Ephesians 1:1) and calls him a prisoner (Ephesians 3:1; 4:1). It was carried by Tychicus (Ephesians 6:21), who also took Colossians, so tradition groups it with Paul’s prison letters written in Rome. Some of the oldest manuscripts lack the words “at Ephesus” in the first verse, which suggests it may have been a circular letter for several churches.",
+      "Ephesians celebrates God’s plan to unite Jews and Gentiles in one body, the church, saved by grace through faith (Ephesians 2:8–9), and gives practical teaching for households. It was written while Nero ruled the Roman Empire (AD 54–68) and Judea was still a Roman province. Its authorship is debated: many scholars think its style and themes point to a follower of Paul writing c. 80–90, while traditional scholars accept it as Paul’s own letter from c. 60–62."
+    ]
+  },
+  "philippians": {
+    "name": "Philippians",
+    "group": "bk-paul",
+    "written": [61, 62],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Paul’s authorship is undisputed; some scholars think he wrote from prison in Ephesus c. 54–55 or Caesarea c. 57–59 rather than Rome.",
+    "lede": "Paul’s letter to the Philippians was written about AD 61–62, while he was a prisoner in Rome, to thank the church at Philippi, the first church he founded in Europe, for their gift.",
+    "body": [
+      "The letter is from Paul and Timothy (Philippians 1:1), and nearly all scholars accept it as Paul’s. He writes in chains, saying his imprisonment has become known throughout the palace guard (Philippians 1:13), and sends greetings from “they that are of Caesar’s household” (Philippians 4:22). Tradition places it in Rome near the end of his house arrest, as he hoped for release (Philippians 1:25–26). Epaphroditus had brought the church’s gift (Philippians 4:18).",
+      "Though written from prison, Philippians is a letter of joy. It contains the great hymn on Christ humbling himself to the cross (Philippians 2:5–11) and Paul’s resolve to press toward the mark (Philippians 3:14). Nero ruled the Roman Empire at the time (AD 54–68), and Judea was a Roman province. Some scholars think Paul wrote from an earlier imprisonment, in Ephesus c. 54–55 or Caesarea c. 57–59."
+    ]
+  },
+  "colossians": {
+    "name": "Colossians",
+    "group": "bk-paul",
+    "written": [60, 62],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Many scholars think a disciple of Paul wrote Colossians c. 70–80; those who accept Paul’s authorship date it c. 60–62.",
+    "lede": "Paul’s letter to the Colossians was written about AD 60–62, while he was a prisoner in Rome, to a church in the small city of Colosse that he had never visited in person.",
+    "body": [
+      "The letter is from Paul and Timothy (Colossians 1:1), and Paul signs the greeting with his own hand, asking readers to remember his bonds (Colossians 4:18). The church was founded by Epaphras (Colossians 1:7), and the letter was carried by Tychicus with Onesimus (Colossians 4:7–9), which ties it closely to the letter to Philemon. Paul asks that it also be read in nearby Laodicea (Colossians 4:16).",
+      "Colossians answers teachers who mixed faith in Christ with special rules and philosophy. Paul replies that Christ is the image of the invisible God, by whom all things were created (Colossians 1:15–16). It was written while Nero ruled the Roman Empire (AD 54–68) and Judea was a Roman province. Many scholars doubt Paul wrote it and date it c. 70–80, while traditional scholars hold to Paul’s Roman imprisonment, c. 60–62."
+    ]
+  },
+  "1-thessalonians": {
+    "name": "1 Thessalonians",
+    "group": "bk-paul",
+    "written": [50, 51],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Paul’s authorship is undisputed; nearly all scholars date it c. 50–51, which may make it the oldest book of the New Testament.",
+    "lede": "Paul’s first letter to the Thessalonians was written about AD 50–51 from Corinth, during his second missionary journey, to a young church in Macedonia he had been forced to leave only months before.",
+    "body": [
+      "The letter is from Paul, Silvanus (Silas), and Timothy (1 Thessalonians 1:1), and almost no scholar doubts that Paul wrote it. Acts tells how Paul founded the church in Thessalonica and fled after an uproar (Acts 17:1–10). Paul says he sent Timothy back to them and wrote when Timothy returned with good news (1 Thessalonians 3:1–6), which fits Timothy rejoining Paul in Corinth (Acts 18:5).",
+      "Paul encourages believers facing persecution, urges holy living, and comforts them about Christians who had died, teaching that the dead in Christ will rise when the Lord returns (1 Thessalonians 4:13–18). It was written while the Roman Empire ruled the Mediterranean world and Judea was a Roman province. Scholars of every view agree on the date, c. 50–51, and many hold that it may be the oldest surviving Christian writing."
+    ]
+  },
+  "2-thessalonians": {
+    "name": "2 Thessalonians",
+    "group": "bk-paul",
+    "written": [51, 52],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Many scholars doubt Paul wrote it and date it c. 80–100; those who accept his authorship place it c. 51–52, soon after 1 Thessalonians.",
+    "lede": "Paul’s second letter to the Thessalonians was written about AD 51–52 from Corinth, a short time after his first letter, to correct confusion in the church about the day of the Lord.",
+    "body": [
+      "The letter comes from the same three men as 1 Thessalonians, Paul, Silvanus, and Timothy (2 Thessalonians 1:1), and Paul closes with a greeting in his own hand, which he calls his mark in every letter (2 Thessalonians 3:17). Since all three were together in Corinth on Paul’s second journey (Acts 18:5), tradition places the letter there, soon after the first.",
+      "Some in the church had been told that the day of the Lord had already come (2 Thessalonians 2:2). Paul answers that certain events must happen first, and he rebukes believers who had stopped working (2 Thessalonians 3:10–12). The Roman Empire ruled the Mediterranean world, and Judea was a Roman province. The letter’s authorship is debated: many scholars think a later writer used Paul’s name c. 80–100, while others accept it as Paul’s, c. 51–52."
+    ]
+  },
+  "1-timothy": {
+    "name": "1 Timothy",
+    "group": "bk-paul",
+    "written": [62, 64],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Most critical scholars think a follower of Paul wrote the letters to Timothy and Titus c. 90–120; traditional scholars date 1 Timothy c. 62–64.",
+    "lede": "Paul’s first letter to Timothy was written about AD 62–64, traditionally after his release from house arrest in Rome, to guide his younger co-worker in leading the church at Ephesus.",
+    "body": [
+      "The letter names Paul as its author (1 Timothy 1:1) and says Paul had left Timothy at Ephesus while he went on to Macedonia (1 Timothy 1:3). Acts does not record that journey, so traditional scholars place it after Paul’s two years in Rome. Early church writers accepted the letter as Paul’s, and it is grouped with 2 Timothy and Titus as the Pastoral Letters.",
+      "Paul warns against false teachers and sets out the qualities needed in bishops and deacons (1 Timothy 3:1–13), along with guidance on worship, widows, and money. It was written while Nero ruled the Roman Empire (AD 54–68), shortly before Peter (c. 1 BC–AD 64) and Paul (c. AD 5–65) were put to death. Its authorship is widely debated: most critical scholars think a follower of Paul wrote it c. 90–120, while traditional scholars place it c. 62–64."
+    ]
+  },
+  "2-timothy": {
+    "name": "2 Timothy",
+    "group": "bk-paul",
+    "written": [64, 65],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Most critical scholars think a follower of Paul wrote it c. 90–120; traditional scholars date it to Paul’s final imprisonment, c. 64–67.",
+    "lede": "Paul’s second letter to Timothy was written about AD 64–65, during his final imprisonment in Rome shortly before his death, as a farewell to his closest co-worker and spiritual son.",
+    "body": [
+      "The letter names Paul as its author (2 Timothy 1:1). He writes as a prisoner in Rome, where Onesiphorus had searched for him (2 Timothy 1:16–17), and expects to die soon: “I have fought a good fight, I have finished my course, I have kept the faith” (2 Timothy 4:7). Most of his companions had gone, and he writes, “Only Luke is with me” (2 Timothy 4:11). Tradition holds that Paul was executed in Rome under Nero.",
+      "Paul urges Timothy to guard the gospel, endure hardship, and preach the word, reminding him that all Scripture is given by inspiration of God (2 Timothy 3:16). Nero ruled the Roman Empire (AD 54–68), and Judea was close to the First Jewish Revolt of AD 66. This chart places Paul’s death c. AD 65. Most critical scholars think a follower wrote the letter c. 90–120, while traditional scholars date it c. 64–67."
+    ]
+  },
+  "titus": {
+    "name": "Titus",
+    "group": "bk-paul",
+    "written": [62, 64],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Most critical scholars think a follower of Paul wrote it c. 90–120; traditional scholars date it c. 62–64, near the time of 1 Timothy.",
+    "lede": "Paul’s letter to Titus was written about AD 62–64, traditionally after his release from house arrest in Rome, to his co-worker Titus, whom he had left on the island of Crete.",
+    "body": [
+      "The letter names Paul as its author (Titus 1:1). Paul had left Titus in Crete to set things in order and appoint elders in every city (Titus 1:5), and he plans to spend the winter at Nicopolis (Titus 3:12). Acts does not mention this work in Crete, so traditional scholars place it after Paul’s two years in Rome, close in time to 1 Timothy.",
+      "Paul lists the qualities of church elders, warns against false teachers, and urges believers of every age to live sober and godly lives because of the grace of God (Titus 2:11–12). It was written while Nero ruled the Roman Empire (AD 54–68) and Judea was a Roman province. Like the letters to Timothy, its authorship is debated: most critical scholars think a follower of Paul wrote it c. 90–120, while traditional scholars place it c. 62–64."
+    ]
+  },
+  "philemon": {
+    "name": "Philemon",
+    "group": "bk-paul",
+    "written": [60, 62],
+    "approx": true,
+    "author": "Paul",
+    "covers": null,
+    "disputed": "Paul’s authorship is undisputed; some scholars think he wrote from prison in Ephesus c. 54–55 rather than Rome c. 60–62.",
+    "lede": "Paul’s letter to Philemon was written about AD 60–62, while he was a prisoner in Rome, asking a Christian slave owner in Colosse to welcome back his runaway slave Onesimus as a brother.",
+    "body": [
+      "The letter is from Paul, who calls himself a prisoner of Jesus Christ, and Timothy (Philemon 1:1), and nearly all scholars accept it as Paul’s. It names many of the same people as Colossians, including Onesimus, Epaphras, Mark, Luke, and Archippus (Philemon 1:2, 23–24; Colossians 4:9–17). For this reason it is thought to have been sent to Colosse at the same time, during Paul’s house arrest in Rome.",
+      "The shortest of Paul’s letters, Philemon is a personal appeal. Onesimus had come to faith through Paul, and Paul asks Philemon to receive him not now as a servant but as a brother beloved (Philemon 1:16), offering to repay any debt himself. It was written while Nero ruled the Roman Empire (AD 54–68). Some scholars think Paul wrote it from an earlier imprisonment in Ephesus, c. 54–55, which would be closer to Colosse."
+    ]
+  },
+  "hebrews": {
+    "name": "Hebrews",
+    "group": null,
+    "written": [64, 68],
+    "approx": true,
+    "author": "Unknown",
+    "covers": null,
+    "disputed": "The author has been debated since the early church, with Paul, Barnabas, Apollos, and Luke all proposed; most scholars date the letter c. 60–90, many before the Temple fell in 70.",
+    "lede": "The letter to the Hebrews was written about AD 64–68 by an unknown author, before the Temple in Jerusalem was destroyed, to Jewish Christians tempted to turn back from faith in Christ.",
+    "body": [
+      "Hebrews does not name its author. Some in the early church credited it to Paul, and others suggested Barnabas, Apollos, or Luke; the scholar Origen concluded that only God knows who wrote it. The writer knew Timothy, who had just been set at liberty (Hebrews 13:23), and sends greetings from “they of Italy” (Hebrews 13:24). He speaks of priests still offering sacrifices (Hebrews 10:11), which suggests the Temple was still standing.",
+      "The letter argues that Jesus is greater than the angels, Moses, and the priests of the old covenant, and that his once-for-all sacrifice fulfills the Law. It includes the famous roll call of faith (Hebrews 11). It was written under Nero (AD 54–68), around the time the First Jewish Revolt broke out (AD 66–73), and before Rome destroyed the Temple in AD 70. Most scholars date it c. 60–90, and many agree it came before the Temple fell."
+    ]
+  },
+  "james": {
+    "name": "James",
+    "group": "bk-james",
+    "written": [48, 48],
+    "approx": true,
+    "author": "Traditionally James, the brother of Jesus and leader of the church in Jerusalem",
+    "covers": null,
+    "disputed": "Dated c. 45–62 if by James; some scholars think a later writer used his name c. 80–100.",
+    "lede": "The letter of James was written about AD 48, traditionally by James, the brother of Jesus and leader of the Jerusalem church, which may make it the earliest book of the New Testament.",
+    "body": [
+      "The writer calls himself “James, a servant of God and of the Lord Jesus Christ” and writes “to the twelve tribes which are scattered abroad” (James 1:1), probably Jewish believers living outside Judea. Tradition identifies him as James the brother of the Lord (Galatians 1:19), who led the church in Jerusalem (Acts 15:13). The letter shows no sign of the later debates over Gentile believers and the law, which is one reason conservative scholars date it early.",
+      "James is practical and direct. He urges believers to be doers of the word and not hearers only (James 1:22), to care for the poor, to control the tongue, and to show their faith by their works (James 2:14–26). When he wrote, the church was less than twenty years old, Pentecost having come in AD 30, and Judea was a Roman province (AD 6–66). If James wrote it, it dates c. 45–62; some scholars think a later writer used his name c. 80–100."
+    ]
+  },
+  "1-peter": {
+    "name": "1 Peter",
+    "group": null,
+    "written": [62, 64],
+    "approx": true,
+    "author": "Peter",
+    "covers": null,
+    "disputed": "Many scholars think a follower wrote it in Peter’s name c. 70–95; those who accept Peter’s authorship date it c. 62–64, before his death under Nero.",
+    "lede": "The first letter of Peter was written about AD 62–64 by the apostle Peter, probably from Rome, to encourage believers scattered across Asia Minor who were suffering for their faith in Christ.",
+    "body": [
+      "The letter opens, “Peter, an apostle of Jesus Christ, to the strangers scattered throughout Pontus, Galatia, Cappadocia, Asia, and Bithynia” (1 Peter 1:1). Peter says he wrote it with the help of Silvanus (1 Peter 5:12) and sends greetings from the church “at Babylon” and from Mark (1 Peter 5:13). Early Christians understood “Babylon” as a name for Rome, where tradition says Peter spent his last years.",
+      "Peter tells believers not to be surprised by fiery trials, but to suffer as Christians without shame (1 Peter 4:12–16), to live well among unbelievers, and to honor the king. It was written while Nero ruled the Roman Empire (AD 54–68), shortly before Peter’s death c. AD 64. The author is debated: many scholars think a follower wrote in Peter’s name c. 70–95, while others accept it as Peter’s own letter from c. 62–64."
+    ]
+  },
+  "2-peter": {
+    "name": "2 Peter",
+    "group": null,
+    "written": [63, 64],
+    "approx": true,
+    "author": "Peter",
+    "covers": null,
+    "disputed": "Most scholars think a follower wrote 2 Peter in his name c. 100–150, making it the latest New Testament book; conservative scholars date it just before Peter’s death, c. 64.",
+    "lede": "The second letter of Peter was written about AD 63–64, traditionally by the apostle Peter shortly before his death, as a final reminder to believers to grow in faith and reject false teachers.",
+    "body": [
+      "The letter names “Simon Peter” as its author (2 Peter 1:1). He says he knows he must soon put off this tabernacle, meaning his body (2 Peter 1:14), and recalls being an eyewitness on the holy mount when Jesus was transfigured (2 Peter 1:16–18). He also refers to the letters of “our beloved brother Paul” (2 Peter 3:15–16), which shows that some of Paul’s letters were already being read widely.",
+      "Peter warns against false teachers and against scoffers who ask why the Lord has not yet returned, replying that God is patient and wants all to come to repentance (2 Peter 3:3–9). On the traditional view it was written under Nero (AD 54–68), just before Peter’s death c. AD 64. Its authorship is the most debated in the New Testament: most scholars date it c. 100–150, while conservative scholars accept it as Peter’s farewell, c. 64."
+    ]
+  },
+  "1-john": {
+    "name": "1 John",
+    "group": null,
+    "written": [90, 95],
+    "approx": true,
+    "author": "Traditionally the apostle John",
+    "covers": null,
+    "disputed": "Most scholars date the letters of John c. 90–110 and credit them to a leader in John’s circle rather than the apostle himself.",
+    "lede": "The first letter of John was written about AD 90–95, traditionally by the apostle John at Ephesus, to reassure churches that had been shaken when false teachers left them and denied that Jesus came in the flesh.",
+    "body": [
+      "The letter does not name its author, but it opens with an eyewitness claim, speaking of what “we have heard” and “we have seen with our eyes” (1 John 1:1). Its language and themes, such as light, life, truth, and love, are very close to the Gospel of John, and early church writers credited both to the apostle. Tradition places John at Ephesus in his old age.",
+      "John writes so that believers may know they have eternal life (1 John 5:13). Some had gone out from the church (1 John 2:19) teaching that Jesus Christ had not come in the flesh (1 John 4:2–3), and John answers with tests of true faith: obeying God, loving one another, and confessing Christ. By then Rome had destroyed the Temple (AD 70) and the church was spreading across the Roman Empire. Most scholars date the letter c. 90–110 and think it came from John’s circle rather than the apostle himself."
+    ]
+  },
+  "2-john": {
+    "name": "2 John",
+    "group": null,
+    "written": [90, 95],
+    "approx": true,
+    "author": "Traditionally the apostle John, writing as “the elder”",
+    "covers": null,
+    "disputed": "Most scholars date the letters of John c. 90–110 and credit them to a leader in John’s circle, the “elder”, rather than the apostle himself.",
+    "lede": "The second letter of John was written about AD 90–95, traditionally by the apostle John at Ephesus, who calls himself “the elder” and writes to “the elect lady and her children”.",
+    "body": [
+      "The writer does not give his name but calls himself “the elder” (2 John 1:1), the same title used in 3 John. Its wording closely matches 1 John, and church tradition credits all three letters to the apostle John in his old age at Ephesus. “The elect lady and her children” is probably a way of addressing a local church and its members, though some read it as a particular Christian woman and her family.",
+      "In this very short letter John urges his readers to walk in truth and love one another (2 John 1:5–6). He warns against deceivers who deny that Jesus Christ came in the flesh and tells the church not to welcome such teachers into their homes (2 John 1:7–11). It was written after Rome destroyed the Temple in AD 70, while the church spread across the Roman Empire. Most scholars date it c. 90–110 and think the elder was a leader in John’s circle rather than the apostle."
+    ]
+  },
+  "3-john": {
+    "name": "3 John",
+    "group": null,
+    "written": [90, 95],
+    "approx": true,
+    "author": "Traditionally the apostle John, writing as “the elder”",
+    "covers": null,
+    "disputed": "Most scholars date the letters of John c. 90–110 and credit them to a leader in John’s circle, the “elder”, rather than the apostle himself.",
+    "lede": "The third letter of John was written about AD 90–95, traditionally by the apostle John at Ephesus, who calls himself “the elder” and writes to a faithful believer named Gaius.",
+    "body": [
+      "Like 2 John, this letter comes from “the elder” (3 John 1:1), and church tradition credits it to the apostle John in his old age at Ephesus. It is the most personal of the three letters of John, written to one man, Gaius, whom the elder loved in the truth.",
+      "The elder praises Gaius for welcoming traveling Christian teachers and sending them on their way (3 John 1:5–8). He rebukes Diotrephes, a church leader who loved to have the first place, refused to receive the elder’s messengers, and put out those who did (3 John 1:9–10). He commends Demetrius (3 John 1:12) and hopes to visit soon. The letter gives a rare glimpse of church life after Rome destroyed the Temple in AD 70, when Christian teachers traveled the roads of the Roman Empire. Most scholars date it c. 90–110 and think the elder was a leader in John’s circle rather than the apostle."
+    ]
+  },
+  "jude": {
+    "name": "Jude",
+    "group": null,
+    "written": [65, 68],
+    "approx": true,
+    "author": "Jude, brother of James and traditionally of Jesus",
+    "covers": null,
+    "disputed": "Those who accept Jude as Jesus’ brother date it c. 65–80; many scholars think a later writer used his name c. 90–100.",
+    "lede": "The letter of Jude was written about AD 65–68 by Jude, the brother of James and traditionally of Jesus, to warn believers about ungodly men who had slipped into their churches.",
+    "body": [
+      "The writer calls himself “Jude, the servant of Jesus Christ, and brother of James” (Jude 1:1). Tradition identifies him as Judas, one of the brothers of Jesus named in the Gospels (Matthew 13:55), who modestly calls himself a servant rather than the Lord’s brother. The letter does not say where it was written or to which church.",
+      "Jude had planned to write about salvation but instead urges readers to “earnestly contend for the faith which was once delivered unto the saints” (Jude 1:3). He compares the false teachers to Cain, Balaam, and the fallen angels, and cites traditions about Michael the archangel and Enoch (Jude 1:9, 14). Much of its warning reappears in 2 Peter 2. On the traditional view it dates to the last years of Nero (AD 54–68), as the First Jewish Revolt began (AD 66). Those who accept Jude as its author date it c. 65–80, while many scholars place it c. 90–100."
+    ]
+  },
+  "revelation": {
+    "name": "Revelation",
+    "group": null,
+    "written": [95, 95],
+    "approx": true,
+    "author": "John, traditionally the apostle",
+    "covers": null,
+    "disputed": "Most scholars date it c. 95 under the emperor Domitian; some date it c. 68–69, after Nero’s persecution. Many doubt the writer was the apostle John.",
+    "lede": "The book of Revelation was written about AD 95 by John, traditionally the apostle, while he was exiled on the island of Patmos, and sent to seven churches in the Roman province of Asia.",
+    "body": [
+      "The writer names himself John, a servant of Christ, and says he was on the isle of Patmos for the word of God and the testimony of Jesus (Revelation 1:1, 9). Early church writers such as Justin Martyr and Irenaeus identified him as the apostle John, and Irenaeus dated the visions to the closing years of the century. Revelation opens with messages to seven churches, including Ephesus, Smyrna, and Laodicea (Revelation 2–3).",
+      "The book describes visions of Christ in glory, God’s judgment on evil and on “Babylon”, and a new heaven and a new earth (Revelation 21:1). It was written a generation after Rome destroyed the Temple in AD 70 and crushed the First Jewish Revolt (AD 66–73), when Christians across the Roman Empire faced pressure to honor the emperor. Most scholars agree with a date c. 95, but some place it c. 68–69, and many doubt the writer was the apostle."
+    ]
+  }
+}

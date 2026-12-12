@@ -1,0 +1,548 @@
+{
+  "genesis": {
+    "name": "Genesis",
+    "group": "bk-torah",
+    "written": [-1446, -1406],
+    "approx": true,
+    "author": "Traditionally Moses",
+    "covers": [-4114, -1805],
+    "disputed": "Most scholars see Genesis woven from older sources and completed in the Persian period, c. 500–400 BC. Its early chronology is also debated, and many interpreters do not read Genesis 1–11 as a chronology at all.",
+    "lede": "Genesis was written c. 1446–1406 BC, according to Jewish and Christian tradition, by Moses during Israel’s forty years in the wilderness after the Exodus, and it tells the story from Creation to Joseph.",
+    "body": [
+      "Genesis does not name its author, but Jewish and Christian tradition has always credited it to Moses, along with the rest of the Torah. Deuteronomy says Moses wrote down the law and gave it to the priests (Deuteronomy 31:9–24), and Jesus speaks of “the law of Moses” alongside the prophets and the psalms (Luke 24:44). Genesis covers the longest span of any book: from Creation, which the chart dates to c. 4114 BC, through the Flood and Babel, to Abraham, Isaac, Jacob, and the death of Joseph in Egypt, c. 1805 BC.",
+      "On the traditional dating, Moses wrote while Israel camped in the wilderness between the Exodus in 1446 BC and the crossing of the Jordan in 1406 BC. Egypt was then in its New Kingdom, and Kassite kings ruled Babylon. Scholars debate the date. Most see Genesis woven from older sources and completed in the Persian period, c. 500–400 BC, and many interpreters do not read Genesis 1–11 as a chronology at all."
+    ]
+  },
+  "exodus": {
+    "name": "Exodus",
+    "group": "bk-torah",
+    "written": [-1446, -1406],
+    "approx": true,
+    "author": "Traditionally Moses",
+    "covers": [-1526, -1445],
+    "disputed": "Most scholars see Exodus woven from older sources and completed in the Persian period, c. 500–400 BC. Many also place the Exodus itself later, c. 1270–1260 BC, under Ramesses II, and some doubt a large-scale Exodus altogether.",
+    "lede": "Exodus was written c. 1446–1406 BC, traditionally by Moses, who led Israel out of Egypt and, according to the book itself, wrote down God’s words at Mount Sinai.",
+    "body": [
+      "Exodus names Moses as a writer more than once. After the battle with Amalek, God tells him to record it in a book (Exodus 17:14), and at Sinai “Moses wrote all the words of the LORD” (Exodus 24:4). The book opens with Jacob’s descendants enslaved in Egypt and the birth of Moses, which the chart places in 1526 BC. It tells of the plagues, the Exodus in 1446 BC, and the giving of the Law at Sinai, and it ends with the tabernacle set up in the second year, c. 1445 BC (Exodus 40:17).",
+      "On the traditional view, Moses wrote during the forty years in the wilderness, 1446–1406 BC. Egypt was in its New Kingdom, and Kassite kings ruled Babylon. Scholars debate both dates. Most see Exodus completed from older sources in the Persian period, c. 500–400 BC, and many place the Exodus itself c. 1270–1260 BC, under Ramesses II, because Exodus 1:11 names the store city Rameses."
+    ]
+  },
+  "leviticus": {
+    "name": "Leviticus",
+    "group": "bk-torah",
+    "written": [-1446, -1406],
+    "approx": true,
+    "author": "Traditionally Moses",
+    "covers": [-1445, -1445],
+    "disputed": "Most scholars assign Leviticus to a priestly source written during or after the exile, c. 550–450 BC, and see the Torah completed c. 500–400 BC.",
+    "lede": "Leviticus was written c. 1446–1406 BC, traditionally by Moses, and records the laws of sacrifice, priesthood, and holiness that God gave at Mount Sinai in the year after the Exodus.",
+    "body": [
+      "Leviticus has almost no story of its own. Again and again it says “the LORD spake unto Moses, saying,” and it closes by calling its contents the commandments God gave Moses for Israel on Mount Sinai (Leviticus 27:34). Jewish and Christian tradition therefore credits the book to Moses. It covers a short span: about a month after the tabernacle was set up, c. 1445 BC, while Israel was still camped at Sinai.",
+      "Its laws cover offerings, the ordination of Aaron and his sons, clean and unclean foods, the Day of Atonement (Leviticus 16), and the command to love your neighbor as yourself (Leviticus 19:18). On the traditional view it was written in the wilderness years, 1446–1406 BC, when Egypt was in its New Kingdom. Scholars debate the date: most assign it to a priestly source from c. 550–450 BC and see the Torah completed c. 500–400 BC."
+    ]
+  },
+  "numbers": {
+    "name": "Numbers",
+    "group": "bk-torah",
+    "written": [-1446, -1406],
+    "approx": true,
+    "author": "Traditionally Moses",
+    "covers": [-1445, -1406],
+    "disputed": "Most scholars see Numbers woven from older sources, with much priestly material, and completed in the Persian period, c. 500–400 BC.",
+    "lede": "Numbers was written c. 1446–1406 BC, traditionally by Moses, and follows Israel from Mount Sinai through forty years in the wilderness to the plains of Moab, ready to enter Canaan.",
+    "body": [
+      "The book takes its English name from the two censuses of Israel’s fighting men (Numbers 1 and 26). It names Moses as a writer: “Moses wrote their goings out according to their journeys by the commandment of the LORD” (Numbers 33:2), and tradition credits him with the whole book. The story begins in the second year after the Exodus, c. 1445 BC, and ends in the fortieth year, 1406 BC, on the plains of Moab by the Jordan.",
+      "In between come the spies’ report, the people’s refusal to enter the land, the long years of wandering, the bronze serpent, and Balaam’s blessings. On the traditional view Moses wrote during these years, while Egypt was in its New Kingdom and Kassite kings ruled Babylon. Scholars debate the date, and most see the book completed from older sources c. 500–400 BC."
+    ]
+  },
+  "deuteronomy": {
+    "name": "Deuteronomy",
+    "group": "bk-torah",
+    "written": [-1406, -1406],
+    "approx": true,
+    "author": "Traditionally Moses, with the account of his death added by Joshua",
+    "covers": [-1406, -1406],
+    "disputed": "Most scholars link its core to the book of the law found in the Temple under Josiah in 622 BC (2 Kings 22), and date the finished Torah c. 500–400 BC.",
+    "lede": "Deuteronomy was written c. 1406 BC, traditionally by Moses, as his farewell speeches to Israel on the plains of Moab, with the account of his death added by another hand, traditionally Joshua.",
+    "body": [
+      "The book dates itself to the fortieth year after the Exodus, in the eleventh month (Deuteronomy 1:3). It says Moses wrote this law and gave it to the priests, with orders to read it to all Israel every seven years (Deuteronomy 31:9–13). Chapter 34 describes Moses’ death on Mount Nebo, and Jewish tradition says Joshua added it. The whole book covers only weeks in 1406 BC, just before Israel crossed the Jordan.",
+      "Moses retells the journey from Sinai, repeats the Ten Commandments (Deuteronomy 5), and urges Israel to love the LORD with all its heart (Deuteronomy 6:5). Egypt was then in its New Kingdom, and Kassite kings ruled Babylon. Scholars debate the date. Most link the core of Deuteronomy to the book of the law found in the Temple in 622 BC, under King Josiah (2 Kings 22), and date the finished Torah c. 500–400 BC."
+    ]
+  },
+  "joshua": {
+    "name": "Joshua",
+    "group": "bk-history",
+    "written": [-1380, -1380],
+    "approx": true,
+    "author": "Traditionally Joshua, with the closing verses added after his death",
+    "covers": [-1406, -1390],
+    "disputed": "Many scholars see Joshua as part of one ‘Deuteronomistic History’ first edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC.",
+    "lede": "Joshua was written c. 1380 BC, traditionally by Joshua himself, with the account of his death added soon after, and tells how Israel crossed the Jordan, conquered Canaan, and divided the land.",
+    "body": [
+      "The book says “Joshua wrote these words in the book of the law of God” at Shechem (Joshua 24:26), and Jewish tradition credits him with the book, apart from the closing verses on his death and burial. Joshua 6:25 says Rahab of Jericho still lived in Israel “unto this day,” which points to a writer close to the events. The story begins in 1406 BC, when Israel crossed the Jordan and Jericho fell, and ends with Joshua’s death at 110, c. 1390 BC.",
+      "In between come the conquest of Canaan, which the chart dates c. 1406–1375 BC, and the dividing of the land among the tribes. Egypt was in its New Kingdom, Kassite kings ruled Babylon, and Mycenaean Greece flourished across the sea. Scholars debate the date. Many see Joshua as part of one history of Israel edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC."
+    ]
+  },
+  "judges": {
+    "name": "Judges",
+    "group": "bk-history",
+    "written": [-1050, -1015],
+    "approx": true,
+    "author": "Traditionally Samuel",
+    "covers": [-1375, -1050],
+    "disputed": "Many scholars see Judges as part of one ‘Deuteronomistic History’ edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC, using older stories such as the Song of Deborah.",
+    "lede": "Judges was written c. 1050–1015 BC, early in Israel’s monarchy, traditionally by the prophet Samuel, and tells of the leaders God raised up between Joshua’s death and the rise of the kings.",
+    "body": [
+      "Judges names no author, but Jewish tradition credits Samuel. Its refrain, “In those days there was no king in Israel” (Judges 21:25), looks back from a time when Israel had a king. It also says the Jebusites still lived in Jerusalem “unto this day” (Judges 1:21), which fits a time before David took the city c. 1003 BC. The book covers the rule of the judges, which the chart dates c. 1375–1050 BC, from Othniel to Deborah, Gideon, Jephthah, and Samson.",
+      "On the traditional view Samuel wrote after Saul was anointed king c. 1050 BC and before his own death. Egypt was then in its Third Intermediate Period, weaker than in earlier centuries. Scholars debate the date: many see Judges as part of one history of Israel edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC, using older material such as the Song of Deborah (Judges 5)."
+    ]
+  },
+  "ruth": {
+    "name": "Ruth",
+    "group": "bk-history",
+    "written": [-1050, -970],
+    "approx": true,
+    "author": "Unknown; Jewish tradition names Samuel",
+    "covers": [-1100, -1100],
+    "disputed": "Scholars are divided: some date it to the monarchy, c. 950–700 BC, and many to after the exile, c. 500–400 BC.",
+    "lede": "Ruth was written c. 1050–970 BC, in the time of Saul or David, by an unknown author whom Jewish tradition identifies as Samuel, and it tells a family story from the days of the judges.",
+    "body": [
+      "The book never names its writer. It ends with a family line from Perez to David (Ruth 4:18–22) but does not mention Solomon, which suggests it was written once David was known, before or during his reign. It also explains an old custom of handing over a shoe “in former time” (Ruth 4:7), so it looks back on the story. The events took place “in the days when the judges ruled” (Ruth 1:1), c. 1100 BC on the chart.",
+      "Naomi, her Moabite daughter-in-law Ruth, and Boaz of Bethlehem are the main figures, and Ruth’s son Obed becomes David’s grandfather. When the book was written, Israel had become a kingdom under Saul and then David, and Egypt was in its Third Intermediate Period. Scholars debate the date: some place it in the monarchy, c. 950–700 BC, and many after the exile, c. 500–400 BC."
+    ]
+  },
+  "1-samuel": {
+    "name": "1 Samuel",
+    "group": "bk-history",
+    "written": [-1050, -931],
+    "approx": true,
+    "author": "Traditionally Samuel, with Nathan and Gad",
+    "covers": [-1105, -1010],
+    "disputed": "Many scholars see Samuel as part of one ‘Deuteronomistic History’ first edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC, using older court sources.",
+    "lede": "1 Samuel was written c. 1050–931 BC, traditionally by Samuel with the prophets Nathan and Gad, and tells of Israel’s change from the rule of judges to its first kings, Saul and David.",
+    "body": [
+      "1 Chronicles 29:29 says the acts of David were written in the books of Samuel the seer, Nathan the prophet, and Gad the seer, and Jewish tradition credits Samuel with the first part and the two prophets with the rest. Since Samuel’s death is recorded in 1 Samuel 25, others must have finished it. One remark says Ziklag has belonged to the kings of Judah “unto this day” (1 Samuel 27:6), which some read as a hint the book was finished after the kingdom divided in 931 BC.",
+      "The book covers Samuel’s birth c. 1105 BC, his years as judge, the anointing of Saul c. 1050 BC, David’s rise, and Saul’s death in battle in 1010 BC. Egypt was in its Third Intermediate Period, and no great empire controlled Canaan. Scholars debate the date: many see the book as part of one history of Israel edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC."
+    ]
+  },
+  "2-samuel": {
+    "name": "2 Samuel",
+    "group": "bk-history",
+    "written": [-1010, -931],
+    "approx": true,
+    "author": "Traditionally the prophets Nathan and Gad",
+    "covers": [-1010, -970],
+    "disputed": "Many scholars see Samuel as part of one ‘Deuteronomistic History’ first edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC, using older court sources.",
+    "lede": "2 Samuel was written c. 1010–931 BC, traditionally by the prophets Nathan and Gad, who served at David’s court, and records David’s forty-year reign over Judah and then all Israel.",
+    "body": [
+      "In the Hebrew Bible, 1 and 2 Samuel were one book, and 1 Chronicles 29:29 names the records of Samuel, Nathan, and Gad as sources for David’s life. Nathan and Gad both appear in 2 Samuel. Nathan brings God’s promise of a lasting house to David (2 Samuel 7) and rebukes him over Bathsheba (2 Samuel 12), and Gad brings God’s word after the census (2 Samuel 24). Tradition holds that they wrote what they saw.",
+      "The book covers David’s reign from Saul’s death in 1010 BC to near the end of his life, c. 970 BC, including his capture of Jerusalem c. 1003 BC and Absalom’s revolt. During these years Egypt was in its Third Intermediate Period. Scholars debate the date: many see the book as part of one history of Israel edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC, using older court sources."
+    ]
+  },
+  "1-kings": {
+    "name": "1 Kings",
+    "group": "bk-history",
+    "written": [-560, -560],
+    "approx": true,
+    "author": "Unknown; Jewish tradition names Jeremiah",
+    "covers": [-970, -853],
+    "disputed": "Many scholars see Kings as part of one ‘Deuteronomistic History’ first edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC.",
+    "lede": "1 Kings was written c. 560 BC, during the exile in Babylon, by an unknown author whom Jewish tradition names as Jeremiah, using older royal records to tell Israel’s story from Solomon to Ahab.",
+    "body": [
+      "In the Hebrew Bible, 1 and 2 Kings are one book, and its last event, the release of King Jehoiachin from prison in Babylon (2 Kings 25:27–30), shows it was finished in the exile. The writer names his sources, such as “the book of the acts of Solomon” (1 Kings 11:41) and the chronicles of the kings of Israel and Judah. The Talmud names Jeremiah as the author, though the final chapter would then come from another hand.",
+      "1 Kings covers Solomon’s reign from 970 BC, the building of the Temple (966–959 BC), the division of the kingdom in 931 BC, and the kings of north and south down to Ahab’s death in 853 BC, with Elijah’s ministry. It was written while the Neo-Babylonian Empire held Judah’s people in exile. Scholars debate the date: many see Kings as part of one history edited under Josiah, c. 620 BC, and finished c. 560–540 BC."
+    ]
+  },
+  "2-kings": {
+    "name": "2 Kings",
+    "group": "bk-history",
+    "written": [-560, -560],
+    "approx": true,
+    "author": "Unknown; Jewish tradition names Jeremiah",
+    "covers": [-853, -561],
+    "disputed": "Many scholars see Kings as part of one ‘Deuteronomistic History’ first edited under Josiah, c. 620 BC, and finished in the exile, c. 560–540 BC.",
+    "lede": "2 Kings was written c. 560 BC, during the Babylonian exile, by an unknown author whom Jewish tradition names as Jeremiah, and carries the history of Israel and Judah from Elijah’s last days to the exile.",
+    "body": [
+      "2 Kings continues 1 Kings without a break; the two were one book in the Hebrew Bible. Its closing scene, King Jehoiachin released from prison in Babylon in 561 BC (2 Kings 25:27–30), is the latest event it records, so the book was finished soon after. The Talmud credits Jeremiah, and the last chapters of 2 Kings match Jeremiah 52 almost word for word.",
+      "The book covers about three centuries, c. 853–561 BC: Elisha’s ministry, Jehu’s revolt, the fall of Samaria to Assyria in 722 BC, Sennacherib’s siege of Jerusalem in 701 BC, Josiah’s reform, and the fall of Jerusalem in 586 BC. It was written while the Neo-Babylonian Empire held Judah’s people in exile. Scholars debate the date: many see Kings as part of one history edited under Josiah, c. 620 BC, and finished c. 560–540 BC."
+    ]
+  },
+  "1-chronicles": {
+    "name": "1 Chronicles",
+    "group": "bk-chronicles",
+    "written": [-450, -430],
+    "approx": true,
+    "author": "Traditionally Ezra",
+    "covers": [-4114, -970],
+    "disputed": "Most scholars credit an unknown writer, often called the Chronicler, rather than Ezra, and date the book c. 400–350 BC.",
+    "lede": "1 Chronicles was written c. 450–430 BC, after the return from exile, traditionally by the priest and scribe Ezra, and retells Israel’s story from the genealogy of Adam through the reign of King David.",
+    "body": [
+      "Chronicles names no author, but Jewish tradition in the Talmud credits Ezra. The book ends where Ezra begins: 2 Chronicles closes with the decree of Cyrus, and Ezra opens with the same words (2 Chronicles 36:22–23; Ezra 1:1–3). In the Hebrew Bible, 1 and 2 Chronicles are one book. Its genealogies trace David’s line past the exile (1 Chronicles 3), so it was finished after the return.",
+      "1 Chronicles opens with nine chapters of family lines beginning with Adam, whom the chart dates from c. 4114 BC, then tells of Saul’s death and David’s reign, ending with David’s death c. 970 BC. It dwells on David’s plans for the Temple and the work of the Levites. It was written for the returned exiles in the Persian province of Judah, under Artaxerxes I (465–424 BC), around the time Jerusalem’s walls were rebuilt in 445 BC. Scholars debate the date, and most place it c. 400–350 BC."
+    ]
+  },
+  "2-chronicles": {
+    "name": "2 Chronicles",
+    "group": "bk-chronicles",
+    "written": [-450, -430],
+    "approx": true,
+    "author": "Traditionally Ezra",
+    "covers": [-970, -538],
+    "disputed": "Most scholars credit an unknown writer, often called the Chronicler, rather than Ezra, and date the book c. 400–350 BC.",
+    "lede": "2 Chronicles was written c. 450–430 BC, traditionally by Ezra, for the Jews who had returned from Babylon, and retells the history of Judah from Solomon’s reign to the decree of Cyrus that ended the exile.",
+    "body": [
+      "Like 1 Chronicles, this book names no author, and Jewish tradition credits Ezra. The writer draws on older records he names, including the writings of the prophets Nathan, Ahijah, and Iddo (2 Chronicles 9:29). His last words, the decree of Cyrus, are repeated at the start of Ezra (2 Chronicles 36:22–23; Ezra 1:1–3), which ties the two books together.",
+      "The book covers Solomon’s reign from 970 BC, the building of the Temple (966–959 BC), the division of the kingdom in 931 BC, and the kings of Judah down to the fall of Jerusalem in 586 BC. It closes with the decree of Cyrus in 538 BC. It says little about the northern kingdom and much about the Temple and reforming kings such as Hezekiah and Josiah. It was written under Persian rule, in the time of Artaxerxes I (465–424 BC). Scholars debate the date, and most place it c. 400–350 BC."
+    ]
+  },
+  "ezra": {
+    "name": "Ezra",
+    "group": "bk-chronicles",
+    "written": [-450, -430],
+    "approx": true,
+    "author": "Traditionally Ezra",
+    "covers": [-538, -457],
+    "disputed": "Most scholars date Ezra–Nehemiah c. 400–300 BC, put together by a later editor, and some place Ezra’s mission in 398 BC under Artaxerxes II rather than 458 BC.",
+    "lede": "Ezra was written c. 450–430 BC, traditionally by Ezra the priest and scribe, and tells how the Jews returned from Babylon under Cyrus, rebuilt the Temple, and were taught God’s law again.",
+    "body": [
+      "Jewish tradition credits Ezra with this book, and part of it is in the first person: Ezra’s own account of his journey and his grief over the people’s mixed marriages (Ezra 7:27–9:15). It also quotes Persian royal letters in Aramaic, the official language of the empire (Ezra 4:8–6:18). Ezra and Nehemiah were counted as one book in the Hebrew Bible.",
+      "The book covers two returns. Chapters 1–6 run from the decree of Cyrus in 538 BC to the Second Temple, built 520–516 BC under Darius I, with Haggai and Zechariah urging the builders on. Chapters 7–10 tell of Ezra’s own return in the seventh year of Artaxerxes I (465–424 BC) and his reforms, ending c. 457 BC. Judah was then a small Persian province. Scholars debate the date: most place the finished book c. 400–300 BC, and some date Ezra’s mission to 398 BC instead of 458 BC."
+    ]
+  },
+  "nehemiah": {
+    "name": "Nehemiah",
+    "group": "bk-chronicles",
+    "written": [-430, -420],
+    "approx": true,
+    "author": "Nehemiah, from his own memoir; Jewish tradition credits Ezra with the finished book",
+    "covers": [-445, -432],
+    "disputed": "Most scholars accept Nehemiah’s first-person memoir, written c. 430 BC, but think a later editor joined it with Ezra into one work c. 400–300 BC.",
+    "lede": "Nehemiah was written c. 430–420 BC, largely by Nehemiah himself in the first person, with Jewish tradition crediting Ezra, and tells how Nehemiah came from the Persian court to rebuild Jerusalem’s walls.",
+    "body": [
+      "Much of the book is Nehemiah’s own memoir, opening “The words of Nehemiah the son of Hachaliah” (Nehemiah 1:1). He was cupbearer to King Artaxerxes and asked leave to rebuild the city of his fathers (Nehemiah 2:1–5). Jewish tradition counted Ezra and Nehemiah as one book and credited Ezra with it, and the two men appear together at the public reading of the law (Nehemiah 8).",
+      "The book covers Nehemiah’s work from 445 BC, when the walls were rebuilt in 52 days (Nehemiah 6:15), to his return to Jerusalem after visiting the king in 432 BC (Nehemiah 13:6). It was written under Artaxerxes I (465–424 BC), while Judah was a Persian province and Classical Athens flourished in the west. Scholars debate how the book was put together, and most think Nehemiah’s memoir was joined with Ezra into one work c. 400–300 BC."
+    ]
+  },
+  "esther": {
+    "name": "Esther",
+    "group": null,
+    "written": [-465, -424],
+    "approx": true,
+    "author": "Unknown; some credit Mordecai, and the Talmud the men of the Great Assembly",
+    "covers": [-483, -473],
+    "disputed": "Many scholars date Esther c. 400–200 BC and read it as a historical story rather than a record of events.",
+    "lede": "Esther was written c. 465–424 BC, in the generation after the events it describes, by an unknown author, though some credit Mordecai, and tells how Queen Esther saved the Jews of the Persian Empire.",
+    "body": [
+      "The book does not name its writer. Esther 9:20 says “Mordecai wrote these things” when he sent letters about the new feast of Purim, and some have credited him with the book, while the Talmud assigns it to the men of the Great Assembly. Esther 10:2 points readers to the chronicles of the kings of Media and Persia for the rest of the king’s deeds, which suggests his reign was over. The book never mentions God by name.",
+      "King Ahasuerus is Xerxes I (486–465 BC). The story runs from his great feast in his third year, c. 483 BC (Esther 1:3), to the first Purim, c. 473 BC. The Persian Empire then stretched “from India even unto Ethiopia” (Esther 1:1). The book was most likely written under Artaxerxes I (465–424 BC). Scholars debate the date, and many place it c. 400–200 BC."
+    ]
+  },
+  "job": {
+    "name": "Job",
+    "group": null,
+    "written": [-1446, -1406],
+    "approx": true,
+    "author": "Unknown; the Talmud names Moses",
+    "covers": [-2100, -1900],
+    "disputed": "Many conservative scholars place its writing in Solomon’s time, c. 970–931 BC; most critical scholars date it c. 600–400 BC.",
+    "lede": "No one knows exactly when Job was written; the Talmud credits Moses, which would place it c. 1446–1406 BC, while the story itself is set centuries earlier, in the age of the patriarchs, in the land of Uz.",
+    "body": [
+      "Job names no author. The Talmud says Moses wrote it, and others have suggested Job himself or Solomon. The story has the feel of the patriarchal age: Job offers sacrifices himself as head of his family (Job 1:5), his wealth is counted in flocks and herds, and he lives 140 years after his trials (Job 42:16). The chart places his life c. 2100–1900 BC, and Ezekiel 14:14 and James 5:11 speak of him as a real man.",
+      "The book opens “There was a man in the land of Uz, whose name was Job” (Job 1:1). Most of it is poetry: Job’s losses, his long debate with three friends over why the righteous suffer, and God’s answer out of the whirlwind (Job 38–41). If Moses wrote it, he did so in the wilderness years, while Egypt was in its New Kingdom. Scholars debate the date widely: many conservative scholars place it c. 970–931 BC, and most critical scholars c. 600–400 BC."
+    ]
+  },
+  "psalms": {
+    "name": "Psalms",
+    "group": "bk-psalms",
+    "written": [-1010, -450],
+    "approx": true,
+    "author": "Mainly David, with Asaph, the sons of Korah, Solomon, Moses, and others",
+    "covers": null,
+    "disputed": "Individual psalms span about a thousand years. Most scholars think the book reached its final form after the exile, c. 400–200 BC, and doubt that many of the titles name the real authors.",
+    "lede": "Most of the Psalms were written c. 1010–450 BC, from King David’s reign to the return from exile; David is named in 73 titles, and others credit Asaph, the sons of Korah, Solomon, and Moses.",
+    "body": [
+      "The Psalms are a collection, not a single work. Their titles name David in 73 psalms, and others name Asaph, the sons of Korah, Solomon, Heman, Ethan, and Moses, whose “Prayer of Moses the man of God” (Psalm 90) would be the oldest. Some psalms have no title. Psalm 137 looks back on the exile: “By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion.”",
+      "David reigned 1010–970 BC. The book is arranged in five parts, and a note after Psalm 72 says “The prayers of David the son of Jesse are ended” (Psalm 72:20). Later psalms come from the exile in Babylon (586–538 BC) and the return under Persian rule. The Psalms do not narrate history, but they echo it: the Exodus, the Temple, and the fall of Jerusalem. Scholars debate many of the titles, and most think the book reached its final form after the exile, c. 400–200 BC."
+    ]
+  },
+  "proverbs": {
+    "name": "Proverbs",
+    "group": "bk-wisdom",
+    "written": [-970, -931],
+    "approx": true,
+    "author": "Mainly Solomon, with Agur, King Lemuel, and other wise men",
+    "covers": null,
+    "disputed": "Hezekiah’s scribes added more proverbs about 700 BC (Proverbs 25:1), and many scholars see the book collected over centuries and finished after the exile, c. 500–300 BC.",
+    "lede": "Most of Proverbs was written c. 970–931 BC, during the reign of King Solomon, who is named as its main author, with later sayings from Agur, King Lemuel, and collections copied out by Hezekiah’s scribes.",
+    "body": [
+      "The book opens “The proverbs of Solomon the son of David, king of Israel” (Proverbs 1:1), and 1 Kings 4:32 says Solomon “spake three thousand proverbs.” Chapters 25–29 are more proverbs of Solomon “which the men of Hezekiah king of Judah copied out” (Proverbs 25:1), so the book was still being gathered in Hezekiah’s reign (715–686 BC). The last two chapters are credited to Agur and King Lemuel, who are otherwise unknown.",
+      "Proverbs is wisdom, not history. It teaches that “The fear of the LORD is the beginning of knowledge” (Proverbs 1:7) and gives short sayings on work, speech, money, and family. Solomon reigned 970–931 BC over a united Israel and built the Temple (966–959 BC), while Egypt was in its Third Intermediate Period. Scholars debate the date: Hezekiah’s scribes added proverbs about 700 BC, and many see the book finished after the exile, c. 500–300 BC."
+    ]
+  },
+  "ecclesiastes": {
+    "name": "Ecclesiastes",
+    "group": "bk-wisdom",
+    "written": [-940, -931],
+    "approx": true,
+    "author": "Traditionally Solomon",
+    "covers": null,
+    "disputed": "Many scholars date it to the 3rd century BC, c. 300–200 BC, because its Hebrew is late and includes Persian loanwords, and they doubt Solomon wrote it.",
+    "lede": "Ecclesiastes was written c. 940–931 BC, near the end of King Solomon’s reign, according to Jewish and Christian tradition, which identifies Solomon as the book’s “Preacher, the son of David, king in Jerusalem.”",
+    "body": [
+      "The book opens “The words of the Preacher, the son of David, king in Jerusalem” (Ecclesiastes 1:1). It never names Solomon, but the Preacher speaks of his great wisdom, great building works, and great wealth (Ecclesiastes 1:16; 2:4–9), and tradition has long identified him with Solomon writing late in life. The closing verses speak of the Preacher in the third person (Ecclesiastes 12:9–14).",
+      "Ecclesiastes is wisdom, not history. Its refrain is “Vanity of vanities, saith the Preacher, vanity of vanities; all is vanity” (Ecclesiastes 1:2), and it ends with the call to fear God and keep his commandments (Ecclesiastes 12:13). Solomon reigned 970–931 BC, and the kingdom divided at his death in 931 BC. Scholars debate the date widely: many place the book c. 300–200 BC, because its Hebrew looks late, and doubt Solomon wrote it."
+    ]
+  },
+  "song-of-songs": {
+    "name": "Song of Songs",
+    "group": "bk-wisdom",
+    "written": [-970, -931],
+    "approx": true,
+    "author": "Traditionally Solomon",
+    "covers": null,
+    "disputed": "Many scholars place its final form after the exile, c. 450–250 BC, citing Persian loanwords, while others accept an early core from the time of the monarchy.",
+    "lede": "The Song of Songs was written c. 970–931 BC, in King Solomon’s reign, and its first verse credits it to Solomon himself; it is a love poem between a bride and her beloved.",
+    "body": [
+      "The book opens “The song of songs, which is Solomon’s” (Song of Songs 1:1), and Jewish and Christian tradition credits it to him. 1 Kings 4:32 says his songs “were a thousand and five.” Solomon is named several times in the poem (Song of Songs 3:7–11; 8:11–12). The Hebrew title could also mean a song for or about Solomon, so some think another poet wrote it in his honor.",
+      "The Song tells no history. It is a series of love poems between a young woman and her beloved, full of gardens, vineyards, and spices, and both Jews and Christians have also read it as a picture of God’s love for his people. Solomon reigned 970–931 BC over a united Israel and built the Temple (966–959 BC). Scholars debate the date: many place its final form after the exile, c. 450–250 BC, citing Persian loanwords, while others accept an early core."
+    ]
+  },
+  "isaiah": {
+    "name": "Isaiah",
+    "group": "bk-isaiah",
+    "written": [-740, -681],
+    "approx": true,
+    "author": "Isaiah son of Amoz",
+    "covers": null,
+    "disputed": "Most scholars hold that chapters 40–55, which name Cyrus, were written by a prophet of the exile c. 540 BC, and chapters 56–66 after the return of 538 BC.",
+    "lede": "Isaiah was written c. 740–681 BC by the prophet Isaiah son of Amoz, who preached in Jerusalem under Kings Uzziah, Jotham, Ahaz, and Hezekiah, though many scholars assign its later chapters to other hands.",
+    "body": [
+      "The book opens “The vision of Isaiah the son of Amoz” and names four kings of Judah (Isaiah 1:1). Isaiah saw the Lord “In the year that king Uzziah died” (Isaiah 6:1), 740 BC, and he counseled Hezekiah (715–686 BC) during the Assyrian crisis (Isaiah 36–39). God tells him to write his messages down (Isaiah 8:1; 30:8), and Jewish and Christian tradition credits the whole book to him. The New Testament quotes both halves under his name (John 12:38–41).",
+      "Isaiah lived through the rise of Assyria under Tiglath-Pileser III (745–727 BC), the fall of Samaria in 722 BC, and Sennacherib’s siege of Jerusalem in 701 BC. Later chapters look ahead to the exile in Babylon and name Cyrus as the one who will say of Jerusalem that it shall be built (Isaiah 44:28). Scholars debate the date: most hold that chapters 40–55 were written by a prophet of the exile c. 540 BC, and chapters 56–66 after the return of 538 BC."
+    ]
+  },
+  "jeremiah": {
+    "name": "Jeremiah",
+    "group": "bk-prophets",
+    "written": [-627, -580],
+    "approx": true,
+    "author": "Jeremiah, with his scribe Baruch",
+    "covers": null,
+    "disputed": "Most scholars accept a core from Jeremiah and Baruch but see the book expanded by later editors during and after the exile, c. 550–400 BC; the Greek Septuagint version is about one-eighth shorter and arranged differently.",
+    "lede": "Jeremiah was written c. 627–580 BC by the prophet Jeremiah, who dictated much of it to his scribe Baruch, and records his warnings to Judah from King Josiah’s reign through the fall of Jerusalem.",
+    "body": [
+      "Jeremiah 1:1–3 dates the prophet’s call to the thirteenth year of Josiah and his ministry to the captivity of Jerusalem. In Jeremiah 36 he dictates his messages to Baruch, King Jehoiakim burns the scroll, and Jeremiah dictates it again with many more words added. Jeremiah 51:64 ends “Thus far are the words of Jeremiah,” and the last chapter, which repeats the end of 2 Kings, was added later.",
+      "Jeremiah’s ministry spans Josiah’s reign (640–609 BC), the fall of Nineveh in 612 BC, the rise of the Neo-Babylonian Empire under Nebuchadnezzar II (605–562 BC), and the fall of Jerusalem and burning of the Temple in 586 BC. He foretold seventy years of exile (Jeremiah 29:10), and after the fall he was taken to Egypt against his will (Jeremiah 43). Scholars debate how the book grew: most accept a core from Jeremiah and Baruch but see later editing, c. 550–400 BC."
+    ]
+  },
+  "lamentations": {
+    "name": "Lamentations",
+    "group": null,
+    "written": [-586, -586],
+    "approx": true,
+    "author": "Traditionally Jeremiah",
+    "covers": [-586, -586],
+    "disputed": "Most scholars doubt Jeremiah wrote it and date its five poems soon after the fall, c. 586–520 BC, possibly by several poets.",
+    "lede": "Lamentations was written c. 586 BC, just after the Babylonians destroyed Jerusalem and burned the Temple, and Jewish and Christian tradition credits it to the prophet Jeremiah, who saw the city fall.",
+    "body": [
+      "The book does not name its author. The Greek Septuagint adds a note that Jeremiah wept and lamented over Jerusalem, and 2 Chronicles 35:25 says Jeremiah lamented for Josiah, so tradition has long linked him with these poems. The writer speaks as an eyewitness of the siege, the famine, and the ruined Temple.",
+      "Lamentations is five poems. The first four are acrostics, with verses beginning with the letters of the Hebrew alphabet in order, and chapter 3 also voices hope that God’s mercies are new every morning (Lamentations 3:22–23). They mourn the fall of Jerusalem in 586 BC to the Neo-Babylonian Empire of Nebuchadnezzar II (605–562 BC), when Zedekiah, the last king of Judah, was captured. Scholars debate the author: most doubt Jeremiah wrote it and date the poems c. 586–520 BC."
+    ]
+  },
+  "ezekiel": {
+    "name": "Ezekiel",
+    "group": "bk-prophets",
+    "written": [-593, -571],
+    "approx": true,
+    "author": "Ezekiel son of Buzi, a priest",
+    "covers": null,
+    "disputed": "Most scholars accept a core from Ezekiel himself, 593–571 BC, but think his followers edited and expanded the book, c. 550–500 BC.",
+    "lede": "Ezekiel was written c. 593–571 BC by the priest and prophet Ezekiel among the Jewish exiles in Babylon, who dated many of his visions by the years of King Jehoiachin’s captivity.",
+    "body": [
+      "The book is written mostly in the first person, and Ezekiel dates his visions with care. His call came in “the fifth year of king Jehoiachin’s captivity” by the river Chebar (Ezekiel 1:1–3), 593 BC, and his latest dated message falls in the twenty-seventh year (Ezekiel 29:17), 571 BC. Jewish and Christian tradition has accepted him as the author.",
+      "Ezekiel lived among the exiles while Nebuchadnezzar II (605–562 BC) ruled the Neo-Babylonian Empire. He warned that Jerusalem would fall, received the news after it fell in 586 BC (Ezekiel 33:21), and then turned to hope: the valley of dry bones (Ezekiel 37) and a vision of a new Temple (Ezekiel 40–48). Scholars debate some details: most accept a core from Ezekiel himself but think his followers edited and expanded the book, c. 550–500 BC."
+    ]
+  },
+  "daniel": {
+    "name": "Daniel",
+    "group": "bk-daniel",
+    "written": [-536, -536],
+    "approx": true,
+    "author": "Traditionally Daniel",
+    "covers": [-605, -536],
+    "disputed": "Traditionally written by Daniel c. 536 BC. Most critical scholars date its final form to c. 165 BC, because chapter 11 describes Antiochus IV in close detail.",
+    "lede": "Daniel was written c. 536 BC, according to Jewish and Christian tradition, by Daniel himself, a Jewish exile who served at the courts of Babylon and Persia, though most critical scholars date it to c. 165 BC.",
+    "body": [
+      "Chapters 1–6 tell stories of Daniel and his friends in the third person, and chapters 7–12 give Daniel’s visions in the first person (Daniel 7:2; 8:1). Jesus speaks of “Daniel the prophet” (Matthew 24:15), and tradition has credited the book to him. The story begins when Daniel is taken to Babylon in 605 BC, and his last dated vision comes in the third year of Cyrus, 536 BC (Daniel 10:1).",
+      "Daniel served under Nebuchadnezzar II (605–562 BC), saw the Neo-Babylonian Empire fall to Persia (Daniel 5), and lived into the reign of Cyrus the Great, whose decree of 538 BC let the Jews go home. Parts of the book are in Aramaic (Daniel 2:4–7:28). Scholars debate the date sharply: most critical scholars date its final form to c. 165 BC, because chapter 11 describes Antiochus IV (175–164 BC) and his desecration of the Temple in 167 BC in close detail."
+    ]
+  },
+  "hosea": {
+    "name": "Hosea",
+    "group": "bk-prophets",
+    "written": [-755, -715],
+    "approx": true,
+    "author": "Hosea son of Beeri",
+    "covers": null,
+    "disputed": "Most scholars accept a core from Hosea himself, c. 750–722 BC, but see later editing in Judah, c. 700–500 BC.",
+    "lede": "Hosea was written c. 755–715 BC by the prophet Hosea son of Beeri, who preached to the northern kingdom of Israel in its last decades, from the reign of Jeroboam II to the time of Hezekiah.",
+    "body": [
+      "The book opens “The word of the LORD that came unto Hosea, the son of Beeri” and dates it to Uzziah, Jotham, Ahaz, and Hezekiah of Judah and Jeroboam II of Israel (Hosea 1:1). Hosea speaks in the first person in chapter 3, and Jewish and Christian tradition credits the book to him. It ends with a plea for Israel to return to the LORD (Hosea 14:1).",
+      "God tells Hosea to marry Gomer, whose unfaithfulness pictures Israel’s worship of other gods, and to take her back as a sign of God’s faithful love (Hosea 1–3). Hosea began in the prosperous last years of Jeroboam II (793–753 BC), saw Tiglath-Pileser III (745–727 BC) expand Assyrian power, and warned of the fall of Samaria in 722 BC. Scholars debate parts of the book: most accept a core from Hosea himself but see later editing in Judah, c. 700–500 BC."
+    ]
+  },
+  "joel": {
+    "name": "Joel",
+    "group": null,
+    "written": [-835, -835],
+    "approx": true,
+    "author": "Joel son of Pethuel",
+    "covers": null,
+    "disputed": "Joel gives no date. Conservative scholars often place him c. 835 BC; many scholars date the book after the exile, c. 400 BC, and some just before it, c. 600–586 BC.",
+    "lede": "Joel was written c. 835 BC on the traditional dating, by the prophet Joel son of Pethuel, though the book gives no date and scholars place it anywhere from then to after the exile.",
+    "body": [
+      "The book opens “The word of the LORD that came to Joel the son of Pethuel” (Joel 1:1) and tells nothing more about him. It names no king, so its date must be inferred. Those who date it early note that it names Judah’s enemies as Tyre, Sidon, the Philistines, Egypt, and Edom rather than Assyria or Babylon (Joel 3:4, 19), and that it stands among the early prophets in the Hebrew order.",
+      "Joel describes a plague of locusts as a warning of the day of the LORD and promises that God will pour out his Spirit on all flesh (Joel 2:28). Peter quotes that promise at Pentecost in AD 30 (Acts 2:16–21). On the early dating, Joel prophesied in the years after Elijah, while Jehu ruled Israel (841–814 BC). Scholars debate the date: many place the book after the exile, c. 400 BC."
+    ]
+  },
+  "amos": {
+    "name": "Amos",
+    "group": "bk-prophets",
+    "written": [-760, -760],
+    "approx": true,
+    "author": "Amos, a herdsman of Tekoa",
+    "covers": null,
+    "disputed": "Most scholars accept Amos’s own words from c. 760–750 BC but see later additions, such as the hopeful ending (Amos 9:11–15), from the exile or after, c. 550–500 BC.",
+    "lede": "Amos was written c. 760 BC by Amos, a herdsman from Tekoa in Judah who preached in the northern kingdom of Israel during the reigns of Uzziah of Judah and Jeroboam II of Israel.",
+    "body": [
+      "The book opens “The words of Amos, who was among the herdmen of Tekoa” and dates his preaching to Uzziah and Jeroboam II, “two years before the earthquake” (Amos 1:1). Amos says he was no professional prophet: “I was an herdman, and a gatherer of sycomore fruit” (Amos 7:14). Tradition credits the book to him, and parts of it are in the first person.",
+      "Amos preached when Israel was rich and secure under Jeroboam II (793–753 BC) and Judah was strong under Uzziah (792–740 BC). He condemned the oppression of the poor and called for judgment to “run down as waters” (Amos 5:24). Within a few decades Assyria rose again under Tiglath-Pileser III (745–727 BC), and Samaria fell in 722 BC. Scholars accept Amos as an 8th-century prophet but debate parts of the book, such as the hopeful ending, which many date c. 550–500 BC."
+    ]
+  },
+  "obadiah": {
+    "name": "Obadiah",
+    "group": "bk-prophets",
+    "written": [-586, -586],
+    "approx": true,
+    "author": "Obadiah",
+    "covers": null,
+    "disputed": "Most scholars agree on a date soon after the fall of Jerusalem, c. 586–550 BC; some conservative scholars date it much earlier, c. 845 BC, when Edom revolted against Judah (2 Kings 8:20–22).",
+    "lede": "Obadiah was written c. 586 BC, soon after Babylon destroyed Jerusalem, by the prophet Obadiah, of whom nothing else is known, and pronounces judgment on Edom for joining in Judah’s downfall.",
+    "body": [
+      "The shortest book of the Old Testament, a single chapter of 21 verses, opens “The vision of Obadiah” (Obadiah 1) and tells nothing about the prophet. Its date comes from its content. Edom stood aloof while strangers carried off Jerusalem’s wealth and cast lots for the city, then gloated, looted, and cut off survivors as they fled (Obadiah 11–14).",
+      "That fits the fall of Jerusalem to the Neo-Babylonian Empire in 586 BC, which Psalm 137:7 also blames on Edom. Obadiah promises that Edom will be brought down and that “the kingdom shall be the LORD’s” (Obadiah 21). Jeremiah, active until c. 580 BC, has a closely parallel message against Edom (Jeremiah 49:7–22). Most scholars agree on a date soon after the fall, though some date the book much earlier, c. 845 BC."
+    ]
+  },
+  "jonah": {
+    "name": "Jonah",
+    "group": "bk-prophets",
+    "written": [-785, -785],
+    "approx": true,
+    "author": "Traditionally Jonah son of Amittai",
+    "covers": null,
+    "disputed": "Most scholars date the book after the exile, c. 500–350 BC, and read it as a parable rather than a historical account.",
+    "lede": "Jonah was written c. 785 BC, traditionally by the prophet Jonah son of Amittai, who served in the reign of Jeroboam II of Israel, and tells of his mission to the Assyrian city of Nineveh.",
+    "body": [
+      "2 Kings 14:25 names Jonah son of Amittai, of Gath-hepher, as the prophet who foretold Jeroboam II’s recovery of Israel’s borders, and tradition has credited him with the book. Unlike most prophetic books, Jonah is a story told in the third person, with Jonah’s prayer from inside the great fish (Jonah 2). Jesus spoke of the sign of Jonah and the repentance of Nineveh (Matthew 12:39–41).",
+      "The book runs from God’s call to warn Nineveh, through the storm and the fish, to Jonah’s preaching, “Yet forty days, and Nineveh shall be overthrown” (Jonah 3:4), and the city’s repentance. Nineveh was a great city of the Neo-Assyrian Empire (911–609 BC), the power that later destroyed Samaria in 722 BC. Jeroboam II reigned 793–753 BC. Scholars debate both date and genre: most date the book c. 500–350 BC and read it as a parable."
+    ]
+  },
+  "micah": {
+    "name": "Micah",
+    "group": "bk-prophets",
+    "written": [-735, -700],
+    "approx": true,
+    "author": "Micah of Moresheth",
+    "covers": null,
+    "disputed": "Most scholars accept chapters 1–3 as Micah’s own, c. 735–700 BC, but date much of chapters 4–7 to the exile or after, c. 550–450 BC.",
+    "lede": "Micah was written c. 735–700 BC by the prophet Micah of Moresheth, who preached in Judah under Kings Jotham, Ahaz, and Hezekiah while Assyria destroyed Samaria and threatened Jerusalem.",
+    "body": [
+      "The book opens “The word of the LORD that came to Micah the Morasthite in the days of Jotham, Ahaz, and Hezekiah, kings of Judah” (Micah 1:1). About a century later, elders in Jeremiah’s day quoted Micah’s warning against Jerusalem and said he prophesied in the days of Hezekiah (Jeremiah 26:18). Tradition credits the book to him.",
+      "Micah condemned injustice in both Samaria and Jerusalem and summed up what God requires: “to do justly, and to love mercy, and to walk humbly with thy God” (Micah 6:8). He foretold a ruler from Bethlehem (Micah 5:2), which Matthew applies to the birth of Jesus, c. 5 BC (Matthew 2:5–6). He saw the fall of Samaria in 722 BC and Sennacherib’s siege of Jerusalem in 701 BC. Scholars debate the later chapters, and many date much of chapters 4–7 to c. 550–450 BC."
+    ]
+  },
+  "nahum": {
+    "name": "Nahum",
+    "group": "bk-prophets",
+    "written": [-650, -650],
+    "approx": true,
+    "author": "Nahum the Elkoshite",
+    "covers": null,
+    "disputed": "The book must date after Thebes fell to Assyria in 663 BC (Nahum 3:8) and, as prophecy, before Nineveh fell in 612 BC; many scholars place it close to the fall, c. 630–612 BC.",
+    "lede": "Nahum was written c. 650 BC by the prophet Nahum the Elkoshite, while Assyria was still at the height of its power, and foretells the fall of its great city Nineveh.",
+    "body": [
+      "The book opens “The burden of Nineveh. The book of the vision of Nahum the Elkoshite” (Nahum 1:1), and nothing else is known of the prophet. Nahum 3:8–10 points to the fall of the Egyptian city of No, which is Thebes, as a past event, so the book was written after that and before Nineveh itself fell. Tradition credits it to Nahum.",
+      "When Nahum wrote, the Neo-Assyrian Empire (911–609 BC) ruled much of the Near East, and Judah paid it tribute under King Manasseh (697–642 BC). Nahum describes the attack on Nineveh in vivid poetry and calls its fall good tidings for Judah (Nahum 1:15). Nineveh fell to the Babylonians and Medes in 612 BC. Scholars agree the book falls between the fall of Thebes in 663 BC and the fall of Nineveh, and many place it close to the end of that span, c. 630–612 BC."
+    ]
+  },
+  "habakkuk": {
+    "name": "Habakkuk",
+    "group": "bk-prophets",
+    "written": [-607, -607],
+    "approx": true,
+    "author": "Habakkuk the prophet",
+    "covers": null,
+    "disputed": "Most scholars agree on the time of Babylon’s rise, c. 625–600 BC, though some see the psalm of chapter 3 as a later addition.",
+    "lede": "Habakkuk was written c. 607 BC by the prophet Habakkuk in Judah, as the Babylonians rose to power, and records his questions to God about injustice and God’s answer.",
+    "body": [
+      "The book opens “The burden which Habakkuk the prophet did see” (Habakkuk 1:1), and its last chapter is “A prayer of Habakkuk the prophet” set for music (Habakkuk 3:1, 19). Nothing else is known of him for certain. God says, “For, lo, I raise up the Chaldeans, that bitter and hasty nation” (Habakkuk 1:6), which points to the years when Babylon was rising to power.",
+      "Habakkuk asks why God lets violence go unpunished in Judah, then why he would use the cruel Chaldeans to punish it. God answers that “the just shall live by his faith” (Habakkuk 2:4), words Paul later quotes (Romans 1:17). The Neo-Babylonian Empire had risen in 626 BC and helped destroy Nineveh in 612 BC, and Nebuchadnezzar II became king in 605 BC. Scholars broadly agree on this period, dating the book c. 625–600 BC."
+    ]
+  },
+  "zephaniah": {
+    "name": "Zephaniah",
+    "group": "bk-prophets",
+    "written": [-630, -630],
+    "approx": true,
+    "author": "Zephaniah son of Cushi, a descendant of Hezekiah",
+    "covers": null,
+    "disputed": "Most scholars accept a core from Josiah’s reign, c. 640–609 BC, but see later additions, such as the hopeful close of chapter 3, from the exile or after, c. 550–500 BC.",
+    "lede": "Zephaniah was written c. 630 BC by the prophet Zephaniah, a descendant of King Hezekiah, who preached in Judah during the reign of King Josiah and warned of the coming day of the LORD.",
+    "body": [
+      "The book opens by tracing Zephaniah’s family back four generations to Hizkiah, usually taken as King Hezekiah, and dates his message to “the days of Josiah the son of Amon, king of Judah” (Zephaniah 1:1). Tradition credits the book to Zephaniah himself.",
+      "Zephaniah condemns the worship of Baal and of the host of heaven in Jerusalem (Zephaniah 1:4–5), which suggests he spoke before Josiah’s reforms took full effect. Josiah reigned 640–609 BC, and the Neo-Assyrian Empire was in its last decades. Zephaniah foretold that Nineveh would become a desolation (Zephaniah 2:13), and it fell in 612 BC. Scholars accept a core from Josiah’s reign but debate later additions, such as the hopeful close of chapter 3, which many date c. 550–500 BC."
+    ]
+  },
+  "haggai": {
+    "name": "Haggai",
+    "group": "bk-prophets",
+    "written": [-520, -520],
+    "approx": false,
+    "author": "Haggai the prophet",
+    "covers": null,
+    "disputed": "Scholars widely accept the book’s own dates in 520 BC, though many think it was edited into its final form soon after, c. 520–500 BC.",
+    "lede": "Haggai was written in 520 BC by the prophet Haggai, whose four messages, all dated to the second year of the Persian king Darius I, urged the returned exiles to finish rebuilding the Temple.",
+    "body": [
+      "Each of Haggai’s messages is dated to the day, beginning “In the second year of Darius the king, in the sixth month, in the first day of the month” (Haggai 1:1). Ezra names Haggai and Zechariah as the prophets who stirred the people to build (Ezra 5:1; 6:14). The book speaks of Haggai in the third person, so it may have been written down by him or a close follower.",
+      "The first exiles had returned after the decree of Cyrus in 538 BC, but work on the Temple had stalled. Haggai told the governor Zerubbabel and the high priest Joshua that the people lived in fine houses while God’s house lay in ruins (Haggai 1:4). Work resumed, and the Second Temple was built 520–516 BC, under Darius I (522–486 BC). Scholars accept the book’s own dates but think it was edited soon after, c. 520–500 BC."
+    ]
+  },
+  "zechariah": {
+    "name": "Zechariah",
+    "group": "bk-prophets",
+    "written": [-520, -480],
+    "approx": true,
+    "author": "Zechariah son of Berechiah",
+    "covers": null,
+    "disputed": "Most scholars date chapters 1–8 to Zechariah, 520–518 BC, but see chapters 9–14 as the work of later writers, often dated c. 450–300 BC.",
+    "lede": "Zechariah was written c. 520–480 BC by the prophet Zechariah son of Berechiah, who began preaching in 520 BC to encourage the returned exiles to finish the Temple, with its last chapters traditionally from later in his life.",
+    "body": [
+      "The book opens “In the eighth month, in the second year of Darius” (Zechariah 1:1), and its last dated message comes in Darius’ fourth year (Zechariah 7:1). Ezra names Zechariah with Haggai as the prophets who urged on the builders (Ezra 5:1). Chapters 9–14 carry no dates, and those who hold to a single author place them later in Zechariah’s life.",
+      "Zechariah’s night visions (Zechariah 1–6) assured the governor Zerubbabel and the high priest Joshua that the Temple would be finished, and the Second Temple was built 520–516 BC under Darius I (522–486 BC). The later chapters look ahead to a humble king riding on a donkey (Zechariah 9:9), which the Gospels apply to Jesus’ entry into Jerusalem (Matthew 21:4–5). Scholars debate the date: most accept chapters 1–8 as Zechariah’s, 520–518 BC, but see chapters 9–14 as later work, c. 450–300 BC."
+    ]
+  },
+  "malachi": {
+    "name": "Malachi",
+    "group": "bk-prophets",
+    "written": [-430, -430],
+    "approx": true,
+    "author": "Malachi, whose name means “my messenger”",
+    "covers": null,
+    "disputed": "Most scholars date Malachi a little earlier, c. 500–450 BC, after the Temple was rebuilt but before the reforms of Ezra and Nehemiah.",
+    "lede": "Malachi was written c. 430 BC by the prophet Malachi, whose name means “my messenger,” in the time of Nehemiah, and it is the last book of the Old Testament in the Christian order.",
+    "body": [
+      "The book opens “The burden of the word of the LORD to Israel by Malachi” (Malachi 1:1) and tells nothing more of him. It names no king, but the Temple is standing and sacrifices are offered (Malachi 1:7–10). The sins it condemns, careless priests, unpaid tithes, and marriages to foreign wives, are the same problems Nehemiah faced (Nehemiah 13), so tradition places Malachi in his time.",
+      "Judah was then a small Persian province under Artaxerxes I (465–424 BC), and Jerusalem’s walls had been rebuilt in 445 BC. Malachi closes with God’s promise to send Elijah the prophet before the great and dreadful day of the LORD (Malachi 4:5), which Jesus applies to John the Baptist (Matthew 11:14). The chart marks c. 430 BC as the close of the Old Testament. Scholars debate the date, and many place Malachi a little earlier, c. 500–450 BC."
+    ]
+  }
+}

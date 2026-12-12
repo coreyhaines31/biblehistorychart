@@ -18,7 +18,8 @@ for (const f of ["data.js", "media.js"]) {
 }
 const { ITEMS, LANES, ERAS, TIES, FAMILY, PHOTOS, NOTE } = sandbox;
 const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, "content", f), "utf8"));
-const TEXT = { ...read("people-1.json"), ...read("people-2.json"), ...read("people-3.json") };
+const TEXT = Object.assign({}, ...fs.readdirSync(path.join(__dirname, "content")).filter((f) => /^people-\d+\.json$/.test(f)).sort().map(read));
+const BOOKS = Object.entries({ ...read("books-ot.json"), ...read("books-nt.json") }).map(([slug, b], i) => ({ ...b, slug, i, nt: b.written[0] > 0 }));
 const ERA_TEXT = read("eras.json");
 const WORLD_TEXT = read("world.json");
 
@@ -69,6 +70,7 @@ const URL = {};
 for (const id of PEOPLE) URL[id] = `/people/${id}/`;
 const eraUrl = (e) => `/eras/${e.slug}/`;
 const href = (id) => URL[id] || `/#${id}`;
+const pname = (id) => TEXT[id]?.name || BY[id].title;
 const eraOf = (y) => ERA_PAGES.find((e) => y >= e.start && y < e.end) || ERA_PAGES[ERA_PAGES.length - 1];
 
 const isKing = (i) => i.disputed === NOTE.thiele && !/^Kingdom of/.test(i.title);
@@ -169,8 +171,8 @@ const article = (title, description, url) => ({
 const ANCHORS = ["abraham", "moses", "david", "jesus"];
 function personPage(id) {
   const it = BY[id], t = TEXT[id], end = it.end ?? it.start, era = eraOf(it.start);
-  const url = URL[id], name = it.title;
-  const title = `${name}: When Did ${name.replace(/ \(.*\)$/, "")} Live? (${fmtRange(it)})`;
+  const url = URL[id], name = t.name || it.title;
+  const title = `${name}: When Did ${name.replace(/ \(.*\)$/, "").replace(/^The /, "the ")} ${t.verb || "Live"}? (${fmtRange(it)})`;
   const description = t.lede.length > 158 ? t.lede.slice(0, 155).replace(/\s\S*$/, "") + "…" : t.lede;
   const bible = contemporaries(it.start, end, BIBLE_LANES.filter((l) => l !== "events"), id, 3)
     .filter((o) => !/^(Kingdom of|United Kingdom|Rule of)/.test(o.title));
@@ -221,6 +223,7 @@ function eraPage(e) {
   const inEra = (lanes, rank) => ITEMS.filter((o) => lanes.includes(o.lane) && o.rank <= rank && overlaps(o, e.start, end - 1) && o.start >= e.start - 60)
     .sort((x, y) => x.start - y.start);
   const people = PEOPLE.map((id) => BY[id]).filter((o) => o.start >= e.start && o.start < e.end);
+  const books = BOOKS.filter((b) => b.written[0] >= e.start && b.written[0] < e.end);
   const prev = ERA_PAGES[e.i - 1], next = ERA_PAGES[e.i + 1];
   const main = `
 <article>
@@ -229,7 +232,8 @@ function eraPage(e) {
   <p class="dates">${esc(dates)}</p>
   <p class="lede">${esc(t.lede)}</p>
   ${paras(t.body)}
-  ${people.length ? `<section><h2>People of this era</h2><ul class="chips">${people.map((o) => `<li><a href="${href(o.id)}">${esc(o.title)}</a></li>`).join("")}</ul></section>` : ""}
+  ${people.length ? `<section><h2>People of this era</h2><ul class="chips">${people.map((o) => `<li><a href="${href(o.id)}">${esc(pname(o.id))}</a></li>`).join("")}</ul></section>` : ""}
+  ${books.length ? `<section><h2>Books of the Bible written in this era</h2><ul class="chips">${books.map((b) => `<li><a href="${bookUrl(b)}">${esc(b.name)}</a></li>`).join("")}</ul></section>` : ""}
   <section><h2>Bible and Israel</h2>${itemList(inEra([...BIBLE_LANES, "books"], 2))}</section>
   <section><h2>Empires and neighbors</h2>${itemList(inEra(EMPIRE_LANES, 2))}</section>
   <section><h2>Elsewhere in the world</h2>${itemList(inEra(WORLD_LANES, 2))}</section>
@@ -290,6 +294,45 @@ function worldPage(w) {
   return page({ url, title: q, description: t.lede.slice(0, 158), crumbs: [["The world when…", "/world-when/"], [w.phrase, url]], main, schema: [article(q, t.lede, url)] });
 }
 
+/* ── Books of the Bible ── */
+const bookUrl = (b) => `/books/${b.slug}/`;
+const bookLabel = (b) => /^(Matthew|Mark|Luke|John)$/.test(b.name) ? `the Gospel of ${b.name}` : b.name === "Song of Songs" ? "the Song of Songs" : /^\d/.test(b.name) ? b.name : `the Book of ${b.name}`;
+const bookRange = (b) => fmtRange({ start: b.written[0], end: b.written[1] === b.written[0] ? null : b.written[1], approx: b.approx });
+function bookPage(b) {
+  const [s, e] = b.written, url = bookUrl(b), era = eraOf(s);
+  const q = `When Was ${bookLabel(b)} Written?`;
+  const title = `${q} (${bookRange(b)})`;
+  const description = b.lede.length > 158 ? b.lede.slice(0, 155).replace(/\s\S*$/, "") + "…" : b.lede;
+  const bible = contemporaries(s, e, BIBLE_LANES.filter((l) => l !== "events"), null, 3).filter((o) => !/^(Kingdom of|United Kingdom|Rule of)/.test(o.title));
+  const events = contemporaries(s, e, ["events"], null, 3);
+  const empires = contemporaries(s, e, EMPIRE_LANES, null);
+  const group = b.group && BY[b.group];
+  const siblings = BOOKS.filter((o) => o !== b && o.group && o.group === b.group);
+  const prev = BOOKS[b.i - 1], next = BOOKS[b.i + 1];
+  const sec = (h, list) => list.length ? `<section><h2>${h}</h2>${itemList(list)}</section>` : "";
+  const first = b.name === "Psalms" ? "Psalm 1" : `${b.name} 1`;
+  const main = `
+<article>
+  <p class="kicker">${b.nt ? "New" : "Old"} Testament · Written in the <a href="${eraUrl(era)}">${esc(era.title)}</a></p>
+  <h1>${esc(q)}</h1>
+  <p class="dates">${esc(bookRange(b))}${b.disputed ? " ‡" : ""}</p>
+  <ul class="facts"><li><b>Author:</b> ${esc(b.author)}</li>${b.covers ? `<li><b>Covers:</b> ${esc(fmtRange({ start: b.covers[0], end: b.covers[1] === b.covers[0] ? null : b.covers[1], approx: true }))}</li>` : ""}</ul>
+  <p class="lede">${esc(b.lede)}</p>
+  ${paras(b.body)}
+  <p class="refs"><b>Read it:</b> ${refLink(first)}</p>
+  ${b.disputed ? `<aside class="note"><b>‡ How sure is this date?</b> ${esc(b.disputed)}</aside>` : ""}
+  <section><h2>When ${esc(b.name)} was written, on the timeline</h2>${miniChart(s, e, [...(group ? [group] : []), ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), b.group || "")}</section>
+  ${sec("Kings, prophets, and leaders of the time", bible)}
+  ${sec("Events of the Bible in these years", events)}
+  ${sec("The empires and neighbors around Israel", empires)}
+  ${siblings.length ? `<section><h2>Written in the same period</h2><ul class="chips">${siblings.map((o) => `<li><a href="${bookUrl(o)}">${esc(o.name)}</a> <span class="d">${esc(bookRange(o))}</span></li>`).join("")}</ul></section>` : ""}
+  <nav class="pager">${prev ? `<a href="${bookUrl(prev)}">← ${esc(prev.name)}</a>` : "<span></span>"}${next ? `<a href="${bookUrl(next)}">${esc(next.name)} →</a>` : ""}</nav>
+  <p class="cta"><a href="/#${b.group || ""}">See when the books were written on the full chart →</a></p>
+</article>`;
+  return page({ url, title, description, crumbs: [["Books", "/books/"], [b.name, url]], main,
+    schema: [{ ...article(q, description, url), about: { "@type": "Book", name: b.name, author: b.author } }] });
+}
+
 /* ── Hubs ── */
 function hub(url, h1, intro, groups) {
   const main = `
@@ -307,16 +350,19 @@ for (const id of PEOPLE) out[URL[id]] = personPage(id);
 for (const e of ERA_PAGES) out[eraUrl(e)] = eraPage(e);
 for (const slug of Object.keys(LISTS)) out[`/lists/${slug}/`] = listPage(slug);
 for (const w of WORLD) out[`/world-when/${w.slug}/`] = worldPage(w);
+for (const b of BOOKS) out[bookUrl(b)] = bookPage(b);
 out["/people/"] = hub("/people/", "People of the Bible", "When each major figure of the Bible lived, and who else was alive at the same time, era by era.",
-  ERA_PAGES.map((e) => [e.title, PEOPLE.map((id) => BY[id]).filter((o) => eraOf(o.start) === e).map((o) => [o.title, URL[o.id], fmtRange(o)])]).filter(([, l]) => l.length));
+  ERA_PAGES.map((e) => [e.title, PEOPLE.map((id) => BY[id]).filter((o) => eraOf(o.start) === e).map((o) => [pname(o.id), URL[o.id], fmtRange(o)])]).filter(([, l]) => l.length));
 out["/eras/"] = hub("/eras/", "Eras of Bible History", "Nineteen eras from Creation to today, each with the people, kingdoms, and empires of its time.",
   [["", ERA_PAGES.map((e) => [e.title, eraUrl(e), `${fmtYear(e.start)} – ${e.end >= 2026 ? "today" : fmtYear(e.end)}`])]]);
 out["/lists/"] = hub("/lists/", "Kings and Prophets Lists", "The kings of Israel and Judah in order, side by side, and the prophets who spoke to them.",
   [["", Object.entries(LISTS).map(([s, n]) => [n, `/lists/${s}/`])]]);
+out["/books/"] = hub("/books/", "When Each Book of the Bible Was Written", "All 66 books of the Bible, with when and by whom each was written, according to tradition and to scholars who date them differently.",
+  [["Old Testament", BOOKS.filter((b) => !b.nt).map((b) => [b.name, bookUrl(b), bookRange(b)])], ["New Testament", BOOKS.filter((b) => b.nt).map((b) => [b.name, bookUrl(b), bookRange(b)])]]);
 out["/world-when/"] = hub("/world-when/", "The World When…", "What was happening across the world at the great moments of the Bible, region by region.",
   [["", WORLD.map((w) => [`…${w.phrase}`, `/world-when/${w.slug}/`, `${fmtYear(w.s)}${w.s !== w.e ? ` – ${fmtYear(w.e)}` : ""}`])]]);
 
-for (const dir of ["people", "eras", "lists", "world-when"]) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+for (const dir of ["people", "eras", "lists", "world-when", "books"]) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 for (const [u, html] of Object.entries(out)) {
   const f = path.join(ROOT, u, "index.html");
   fs.mkdirSync(path.dirname(f), { recursive: true });
@@ -324,7 +370,7 @@ for (const [u, html] of Object.entries(out)) {
 }
 
 // Which chart items have a page, for the details panel's "Read more" link.
-fs.writeFileSync(path.join(ROOT, "pages.js"), `/* Generated by tools/build-pages.js. */\nconst PAGES = ${JSON.stringify(Object.fromEntries(PEOPLE.map((id) => [id, URL[id]])))};\n`);
+fs.writeFileSync(path.join(ROOT, "pages.js"), `/* Generated by tools/build-pages.js. */\nconst PAGES = ${JSON.stringify(Object.fromEntries([...PEOPLE.map((id) => [id, URL[id]]), ...Object.entries(Object.groupBy(BOOKS.filter((b) => b.group), (b) => b.group)).map(([g, l]) => [g, l.length === 1 ? bookUrl(l[0]) : "/books/"])]))};\n`);
 
 const urls = ["/", ...Object.keys(out)].sort();
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
