@@ -201,6 +201,7 @@ function page({ url, title, description, crumbs, main, schema = [], css, js = []
   <meta property="og:image" content="${SITE}/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/sourceserif4.woff2" as="font" type="font/woff2" crossorigin>
+  <script async src="https://tracerkit.com/t.js" data-key="tk_yv5ZA9VmTD7dKPX2"></script>
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/pages.css">${css ? `\n  <link rel="stylesheet" href="/${css}">` : ""}${js.map((file) => `\n  <script defer src="/${file}"></script>`).join("")}
   <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
