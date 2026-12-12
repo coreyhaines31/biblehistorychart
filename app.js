@@ -783,11 +783,15 @@
   ppy = narrow ? 0.5 : minPpy();
   render();
   zoomRange.value = toSlider(ppy);
-  const hash = decodeURIComponent(location.hash.slice(1));
-  if (Object.hasOwn(ITEM_BY_ID, hash)) select(hash, { center: true });
-  window.addEventListener("hashchange", () => {
+  // "#hezekiah" opens an item; "#era-divided-kingdom" shows an era (links from the article pages).
+  const eraSlug = (e) => e.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const openHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
-    if (Object.hasOwn(ITEM_BY_ID, id) && id !== selected) select(id, { center: true });
-  });
+    const era = ERAS.find((e) => `era-${eraSlug(e)}` === id);
+    if (era) showRange(era.start, Math.min(era.end, RANGE.end));
+    else if (Object.hasOwn(ITEM_BY_ID, id) && id !== selected) select(id, { center: true });
+  };
+  openHash();
+  window.addEventListener("hashchange", openHash);
   document.fonts?.ready.then(() => { widths.clear(); render(); placeDetails(); });
 })();

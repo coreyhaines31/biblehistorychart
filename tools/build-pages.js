@@ -98,19 +98,42 @@ function itemList(items) {
     `<li><span class="sw" style="--c:${LANE[o.lane].color}"></span><span>${itemLink(o)} <span class="d">${esc(fmtRange(o))}</span>${o.text ? `<br><small>${esc(o.text)}</small>` : ""}</span></li>`).join("")}</ul>`;
 }
 
-/* A small static chart: one row per lane, bars placed by year within the window. */
-function miniChart(s, e, items, focusId) {
-  const pad = Math.max(10, Math.round((e - s) * 0.15));
+/* A small static chart: one row per lane, bars placed by year within the window.
+ * Bars pack into sub-rows so they and their labels don't collide. It is packed twice,
+ * for a desktop track (about 530px) and a phone track (about 320px, row names above),
+ * and CSS shows one. A label that would run off the right edge sits left of its bar's end.
+ * opts.rows replaces the lane rows with [name, color, items]; opts.link is the
+ * full-chart hash to open; opts.maxRows caps the sub-rows per row on desktop. */
+function miniChart(s, e, items, focusId, opts = {}) {
+  const pad = opts.pad ?? Math.max(10, Math.round((e - s) * 0.15));
   const a = s - pad, b = e + pad, w = b - a;
-  const pct = (y) => `${(((Math.min(Math.max(y, a), b) - a) / w) * 100).toFixed(2)}%`;
-  const shown = (o) => o.end == null ? o.start >= a && o.start <= b : Math.min(o.end, b) - Math.max(o.start, a) >= w * 0.12;
-  const rows = LANES.map((l) => [l, items.filter((o) => o.lane === l.id && shown(o))]).filter(([, list]) => list.length);
-  const body = rows.map(([l, list]) => `<div class="mc-row"><div class="mc-lane">${esc(l.name)}</div><div class="mc-track">${list.slice(0, 4).map((o, k) => {
-    const end = o.end ?? o.start;
-    const left = pct(o.start), width = `max(6px, calc(${pct(end)} - ${left}))`;
-    return `<a class="mc-bar${o.id === focusId ? " focus" : ""}${o.end == null ? " pt" : ""}" href="${href(o.id)}" style="--c:${l.color};left:${left};width:${width};top:${k * 22}px" title="${esc(o.title)}: ${esc(fmtRange(o))}"><span>${esc(o.title)}</span></a>`;
-  }).join("")}</div></div>`).join("");
-  return `<figure class="mini-chart"><div class="mc-axis"><span>${fmtYear(a)}</span><span>${fmtYear(b)}</span></div>${body}<figcaption><a href="/#${focusId}">Open this moment on the full chart →</a></figcaption></figure>`;
+  const clamp = (y) => Math.min(Math.max(y, a), b);
+  const pct = (y) => `${(((clamp(y) - a) / w) * 100).toFixed(2)}%`;
+  const shown = (o) => o.end == null ? o.start >= a && o.start <= b : Math.min(o.end, b) - Math.max(o.start, a) >= w * (opts.minWidth ?? 0.12);
+  const label = (o) => o.title.replace(/ \(.*\)$/, "");
+  const rows = (opts.rows || LANES.map((l) => [l.name, l.color, items.filter((o) => o.lane === l.id)]))
+    .map(([name, color, all]) => [name, color, all.filter(shown).sort((x, y) => (y.id === focusId) - (x.id === focusId) || x.rank - y.rank || x.start - y.start)])
+    .filter(([, , list]) => list.length);
+  const pack = (px, maxRows) => rows.map(([name, color, list]) => {
+    const subs = [];
+    for (const o of list) {
+      const s0 = clamp(o.start), e0 = clamp(o.end ?? o.start), lw = ((label(o).length * 7 + 18) / px) * w;
+      const flip = s0 + lw > b && e0 - lw >= a;
+      const from = flip ? Math.min(s0, e0 - lw) : s0, to = flip ? e0 : Math.max(e0, s0 + lw);
+      let k = subs.findIndex((r) => r.every(([f, t]) => to <= f || from >= t));
+      if (k < 0 && subs.length < maxRows) k = subs.push([]) - 1;
+      if (k >= 0) subs[k].push([from, to, o, flip, s0, e0]);
+    }
+    const bars = subs.flatMap((r, k) => r.sort((x, y) => x[0] - y[0]).map(([, , o, flip, s0, e0], j) => {
+      const room = ((flip ? e0 - (r[j - 1] ? r[j - 1][1] : a) : (r[j + 1] ? r[j + 1][0] : b) - s0) / w * 100).toFixed(1);
+      const left = pct(o.start), width = `max(6px, calc(${pct(o.end ?? o.start)} - ${left}))`;
+      return `<a class="mc-bar${o.id === focusId ? " focus" : ""}${o.end == null ? " pt" : ""}${flip ? " flip" : ""}" href="${href(o.id)}" style="--c:${color};--room:${room};left:${left};width:${width};top:${k * 22}px" title="${esc(o.title)}: ${esc(fmtRange(o))}"><span>${esc(label(o))}</span></a>`;
+    }));
+    return `<div class="mc-row"><div class="mc-lane">${esc(name)}</div><div class="mc-track" style="height:${subs.length * 22}px">${bars.join("")}</div></div>`;
+  }).join("");
+  const axis = `<div class="mc-axis"><span>${fmtYear(a)}</span><span>${fmtYear(b)}</span></div>`;
+  const max = opts.maxRows ?? 4;
+  return `<figure class="mini-chart"><div class="mc-wide">${axis}${pack(530, max)}</div><div class="mc-narrow" aria-hidden="true">${axis}${pack(320, max * 2)}</div><figcaption><a href="/#${opts.link ?? focusId}">${esc(opts.caption || "Open this moment on the full chart")} →</a></figcaption></figure>`;
 }
 const contemporaries = (s, e, lanes, skip, rank = 2) =>
   ITEMS.filter((o) => o.id !== skip && lanes.includes(o.lane) && o.rank <= rank && overlaps(o, s, e))
@@ -196,12 +219,12 @@ function personPage(id) {
   <p class="kicker">${esc(LANE[it.lane].name)} · <a href="${eraUrl(era)}">${esc(era.title)}</a></p>
   <h1>${esc(name)}</h1>
   <p class="dates">${esc(fmtRange(it))}${it.end != null ? ` · ${num(yearsBetween(it.start, it.end))} years` : ""}${it.disputed ? " ‡" : ""}</p>
+  ${miniChart(it.start, end, [it, ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), id, { caption: `See ${name} on the full chart` })}
   <p class="lede">${esc(t.lede)}</p>
   ${photo(id)}
   ${paras(t.body)}
   ${it.refs.length ? `<p class="refs"><b>Read it:</b> ${it.refs.map(refLink).join(" ")}</p>` : ""}
   ${it.disputed ? `<aside class="note"><b>‡ How sure are these dates?</b> ${esc(it.disputed)}</aside>` : ""}
-  <section><h2>${esc(name)} on the timeline</h2>${miniChart(it.start, end, [it, ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), id)}</section>
   ${sec("Kings, prophets, and leaders of the same time", bible)}
   ${sec("Events of the Bible in these years", events)}
   ${sec("The empires and neighbors around Israel", empires)}
@@ -230,6 +253,7 @@ function eraPage(e) {
   <p class="kicker">Era ${e.i + 1} of ${ERA_PAGES.length}</p>
   <h1>${esc(e.title)}</h1>
   <p class="dates">${esc(dates)}</p>
+  ${miniChart(e.start, end, ITEMS.filter((o) => o.lane !== "books" && o.rank === 1 && overlaps(o, e.start, end)), null, { pad: Math.round((end - e.start) * 0.05), minWidth: 0.08, link: `era-${e.slug}`, caption: `See the ${e.title} on the full chart` })}
   <p class="lede">${esc(t.lede)}</p>
   ${paras(t.body)}
   ${people.length ? `<section><h2>People of this era</h2><ul class="chips">${people.map((o) => `<li><a href="${href(o.id)}">${esc(pname(o.id))}</a></li>`).join("")}</ul></section>` : ""}
@@ -238,7 +262,7 @@ function eraPage(e) {
   <section><h2>Empires and neighbors</h2>${itemList(inEra(EMPIRE_LANES, 2))}</section>
   <section><h2>Elsewhere in the world</h2>${itemList(inEra(WORLD_LANES, 2))}</section>
   <nav class="pager">${prev ? `<a href="${eraUrl(prev)}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="${eraUrl(next)}">${esc(next.title)} →</a>` : ""}</nav>
-  <p class="cta"><a href="/">Explore the ${esc(e.title)} on the full chart →</a></p>
+  <p class="cta"><a href="/#era-${e.slug}">Explore the ${esc(e.title)} on the full chart →</a></p>
 </article>`;
   const description = t.lede.length > 158 ? t.lede.slice(0, 155).replace(/\s\S*$/, "") + "…" : t.lede;
   return page({ url, title, description, crumbs: [["Eras", "/eras/"], [e.title, url]], main, schema: [article(title, description, url)] });
@@ -267,9 +291,12 @@ function listPage(slug) {
   <h1>${esc(h1)}</h1>
   <p class="lede">${esc(t.lede)}</p>
   ${paras(t.body)}
+  ${miniChart(-1050, -586, [], null, { pad: 10, minWidth: 0, maxRows: 8, link: "era-divided-kingdom", caption: "See the kings on the full chart",
+    rows: [["United kingdom", LANE.israel.color, UNITED], ["Judah", LANE.judah.color, JUDAH_KINGS], ["Israel", LANE.israel.color, ISRAEL_KINGS],
+      ...(slug === "prophets-timeline" ? [["Prophets", LANE.people.color, PROPHETS.filter((p) => p.start >= -1060 && p.start < -580)]] : [])] })}
   <aside class="note"><b>‡ About these dates:</b> ${esc(NOTE.thiele)}</aside>
   <div class="table-wrap">${table}</div>
-  <p class="cta"><a href="/#southern">See the kings on the full chart →</a></p>
+  <p class="cta"><a href="/#era-divided-kingdom">See the kings on the full chart →</a></p>
 </article>`;
   return page({ url, title, description: t.lede.slice(0, 158), crumbs: [["Lists", "/lists/"], [h1, url]], main, schema: [article(h1, t.lede, url)] });
 }
@@ -284,10 +311,10 @@ function worldPage(w) {
 <article>
   <p class="kicker">${esc(fmtRange(anchor))}</p>
   <h1>${esc(q)}</h1>
+  ${miniChart(w.s, w.e, [anchor, ...items.filter((o) => o.rank <= 2)], w.anchor)}
   <p class="lede">${esc(t.lede)}</p>
   ${photo(w.anchor)}
   ${paras(t.body)}
-  <section><h2>The world at a glance</h2>${miniChart(w.s, w.e, [anchor, ...items.filter((o) => o.rank <= 2)], w.anchor)}</section>
   ${regions.map(([l, list]) => `<section><h2>${esc(l.name)}</h2>${itemList(list)}</section>`).join("")}
   <p class="cta"><a href="/#${w.anchor}">See this moment on the full chart →</a></p>
 </article>`;
@@ -317,11 +344,11 @@ function bookPage(b) {
   <h1>${esc(q)}</h1>
   <p class="dates">${esc(bookRange(b))}${b.disputed ? " ‡" : ""}</p>
   <ul class="facts"><li><b>Author:</b> ${esc(b.author)}</li>${b.covers ? `<li><b>Covers:</b> ${esc(fmtRange({ start: b.covers[0], end: b.covers[1] === b.covers[0] ? null : b.covers[1], approx: true }))}</li>` : ""}</ul>
+  ${miniChart(s, e, [...(group ? [group] : []), ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), b.group || "", { caption: "See it on the full chart" })}
   <p class="lede">${esc(b.lede)}</p>
   ${paras(b.body)}
   <p class="refs"><b>Read it:</b> ${refLink(first)}</p>
   ${b.disputed ? `<aside class="note"><b>‡ How sure is this date?</b> ${esc(b.disputed)}</aside>` : ""}
-  <section><h2>When ${esc(b.name)} was written, on the timeline</h2>${miniChart(s, e, [...(group ? [group] : []), ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), b.group || "")}</section>
   ${sec("Kings, prophets, and leaders of the time", bible)}
   ${sec("Events of the Bible in these years", events)}
   ${sec("The empires and neighbors around Israel", empires)}
