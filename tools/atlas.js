@@ -68,7 +68,7 @@ module.exports = ({add, BY, sandbox: { PLACES, ROUTES }, esc, href, fmtRange, re
   function map(points, lines = [], labels = [], search = false) {
     const pins = [...new Map(points.map(({name, slug, modern, point}) => [name, {name, slug, modern, point}])).values()];
     const data = {pins, lines: lines.map(path => path.map(p => p.point)), labels, search};
-    return `<div class="atlas" data-atlas="${esc(JSON.stringify(data))}" hidden></div><noscript><p>Enable JavaScript to view the interactive map.</p></noscript>`;
+    return `<div class="atlas${search || labels.length ? ' with-controls' : ''}" data-atlas="${esc(JSON.stringify(data))}" hidden></div><noscript><p>Enable JavaScript to view the interactive map.</p></noscript>`;
   }
   const maps = [];
   function register(slug, title, intro, content, ids, related) {
@@ -126,5 +126,5 @@ module.exports = ({add, BY, sandbox: { PLACES, ROUTES }, esc, href, fmtRange, re
   }
   add('maps', '', 'Interactive Bible Atlas', 'Search the map by biblical name or modern location, then follow a journey or compare regions in the guides below.',
     map([directory.jerusalem, ...locations], [], [], true) + `<p>Places without a known site: ${[directory.eden, directory.babel, directory['sodom-and-gomorrah']].map(placeLink).join(' · ')}</p><h2>Maps and journeys</h2>`, assets);
-  add('places', '', 'Biblical Places', 'Find ancient cities, rivers, and regions by name. Each guide compares the biblical setting with a modern location and explains where identifications are uncertain.', '<p><a href="/maps/">Search by modern location on the interactive atlas →</a></p>');
+  add('places', '', 'Biblical Places', 'Find biblical cities, rivers, and regions by name. Compare ancient sites with modern locations and see which identifications are uncertain.', '<p><a href="/maps/">Search by modern location on the interactive atlas →</a></p>');
 };

@@ -1,6 +1,6 @@
 // Register everything first so articles can point to related guides across collections.
 module.exports = (ctx) => {
-  const { out, page, article, esc, href, BY, LISTS } = ctx;
+  const { out, page, article, esc, href, BY, LISTS, SITE, WORLD } = ctx;
   const sections = {
     maps: ["Bible maps", "Follow a journey or compare the geography of kingdoms, cities, and regions.", "exodus-and-wilderness"],
     "family-trees": ["Biblical family trees", "Trace a family branch, compare genealogies, and read the passages behind each relationship.", "the-patriarchs"],
@@ -27,6 +27,32 @@ module.exports = (ctx) => {
     require(`./${file}`)({ ...ctx, add, entries });
   }
   const library = ["Study library", "/library/"];
+  const methodology = ["Sources and dating methods", "/methodology/"];
+  out[methodology[1]] = require("./methodology")(ctx, [library, methodology]);
+  const resources = new Map(entries.map(e => [e.url, e]));
+  const searchContext = {
+    maps: "Explore the geography on an interactive Bible map.",
+    places: "Locate the site on a map and read the biblical passages.",
+    "family-trees": "Trace the family branches with Scripture references.",
+    religions: "Follow the historical milestones and compare dates on the chart.",
+    timelines: "Follow the events in order with dates and Scripture references.",
+    printables: "Download a free PDF to print at home or share with a study group.",
+  };
+  for (const [slug, title] of Object.entries(LISTS)) {
+    const url = `/lists/${slug}/`;
+    resources.set(url, {url, title});
+  }
+  const reading = {
+    genesis: "days-of-creation patriarchs-adam-to-abraham",
+    exodus: "pharaohs-in-the-bible tabernacle-furnishings",
+    leviticus: "feasts-of-israel high-priests-in-the-bible",
+    judges: "judges-in-order", "1-kings": "kings-of-israel kings-of-israel-and-judah",
+    "2-kings": "kings-of-judah prophets-timeline", "2-chronicles": "kings-of-israel-and-judah",
+    matthew: "beatitudes herods-in-the-bible", john: "seven-i-am-statements",
+    acts: "companions-of-paul new-testament-writers", galatians: "fruit-of-the-spirit",
+    "1-corinthians": "spiritual-gifts", ephesians: "armor-of-god",
+    revelation: "seven-seals seven-trumpets seven-bowls",
+  };
   const more = (links) => `<section class="study-more"><h2>Explore further</h2><ul class="plain">${links.map(({url, title}) => `<li><a href="${url}">${esc(title)}</a></li>`).join("")}</ul></section>`;
   const related = (ids, exclude) => {
     const groups = new Map();
@@ -38,20 +64,49 @@ module.exports = (ctx) => {
     }
     return [...groups.values()].sort((a,b) => b.weight - a.weight).slice(0, 4);
   };
+  for (const book of ctx.BOOKS) {
+    const url = `/books/${book.slug}/`;
+    const links = (reading[book.slug]?.split(" ") || []).map(key => resources.get(`/lists/${key}/`));
+    links.push(resources.get("/study-tools/chronological-reading-plan/"));
+    out[url] = out[url].replace("</article>", `${more(links)}\n</article>`);
+  }
   for (const id of Object.keys(BY)) {
     const url = href(id);
-    if (!out[url]) continue;
+    if (!out[url] || url.startsWith("/books/")) continue;
     const links = related([id]);
+    const world = WORLD.find(w => w.anchor === id);
+    if (world) links.unshift({url:`/world-when/${world.slug}/`, title:`The world when ${world.phrase}`});
     if (links.length) out[url] = out[url].replace("</article>", `${more(links)}\n</article>`);
   }
-  for (const { group, title, description, url, body, ids, css, js } of entries) {
+  for (const entry of entries) {
+    const { group, title, description, url, body, ids, css, js } = entry;
     const [name] = sections[group];
     const links = related(ids, group);
+    if (group === "years-between" || group === "contemporaries") {
+      // Keep one endpoint fixed so a reader can compare the next interval.
+      for (const id of ids) {
+        const peers = entries.filter(e => e.group === group && e.ids.includes(id));
+        if (peers.length > 1) links.push(peers[(peers.indexOf(entry) + 1) % peers.length]);
+      }
+      if (ids.includes("giza")) links.push({url:"/world-when/the-pyramids-were-built/", title:"The world when the pyramids were built"});
+    }
+    const tool = {places:"place-explorer", maps:"place-explorer", timelines:"year-explorer", "years-between":"age-calculator"}[group];
+    if (tool) links.push(resources.get(`/study-tools/${tool}/`));
+    const schema = group === "tools" ? {
+      "@context":"https://schema.org", "@type":"WebApplication", name:title, description, url:SITE + url,
+      applicationCategory:"EducationalApplication", operatingSystem:"Any", isAccessibleForFree:true,
+    } : article(title, description, url);
     const main = `<article><h1>${esc(title)}</h1>
       <p class="lede">${esc(description)}</p>${body.replace(/[ \t]+$/gm, "")}
       ${links.length ? more(links) : ""}<p class="cta"><a href="${root(group)}">${esc(name)} →</a></p></article>`;
-    out[url] = page({ url, title: `${title} | Bible History Chart`, description, main, css, js,
-      crumbs: [library, [name, root(group)], [title, url]], schema: [article(title, description, url)] });
+    let snippet = group === "contemporaries" ? `${title} ${description}` : description;
+    if (searchContext[group] && (description.length > 160 || description.length < 85)) {
+      const first = description.split(/(?<=[.!?])\s/)[0];
+      const summary = `${first} ${searchContext[group]}`;
+      if (summary.length <= 160) snippet = summary;
+    }
+    out[url] = page({ url, title: `${title} | Bible History Chart`, description: snippet, main, css, js,
+      crumbs: [library, [name, root(group)], [title, url]], schema: [schema] });
   }
   const filter = `<label class="study-search" hidden>Find a guide<input type="search" placeholder="Try Moses, Exodus, or Paul…" autocomplete="off"></label><p class="study-status" role="status"></p>`;
   const directory = (pages) => `<ul class="study-directory">${pages.map(({url,title}) => `<li><a href="${url}">${esc(title)}</a></li>`).join("")}</ul>`;
@@ -76,5 +131,6 @@ module.exports = (ctx) => {
   out[library[1]] = page({ url: library[1], title: "Bible Study Library | Bible History Chart", description: intro, js: ["library.js"], crumbs: [library],
     main: `<article><h1>Bible study library</h1><p class="lede">${intro}</p>${filter}<div class="study-collections">${cards.join("")}</div>
       <div class="study-results">${groups.join("")}</div>
-      <h2>Chart indexes</h2><ul class="chips">${Object.entries(indexes).map(([slug,name]) => `<li><a href="/${slug}/">${name}</a></li>`).join("")}</ul></article>` });
+      <h2>Chart indexes</h2><ul class="chips">${Object.entries(indexes).map(([slug,name]) => `<li><a href="/${slug}/">${name}</a></li>`).join("")}</ul>
+      <p><a href="/methodology/">How we date events, choose sources, and handle corrections →</a></p></article>` });
 };

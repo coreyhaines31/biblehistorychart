@@ -9,7 +9,13 @@
 .atlas-scheme td + td, .atlas-scheme dd { padding-left: 14px; border-left: 3px solid #82b2bf; }
 .atlas-scheme dt { font-weight: 600; }
 .atlas-scheme dd { margin: 0 0 8px 4px; }
-.atlas svg { display: block; width: 100%; height: clamp(276px, 60vw, 364px); background: #c6dfe5; }
+.atlas { --map-height: clamp(276px, 60vw, 364px); }
+.atlas svg { display: block; width: 100%; height: var(--map-height); background: #c6dfe5; }
+/* Keep the reading notes below the map while the deferred scripts load. */
+@media (scripting: enabled) {
+  .atlas[hidden] { display: block; height: calc(var(--map-height) + 126px); background: var(--surface); }
+  .atlas[hidden].with-controls { height: calc(var(--map-height) + 185px); }
+}
 .atlas svg text { font: 600 13px var(--sans); stroke: #fffdf3; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
 .atlas svg [data-name] { cursor: pointer; }
 .atlas svg [data-name]:hover { fill: var(--accent); }

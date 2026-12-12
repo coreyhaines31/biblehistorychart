@@ -42,7 +42,7 @@ david solomon|First Kings 2:11 divides David’s forty years between Hebron and 
 david jesus|The interval begins when David became king, about thirty years after his birth according to 2 Samuel 5:4.
 solomon jesus|Solomon’s reign begins before construction of the Temple in his fourth year.
 first-temple jerusalem-falls|Construction began in Solomon’s fourth year and took seven years. Counting from completion gives a shorter span.
-first-temple second-temple|This compares the starts of construction shown here. Ezra also describes earlier foundation work after the return.
+first-temple second-temple|The later date marks the restart under Darius, not the first foundation work after the return. The interval includes the centuries when Solomon’s Temple stood.
 division samaria-falls|The northern kingdom survived until Assyria captured its capital, Samaria.
 samaria-falls jerusalem-falls|Assyria conquered the north. Babylon later took the southern capital and burned its Temple.
 deport-605 cyrus-decree|The first deportation and the return decree are two possible markers for Jeremiah’s seventy years.
@@ -99,25 +99,77 @@ jesus augustus|Luke 2 sets the birth narrative during Augustus’ reign. Its con
 jesus pilate|The Gospels place the trial of Jesus during Pilate’s governorship of Judea.
 peter paul|Paul recalls visiting Peter in Jerusalem and challenging him in Antioch in Galatians 1–2.
 paul barnabas|Acts 13–15 describes their work together and their later disagreement over John Mark.`;
-  const names = { jesus: "Jesus", muhammad: "Muhammad", "ot-closes": "Malachi", "first-temple": "Solomon’s Temple", "second-temple": "the Second Temple", "jerusalem-falls": "the fall of Jerusalem", "samaria-falls": "the fall of Samaria", "to-egypt": "Jacob’s move to Egypt", giza: "the Great Pyramid", division: "the divided kingdom", "temple-destroyed": "the destruction of the Temple", jericho: "Jericho", crucifixion: "the crucifixion", "journey-1": "Paul’s first journey", "deport-605": "Daniel’s exile", hanukkah: "the first Hanukkah", pentecost: "Pentecost", revelation: "Revelation", "call-abram": "the call of Abraham", walls: "Nehemiah’s wall", "ezra-return": "Ezra’s return", flood: "the Flood", exodus: "the Exodus", babel: "Babel", jacob: "Jacob" };
+  const studies = require("./content/comparison-studies");
+  const names = {
+    jesus: "Jesus", muhammad: "Muhammad", jacob: "Jacob", "ot-closes": "Malachi", "first-temple": "Solomon’s Temple",
+    "second-temple": "the Second Temple", "jerusalem-falls": "Jerusalem’s fall", "samaria-falls": "Samaria’s fall",
+    "to-egypt": "Jacob’s move to Egypt", division: "Israel’s division", "cyrus-decree": "Cyrus’s decree",
+    jericho: "the fall of Jericho", crucifixion: "the crucifixion", conversion: "Paul’s conversion",
+    "journey-1": "Paul’s first mission", "deport-605": "Daniel’s exile", hanukkah: "the first Hanukkah",
+    pentecost: "Pentecost", revelation: "Revelation", "call-abram": "Abraham’s call", walls: "Nehemiah’s wall",
+    "ezra-return": "Ezra’s return", flood: "the Flood", exodus: "the Exodus", babel: "Babel",
+  };
   const name = i => names[i.id] || i.title;
-  const anchor = i => ["saul", "david", "solomon"].includes(i.id) ? `${i.title} begins to reign` : i.id === "adam" ? "Creation of Adam" : i.lane === "people" || i.id === "muhammad" ? `Birth of ${name(i)}` : i.title;
+  const anchors = {
+    adam: "the creation of Adam", "ot-closes": "Malachi’s ministry", "first-temple": "the start of work on Solomon’s Temple",
+    "second-temple": "the resumption of work on the Second Temple", "temple-destroyed": "Rome’s destruction of the Temple",
+    "journey-1": "the start of Paul’s first mission", walls: "the rebuilding of Jerusalem’s walls", revelation: "the writing of Revelation",
+  };
+  const anchor = i => anchors[i.id] || (i.lane === "israel" ? `the start of ${name(i)}’s reign` :
+    i.lane === "people" || i.id === "muhammad" ? `the birth of ${name(i)}` : name(i));
+  const titles = {
+    "jacob to-egypt": "How old was Jacob when he moved to Egypt?",
+    "moses exodus": "How old was Moses at the Exodus?",
+    "jesus crucifixion": "How old was Jesus at the crucifixion?",
+    "jericho first-temple": "How long after Jericho did Solomon build the Temple?",
+    "first-temple jerusalem-falls": "Solomon’s Temple: Years from Foundation to Destruction",
+    "first-temple second-temple": "How many years separated the First and Second Temples?",
+    "division samaria-falls": "How long did the northern kingdom of Israel last?",
+    "samaria-falls jerusalem-falls": "How long after Samaria did Jerusalem fall?",
+    "jerusalem-falls cyrus-decree": "How long after Jerusalem fell did Cyrus issue his decree?",
+    "jerusalem-falls second-temple": "When did Temple work resume after Jerusalem fell?",
+    "crucifixion conversion": "How long after the crucifixion was Paul converted?",
+    "crucifixion temple-destroyed": "How long after the crucifixion did Rome destroy the Temple?",
+    "conversion journey-1": "How long after conversion did Paul start his first mission?",
+    "noah giza": "Was the Great Pyramid built in Noah’s lifetime?",
+    "abraham giza": "Was the Great Pyramid built before Abraham?",
+  };
   for (const [group, rows] of [["years-between", gaps], ["contemporaries", pairs]]) {
     const compare = group === "contemporaries";
+    const readings = new Map(studies[group].split("\n").map(line => {
+      const [ids, ...reading] = line.split("|");
+      return [ids, reading];
+    }));
     for (const row of rows.split("\n")) {
       const [ids, note] = row.split("|");
+      const [passages, question, discussion] = readings.get(ids);
       const [a,b] = ids.split(" ").map(id => BY[id]);
       const start = Math.min(a.start,b.start), end = Math.max(a.end ?? a.start,b.end ?? b.start);
       const from = Math.max(a.start,b.start), to = Math.min(a.end ?? a.start,b.end ?? b.start);
-      const title = compare ? `${name(a)} and ${name(b)}: did their dates overlap?` : `How many years between ${name(a)} and ${name(b)}?`;
-      const answer = compare ? from > to ? `The chart places their recorded periods about ${yearsBetween(from,to)} years apart.` : from === to ? `Their chart dates intersect in ${fmtYear(from)}.` : `Their chart dates overlap for about ${yearsBetween(from,to)} years, from ${fmtYear(from)} to ${fmtYear(to)}.` : `About ${yearsBetween(a.start,b.start).toLocaleString("en-US")} years separate these dates on the chart: ${anchor(a)} (${fmtYear(a.start)}) and ${anchor(b)} (${fmtYear(b.start)}).`;
+      const title = titles[ids] || (compare ? `Were ${name(a)} and ${name(b)} contemporaries?` : `How many years between ${name(a)} and ${name(b)}?`);
+      const [x,y] = compare ? [Math.min(from,to), Math.max(from,to)] : [a.start,b.start];
+      const years = yearsBetween(x,y).toLocaleString("en-US");
+      const answer = !compare ? `About ${years} years separate ${anchor(a)} (${fmtYear(x)}) and ${anchor(b)} (${fmtYear(y)}) on this timeline.`
+        : from > to ? `The chart entries for ${name(a)} and ${name(b)} are about ${years} years apart, from ${fmtYear(x)} to ${fmtYear(y)}.`
+        : from === to ? `The chart entries for ${name(a)} and ${name(b)} share one date: ${fmtYear(from)}.`
+        : `The chart shows about ${years} years of overlap for ${name(a)} and ${name(b)}, from ${fmtYear(from)} to ${fmtYear(to)}.`;
+      const sum = x < 0 && y > 0 ? `${-x} + ${y} − 1` : y < 0 ? `${-x} − ${-y}` : `${y} − ${x}`;
+      const method = !compare ? "Count from the earlier starting year to the later one."
+        : from > to ? "Measure the gap from the end of the earlier entry to the start of the later one."
+        : from === to ? "At the chart’s resolution, a single shared year gives no duration in months."
+        : "Start with the later of the two starting dates and stop at the earlier ending date.";
       const between = ITEMS.filter(i => i.lane === "events" && i.start > start && i.start < from && i.rank <= 2).sort((x,y) => x.start-y.start);
       const context = between.filter((_,i) => i % Math.ceil(between.length / 6) === 0);
-      const refs = [...new Set([a,b].flatMap(i => i.refs.slice(0,2)))];
+      const reading = passages.split(";");
+      const refs = [...new Set([a,b].flatMap(i => i.refs.slice(0,2)))].filter(ref => !reading.includes(ref));
       const body = `<p>${esc(note)}</p>${miniChart(start, end, [a,b], a.id, {minWidth:0})}
+        <h2>How to count the years</h2>
+        <p>${method} ${x === y ? "" : `<strong>${sum} = ${years} years.</strong>`} ${x < 0 && y > 0 ? "Subtract one because AD 1 follows 1 BC directly, with no year zero." : ""}</p>
+        <h2>${esc(question)}</h2><p class="refs">${reading.map(refLink).join(" ")}</p>
+        <p>${esc(discussion)}</p>
         <h2>${compare ? "What the dates represent" : "The two starting dates"}</h2>${itemList([a,b])}
         ${refs.length ? `<p class="refs">${refs.map(refLink).join(" ")}</p>` : ""}
-        <aside class="note">${compare ? "Bars may show reigns or ministries rather than lifetimes. Dates alone cannot establish a meeting." : "The calculation uses starting years, without counting both endpoints."} ${start < -2200 ? "Early Genesis dates assume consecutive generations in the Masoretic text. Other traditions give different ages, and many readers do not treat these chapters as a calendar." : start < -1200 ? "This reconstruction uses an Exodus in 1446 BC. A later Exodus changes dates linked to it." : "Ancient dates are often approximate."} ${start < 0 && end > 0 ? "AD 1 follows 1 BC directly, with no year zero." : ""}</aside>
+        <aside class="note">${compare ? "Bars may show reigns or ministries rather than lifetimes. Dates alone cannot establish a meeting." : ""} ${a.start < -2200 ? "Early Genesis dates assume consecutive generations in the Masoretic text. Other traditions give different ages, and many readers do not treat these chapters as a calendar." : start < -1200 ? "This reconstruction uses an Exodus in 1446 BC. A later Exodus changes dates linked to it." : "Ancient dates are often approximate."}</aside>
         ${!compare && context.length ? `<h2>Along the way</h2>${itemList(context)}` : ""}
         <a href="/study-tools/${compare ? "contemporary-finder" : "years-between"}/?a=${a.id}&amp;b=${b.id}">Compare other dates →</a>`;
       add(group, `${a.id}-and-${b.id}`, title, answer, body, {ids:[a.id,b.id]});

@@ -45,7 +45,7 @@ Then open http://localhost:8000.
 
 The [study library](https://biblehistorychart.org/library/) includes maps, family trees, timelines, comparisons, reference lists, interactive tools, and printable charts. The reading plan saves checked books in the current browser only.
 
-Edit `data.js`, `tools/content/`, or the relevant generator under `tools/`, then run `node tools/build-pages.js` and commit the output. This replaces the generated article and library directories, `sitemap.xml`, and `pages.js`. The PDFs in `downloads/` are separate static assets.
+Edit `data.js`, `tools/content/`, or the relevant generator under `tools/`, then run `node tools/build-pages.js` and commit the output. This replaces the generated article and library directories, `sitemap.xml`, and `pages.js`. The PDFs in `downloads/` are separate static assets. Run `node tools/check-pages.js` after rebuilding to check search metadata, structured data, and internal links.
 
 Every push to `main` deploys biblehistorychart.org through Vercel. Files listed in `.vercelignore` stay in the repo but aren't published on the site.
 
@@ -57,6 +57,7 @@ Biblical dates follow a conservative chronology (Creation about 4000 BC, the Exo
 - Icons: [Lucide](https://lucide.dev/), ISC license.
 - Map outlines: [Natural Earth](https://www.naturalearthdata.com/), public domain.
 - Logo wordmark: [Newsreader](https://github.com/productiontype/Newsreader), SIL Open Font License 1.1.
+- Text: Inter and Source Serif 4, served locally from `fonts/` with their SIL Open Font licenses.
 
 Corrections are welcome: open an issue with the item and a source.
 
