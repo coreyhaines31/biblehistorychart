@@ -1,0 +1,16 @@
+{
+  "judges-in-order": {
+    "lede": "The judges led Israel between the conquest of Canaan and the first king, about 1375 BC to 1050 BC on this chart, from Othniel, the first judge, to Samuel, who anointed Saul.",
+    "body": [
+      "Judges 2 describes a repeating cycle. Israel turned to other gods, the LORD gave them into the hands of their enemies, and when they groaned under oppression he raised up a judge to deliver them. After that judge died, the people turned back again (Judges 2:11–19). The book closes with the words “In those days there was no king in Israel” (Judges 21:25). The table shows the judges the chart marks, including Eli and Samuel, whose stories are told in 1 Samuel. The book of Judges names more, such as Shamgar, Tola, Jair, Ibzan, Elon, and Abdon, but says little about them (Judges 3:31; 10:1–5; 12:8–15).",
+      "The chronology of this period is debated. If every period of oppression and rest in Judges is added end to end, the total runs longer than the 480 years that 1 Kings 6:1 places between the Exodus and Solomon’s temple. Jephthah tells the Ammonites that Israel had already lived in Heshbon and the towns along the Arnon for 300 years (Judges 11:26). Many readers therefore conclude that several judges overlapped in different regions, so the dates in the table are rough placements, not fixed points."
+    ]
+  },
+  "patriarchs-adam-to-abraham": {
+    "lede": "On this chart the patriarchs from Adam to Abraham span from about 4114 BC, when Adam’s life begins, to 1991 BC, when Abraham dies, with dates computed from the ages given in Genesis 5 and 11.",
+    "body": [
+      "Genesis 5 and 11 give each father’s age when his son was born and his total years. Adding those ages links Adam to Abraham year by year, and the chart fixes the whole line by counting back from Abraham’s birth, c. 2166 BC. That date itself follows the early Exodus date (1446 BC) plus the 430 years of Exodus 12:40. The table lists each patriarch’s birth, death, and years lived on these figures.",
+      "Because the lifespans are so long, the generations overlap. Adam lived to see Lamech born, Methuselah dies in the year of the Flood (c. 2458 BC), and Noah lives on into Abraham’s lifetime, while Shem outlives Abraham. These dates follow the Hebrew (Masoretic) text. Ussher, followed by Adams’ 1871 chart, dates them about 110 years later, and the Greek Septuagint’s longer ages push them centuries earlier. Many interpreters read Genesis 1–11 as not intended to give a chronology at all."
+    ]
+  }
+}
