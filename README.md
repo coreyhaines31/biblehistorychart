@@ -15,7 +15,8 @@ It takes its idea from Sebastian Adams' *Synchronological Chart or Map of Histor
 - Lines link family trees (Adam to Abraham, the kings of Judah) and connections across centuries, such as Ishmael and the rise of Islam.
 - Guided tours walk through a story stop by stop.
 - Search with ⌘K / Ctrl+K or `/`. Hide rows you don't need with one click.
-- Disputed dates are marked ‡ and explained in the details.
+- Choose an illustrated era, open Map with `M`, or use Split on larger screens to explore places alongside the chart. Choose a journey to play it stop by stop.
+- Dashed outlines flag disputed dates. Open the details for alternative views.
 
 No accounts, tracking, ads, or fees.
 
@@ -31,6 +32,8 @@ Plain HTML, CSS, and JavaScript. There is no build step and no dependencies.
 | `data.js` | Rows, eras, events, people, books, and tours |
 | `media.js` | Icons and picture credits |
 | `maps.js` | Map outlines |
+| `geography.js` | Illustrative terrain, approximate historical boundaries, and source notes |
+| `eras.svg` | Original line drawings for the era navigator |
 
 To run it locally, serve the folder with any static server:
 

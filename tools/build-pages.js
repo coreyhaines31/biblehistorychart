@@ -143,7 +143,7 @@ function miniChart(s, e, items, focusId, opts = {}) {
   }).join("");
   const axis = `<div class="mc-axis"><span>${fmtYear(a)}</span><span>${fmtYear(b)}</span></div>`;
   const max = opts.maxRows ?? 4;
-  return `<figure class="mini-chart"><div class="mc-wide">${axis}${pack(530, max)}</div><div class="mc-narrow" aria-hidden="true">${axis}${pack(320, max * 2)}</div><figcaption><a href="/#${opts.link ?? focusId}">${esc(opts.caption || "Open this moment on the full chart")} →</a></figcaption></figure>`;
+  return `<figure class="mini-chart"><div class="mc-wide">${axis}${pack(530, max)}</div><div class="mc-narrow">${axis}${pack(320, max * 2)}</div><figcaption><a href="/#${opts.link ?? focusId}">${esc(opts.caption || "Open this moment on the full chart")} →</a></figcaption></figure>`;
 }
 const contemporaries = (s, e, lanes, skip, rank = 2) =>
   ITEMS.filter((o) => o.id !== skip && lanes.includes(o.lane) && o.rank <= rank && overlaps(o, s, e))
@@ -179,7 +179,7 @@ function page({ url, title, description, crumbs, main, schema = [] }) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@400;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/pages.css">
   <script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script>
 </head>
@@ -189,7 +189,7 @@ function page({ url, title, description, crumbs, main, schema = [] }) {
   <main>
 ${main}
   </main>
-  <p class="foot">Dates follow a conservative chronology; ‡ and the notes mark where scholars disagree. Scripture links open the King James Version. <a href="/">Bible History Chart</a> is free, with no accounts or ads.</p>
+  <p class="foot">Dates follow a conservative chronology. Notes explain where scholars disagree. Scripture links open the King James Version. <a href="/">Bible History Chart</a> is free, with no accounts or ads.</p>
 </body>
 </html>
 `;
@@ -228,13 +228,13 @@ function personPage(id) {
 <article>
   <p class="kicker">${esc(LANE[it.lane].name)} · <a href="${eraUrl(era)}">${esc(era.title)}</a></p>
   <h1>${esc(name)}</h1>
-  <p class="dates">${esc(fmtRange(it))}${it.end != null ? ` · ${num(yearsBetween(it.start, it.end))} years` : ""}${it.disputed ? " ‡" : ""}</p>
-  ${miniChart(it.start, end, [it, ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), id, { caption: `See ${name} on the full chart` })}
+  <p class="dates">${esc(fmtRange(it))}${it.end != null ? ` · ${num(yearsBetween(it.start, it.end))} years` : ""}${it.disputed ? ' · <a href="#dating">Why dates vary</a>' : ""}</p>
   <p class="lede">${esc(t.lede)}</p>
+  ${miniChart(it.start, end, [it, ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), id, { caption: `See ${name} on the full chart` })}
   ${photo(id)}
   ${paras(t.body)}
   ${it.refs.length ? `<p class="refs"><b>Read it:</b> ${it.refs.map(refLink).join(" ")}</p>` : ""}
-  ${it.disputed ? `<aside class="note"><b>‡ How sure are these dates?</b> ${esc(it.disputed)}</aside>` : ""}
+  ${it.disputed ? `<aside class="note" id="dating"><b>How sure are these dates?</b> ${esc(it.disputed)}</aside>` : ""}
   ${sec("Kings, prophets, and leaders of the same time", bible)}
   ${sec("Events of the Bible in these years", events)}
   ${sec("The empires and neighbors around Israel", empires)}
@@ -264,8 +264,8 @@ function eraPage(e) {
   <p class="kicker">Era ${e.i + 1} of ${ERA_PAGES.length}</p>
   <h1>${esc(e.title)}</h1>
   <p class="dates">${esc(dates)}</p>
-  ${miniChart(e.start, end, ITEMS.filter((o) => o.lane !== "books" && o.rank === 1 && overlaps(o, e.start, end)), null, { pad: Math.round((end - e.start) * 0.05), minWidth: 0.08, link: `era-${e.slug}`, caption: `See the ${e.title} on the full chart` })}
   <p class="lede">${esc(t.lede)}</p>
+  ${miniChart(e.start, end, ITEMS.filter((o) => o.lane !== "books" && o.rank === 1 && overlaps(o, e.start, end)), null, { pad: Math.round((end - e.start) * 0.05), minWidth: 0.08, link: `era-${e.slug}`, caption: `See the ${e.title} on the full chart` })}
   ${paras(t.body)}
   ${people.length ? `<section><h2>People of this era</h2><ul class="chips">${people.map((o) => `<li><a href="${href(o.id)}">${esc(pname(o.id))}</a></li>`).join("")}</ul></section>` : ""}
   ${events.length ? `<section><h2>Events of this era</h2><ul class="chips">${events.map((o) => `<li><a href="${href(o.id)}">${esc(pname(o.id))}</a></li>`).join("")}</ul></section>` : ""}
@@ -303,13 +303,13 @@ function eventPage(id) {
 <article>
   <p class="kicker">${esc(LANE[it.lane].name)} · <a href="${eraUrl(era)}">${esc(era.title)}</a></p>
   <h1>${esc(t.q)}</h1>
-  <p class="dates">${esc(name)} · ${esc(fmtRange(it))}${it.end != null ? ` · ${num(yearsBetween(it.start, it.end))} years` : ""}${it.disputed ? " ‡" : ""}</p>
-  ${miniChart(it.start, end, [it, ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), id, { caption: `See ${inline} on the full chart` })}
+  <p class="dates">${esc(name)} · ${esc(fmtRange(it))}${it.end != null ? ` · ${num(yearsBetween(it.start, it.end))} years` : ""}${it.disputed ? ' · <a href="#dating">Why dates vary</a>' : ""}</p>
   <p class="lede">${esc(t.lede)}</p>
+  ${miniChart(it.start, end, [it, ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), id, { caption: `See ${inline} on the full chart` })}
   ${photo(id)}
   ${paras(t.body)}
   ${it.refs.length ? `<p class="refs"><b>Read it:</b> ${it.refs.map(refLink).join(" ")}</p>` : ""}
-  ${it.disputed ? `<aside class="note"><b>‡ How sure are these dates?</b> ${esc(it.disputed)}</aside>` : ""}
+  ${it.disputed ? `<aside class="note" id="dating"><b>How sure are these dates?</b> ${esc(it.disputed)}</aside>` : ""}
   ${sec("People and rulers of the time", bible)}
   ${sec("Other events of the Bible around this time", events)}
   ${sec("The empires and neighbors around Israel", empires)}
@@ -356,7 +356,7 @@ function listPage(slug) {
   <p class="lede">${esc(t.lede)}</p>
   ${paras(t.body)}
   ${chart}
-  ${note ? `<aside class="note"><b>‡ About these dates:</b> ${esc(note)}</aside>` : ""}
+  ${note ? `<aside class="note"><b>About these dates:</b> ${esc(note)}</aside>` : ""}
   <div class="table-wrap">${table}</div>
   <p class="cta"><a href="/#${link}">${esc(ctaText)} →</a></p>
 </article>`;
@@ -373,8 +373,8 @@ function worldPage(w) {
 <article>
   <p class="kicker">${esc(fmtRange(anchor))}</p>
   <h1>${esc(q)}</h1>
-  ${miniChart(w.s, w.e, [anchor, ...items.filter((o) => o.rank <= 2)], w.anchor)}
   <p class="lede">${esc(t.lede)}</p>
+  ${miniChart(w.s, w.e, [anchor, ...items.filter((o) => o.rank <= 2)], w.anchor)}
   ${photo(w.anchor)}
   ${paras(t.body)}
   ${regions.map(([l, list]) => `<section><h2>${esc(l.name)}</h2>${itemList(list)}</section>`).join("")}
@@ -404,13 +404,13 @@ function bookPage(b) {
 <article>
   <p class="kicker">${b.nt ? "New" : "Old"} Testament · Written in the <a href="${eraUrl(era)}">${esc(era.title)}</a></p>
   <h1>${esc(q)}</h1>
-  <p class="dates">${esc(bookRange(b))}${b.disputed ? " ‡" : ""}</p>
+  <p class="dates">${esc(bookRange(b))}${b.disputed ? ' · <a href="#dating">Why dates vary</a>' : ""}</p>
   <ul class="facts"><li><b>Author:</b> ${esc(b.author)}</li>${b.covers ? `<li><b>Covers:</b> ${esc(fmtRange({ start: b.covers[0], end: b.covers[1] === b.covers[0] ? null : b.covers[1], approx: true }))}</li>` : ""}</ul>
-  ${miniChart(s, e, [...(group ? [group] : []), ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), b.group || "", { caption: "See it on the full chart" })}
   <p class="lede">${esc(b.lede)}</p>
+  ${miniChart(s, e, [...(group ? [group] : []), ...bible, ...empires].filter((o, i, a) => a.indexOf(o) === i), b.group || "", { caption: "See it on the full chart" })}
   ${paras(b.body)}
   <p class="refs"><b>Read it:</b> ${refLink(first)}</p>
-  ${b.disputed ? `<aside class="note"><b>‡ How sure is this date?</b> ${esc(b.disputed)}</aside>` : ""}
+  ${b.disputed ? `<aside class="note" id="dating"><b>How sure is this date?</b> ${esc(b.disputed)}</aside>` : ""}
   ${sec("Kings, prophets, and leaders of the time", bible)}
   ${sec("Events of the Bible in these years", events)}
   ${sec("The empires and neighbors around Israel", empires)}

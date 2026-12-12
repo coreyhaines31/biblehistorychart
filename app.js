@@ -9,7 +9,7 @@
   const LANE_BY_ID = Object.fromEntries(LANES.map((l) => [l.id, l]));
   const ITEM_BY_ID = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
   const SPAN = RANGE.end - RANGE.start;
-  const PAD = 30, MAX_PPY = 60, ROW_H = 30, LANE_HEAD = 28, MAX_ROWS = window.innerWidth <= 700 ? 3 : 4, RULER_H = 50;
+  const PAD = 36, MAX_PPY = 60, ROW_H = 35, LANE_HEAD = 36, MAX_ROWS = window.innerWidth <= 700 ? 3 : 4, RULER_H = 50;
   const RANK_PPY = { 2: 0.9, 3: 3 }; // pixels per year at which rank 2 and 3 items appear
 
   let hiddenLanes = new Set();
@@ -78,7 +78,6 @@
     return `${c}${fmtYear(it.start)} – ${fmtYear(it.end)}`;
   }
   const duration = (it) => (it.end == null ? 0 : it.end - it.start - (it.start < 0 && it.end > 0 ? 1 : 0));
-  const label = (it) => it.title + (it.disputed ? " ‡" : "");
 
   const ctx = document.createElement("canvas").getContext("2d");
   const widths = new Map();
@@ -105,9 +104,9 @@
       const isBar = it.end != null;
       const w = isBar ? Math.max((it.end - it.start) * ppy, 4) : 18;
       const left = isBar ? x(it.start) : x(it.start) - 9;
-      const lw = textW(label(it));
-      let side = isBar && w >= lw + 12 ? "inside" : "outside";
-      let from = left, to = side === "inside" ? left + w : left + (isBar ? w + 4 : 24) + lw;
+      const lw = textW(it.title);
+      let side = isBar && w >= lw + 18 ? "inside" : "outside";
+      let from = left, to = side === "inside" ? left + w : left + (isBar ? w + 6 : 28) + lw;
       if (to > limit) { side = side === "inside" ? side : "before"; from = side === "before" ? left - (isBar ? 4 : 8) - lw : left; to = left + w; }
       let row = rows.findIndex((spans) => spans.every(([a, b]) => to + 8 <= a || b + 8 <= from));
       if (row === -1) {
@@ -123,9 +122,9 @@
   function itemHTML({ it, row, left, w, side }) {
     const isBar = it.end != null;
     const cls = ["item", isBar ? "bar" : "point", it.disputed && "disputed", it.id === selected && "selected", (linked.has(it.id) || tied.has(it.id) || kin.has(it.id)) && "related"].filter(Boolean).join(" ");
-    const tip = `${it.title}, ${fmtRange(it)}`;
+    const tip = `${it.title}, ${fmtRange(it)}${it.disputed ? " (date disputed)" : ""}`;
     const style = `left:${left.toFixed(1)}px;top:${LANE_HEAD + row * ROW_H}px;${isBar ? `width:${w.toFixed(1)}px;` : ""}`;
-    return `<button type="button" class="${cls}" data-id="${it.id}" style="${style}" title="${esc(tip)}" aria-label="${esc(tip)}">${isBar ? '<span class="body"></span>' : `<span class="dot">${icon(POINT_ICON[it.id] || LANE_ICON[it.lane])}</span>`}<span class="label ${side}">${esc(label(it))}</span></button>`;
+    return `<button type="button" class="${cls}" data-id="${it.id}" style="${style}" title="${esc(tip)}" aria-label="${esc(tip)}">${isBar ? '<span class="body"></span>' : `<span class="dot">${icon(POINT_ICON[it.id] || LANE_ICON[it.lane])}</span>`}<span class="label ${side}">${esc(it.title)}</span></button>`;
   }
 
   const byLane = Object.fromEntries(LANES.map((l) => [l.id, []]));
@@ -133,6 +132,8 @@
   for (const list of Object.values(byLane)) list.sort((a, b) => a.start - b.start || (b.end ?? b.start) - (a.end ?? a.start));
 
   function render() {
+    ppy = Math.max(minPpy(), ppy);
+    zoomRange.value = toSlider(ppy);
     track.style.width = `${trackWidth()}px`;
     const rank = maxRank();
     layout = LANES.map((lane) => layoutLane(byLane[lane.id].filter((it) => it.rank <= rank || it.id === selected || related.has(it.id) || tied.has(it.id) || kin.has(it.id))));
@@ -176,7 +177,7 @@
       sec.innerHTML = sec.firstElementChild.outerHTML + layout[i].filter((p) => (p.to >= lo && p.from <= hi) || keep(p.it.id)).map(itemHTML).join("");
     });
     stickyBars = layout.flat().filter((p) => p.side === "inside")
-      .map((p) => ({ ...p, el: lanesEl.querySelector(`[data-id="${p.it.id}"] .label`), room: p.w - textW(label(p.it)) - 14 }))
+      .map((p) => ({ ...p, el: lanesEl.querySelector(`[data-id="${p.it.id}"] .label`), room: p.w - textW(p.it.title) - 16 }))
       .filter((b) => b.el);
     if (focused) lanesEl.querySelector(`[data-id="${focused}"]`)?.focus({ preventScroll: true });
   }
@@ -185,11 +186,11 @@
   /* Curved lines from the selected item to what happened at the same time. Each line ends
    * where the other item's name starts, so it follows labels that stick to the left edge. */
   function drawLinks() {
-    if (!selected || gliding) { linksEl.innerHTML = ""; delete linksEl.dataset.for; return; }
+    if (!selected || gliding || mode === "map") { linksEl.innerHTML = ""; delete linksEl.dataset.for; return; }
     const base = lanesEl.getBoundingClientRect();
     const anchor = (id) => {
       const el = lanesEl.querySelector(`[data-id="${id}"]`);
-      if (!el || !el.offsetParent) return null;
+      if (!el || !el.offsetParent || !el.parentElement.offsetHeight) return null;
       const r = (el.querySelector(".dot") || el.querySelector(".label")).getBoundingClientRect();
       const dot = el.classList.contains("point");
       return [(dot ? r.left + r.width / 2 : r.left - 4) - base.left, r.top + r.height / 2 - base.top];
@@ -234,13 +235,13 @@
   }
 
   /* Each lane is only as tall as the rows it uses on screen, so empty stretches of a lane
-   * collapse to its name. Lanes grow at once while panning and shrink when panning stops;
+   * collapse entirely. Lanes grow at once while panning and shrink when panning stops;
    * the lane at the top of the view stays put so the chart doesn't jump vertically. */
   function laneHeight(i) {
-    const lo = scroller.scrollLeft - 40, hi = scroller.scrollLeft + scroller.clientWidth + 40;
+    const lo = scroller.scrollLeft, hi = lo + scroller.clientWidth;
     let rows = 0;
     for (const p of layout[i]) if (p.to >= lo && p.from <= hi) rows = Math.max(rows, p.row + 1);
-    return LANE_HEAD + rows * ROW_H + (rows ? 6 : 2);
+    return rows ? LANE_HEAD + rows * ROW_H + 7 : 0;
   }
 
   function fitLanes(shrink) {
@@ -254,11 +255,12 @@
       const h = laneHeight(i);
       const cur = lanes[i].offsetHeight;
       if (h > cur || (shrink && h < cur)) { lanes[i].style.height = `${h}px`; changed = true; }
+      lanes[i].inert = !lanes[i].offsetHeight;
     });
-    if (!changed) return;
-    if (anchor) scroller.scrollTop = anchor.el.offsetTop - anchor.off;
+    if (changed && anchor) scroller.scrollTop = anchor.el.offsetTop - anchor.off;
     gridEl.style.height = `${lanesEl.offsetHeight}px`;
-    drawLinks();
+    $("#suggestions").hidden = lanesEl.offsetHeight > scroller.clientHeight - 210 || !!selected || mode === "map";
+    if (changed) drawLinks();
   }
 
   /* Ticks and grid lines are drawn only around the visible window. */
@@ -276,7 +278,8 @@
       lines += `<div class="gridline${cls}" style="left:${x(y)}px"></div>`;
     }
     ticksEl.innerHTML = ticks + `<div class="hover-tag" hidden></div>`;
-    gridEl.innerHTML = lines;
+    gridEl.innerHTML = lines + ERAS.filter((e) => e.start <= to && e.end >= from).map((e) =>
+      `<div class="era-band" style="left:${x(e.start)}px;width:${(e.end - e.start) * ppy}px;background:${e.color}"></div>`).join("");
   }
 
   function placeSyncLine() {
@@ -333,6 +336,9 @@
     });
   }
   function showRange(start, end) {
+    if (tour) endTour();
+    if (selected) closeDetails();
+    scroller.scrollTop = 0;
     glide((scroller.clientWidth - PAD * 2) / ((end - start) * 1.15), (start + end) / 2, scroller.clientWidth / 2);
   }
 
@@ -438,7 +444,7 @@
     const p = PHOTOS[id];
     if (!p) return "";
     const credit = `${p.by === "Unknown" || p.cap.includes(p.by) ? "" : `${esc(p.by)} · `}${esc(p.lic)} · <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
-    return `<figure class="photo"><a href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="${esc(p.cap)}" decoding="async" onload="this.classList.add('loaded')"></a><figcaption>${esc(p.cap)}<small>${credit}</small></figcaption></figure>`;
+    return `<figure class="photo"><a href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="${esc(p.cap)}" decoding="async" onload="this.classList.add('loaded')" onerror="this.closest('figure').hidden=true"></a><figcaption>${esc(p.cap)}<small>${credit}</small></figcaption></figure>`;
   }
 
   /* Family line: parents, children, and the line of descent back to its earliest member. */
@@ -481,21 +487,27 @@
   function showDetails(it, others) {
     const ties = TIES_BY[it.id] || [];
     const lane = LANE_BY_ID[it.lane];
+    const entries = byLane[it.lane], index = entries.indexOf(it);
+    const people = (participants[it.id] || []).map((id) => ITEM_BY_ID[id]);
+    const meanwhile = others.filter((o) => !people.includes(o));
     const d = duration(it);
     detailsBody.innerHTML = `
       <p class="lane-name" style="color:color-mix(in srgb, ${lane.color} 55%, black)">${icon(LANE_ICON[lane.id])}${esc(lane.name)}</p>
       <h2>${esc(it.title)}</h2>
-      <p class="date">${fmtRange(it)}${d > 1 && !it.ongoing ? ` · ${d} years` : ""}</p>
-      <p>${esc(it.text)}</p>
-      ${PAGES[it.id] ? `<p class="read-more"><a href="${PAGES[it.id]}">Read more about ${esc(it.title)} →</a></p>` : ""}
-      ${ties.length ? `<h3>Connected across time</h3><ul class="ties">${ties.map((t) => { const o = ITEM_BY_ID[t.id]; return `<li><button type="button" data-goto="${o.id}">${icon("link")}${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small><p>${esc(t.note)}</p></li>`; }).join("")}</ul>` : ""}
+      <p class="date">${fmtRange(it)}${d > 1 && !it.ongoing ? ` · ${d} years` : ""}${it.disputed ? ' · <a href="#date-note">Date disputed</a>' : ""}</p>
       ${photoHTML(it.id)}
-      ${mapHTML(it)}
-      ${familyHTML(it.id)}
+      <p>${esc(it.text)}</p>
       ${it.refs.length ? `<div class="refs" aria-label="Scripture">${it.refs.map(refLink).join("")}</div>` : ""}
-      ${it.disputed ? `<div class="disputed-note"><b>‡ Date disputed.</b> ${esc(it.disputed)}</div>` : ""}
-      ${others.length ? `<h3>At the same time</h3><ul>${others.map((o) =>
-        `<li><button type="button" data-goto="${o.id}">${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small></li>`).join("")}</ul>` : ""}`;
+      ${mapHTML(it)}
+      ${ROUTES[it.id] ? '<button class="follow" type="button">Explore this journey →</button>' : ""}
+      ${PAGES[it.id] ? `<p class="read-more"><a href="${PAGES[it.id]}">Read more about ${esc(it.title)} →</a></p>` : ""}
+      ${people.length ? `<h3>People involved</h3><ul class="participants">${people.map((o) => `<li><button type="button" data-goto="${o.id}">${esc(o.title)}</button></li>`).join("")}</ul>` : ""}
+      ${ties.length ? `<h3>Connected across time</h3><ul class="ties">${ties.map((t) => { const o = ITEM_BY_ID[t.id]; return `<li><button type="button" data-goto="${o.id}">${icon("link")}${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small><p>${esc(t.note)}</p></li>`; }).join("")}</ul>` : ""}
+      ${familyHTML(it.id)}
+      ${it.disputed ? `<div class="disputed-note" id="date-note"><b>Date disputed.</b> ${esc(it.disputed)}</div>` : ""}
+      ${meanwhile.length ? `<h3>At the same time</h3><ul>${meanwhile.map((o) =>
+        `<li><button type="button" data-goto="${o.id}">${esc(o.title)}</button> <small>${esc(LANE_BY_ID[o.lane].name)} · ${fmtRange(o)}</small></li>`).join("")}</ul>` : ""}
+      <nav class="neighbors">${[entries[index - 1], entries[index + 1]].map((o, i) => o ? `<button type="button" data-goto="${o.id}"><small>${i ? "Next →" : "← Previous"}</small>${esc(o.title)}</button>` : "<span></span>").join("")}</nav>`;
     if (details.hidden) { details.classList.remove("enter"); void details.offsetWidth; details.classList.add("enter"); }
     details.hidden = false;
     details.scrollTop = 0;
@@ -504,26 +516,36 @@
 
   function hidePanel() {
     details.hidden = true;
+    details.style.removeProperty("--sheet-height");
     document.body.classList.remove("details-open");
   }
+
+  const participants = {
+    flood: ["noah"], "call-abram": ["abraham"], "to-egypt": ["jacob", "joseph"],
+    exodus: ["moses", "aaron", "miriam"], wilderness: ["moses", "aaron", "joshua", "caleb"],
+    conquest: ["joshua", "caleb"], jericho: ["joshua"], nativity: ["mary", "jesus"],
+    conversion: ["paul"], "journey-1": ["paul"], "journey-2": ["paul"], "journey-3": ["paul"], "paul-rome": ["paul"],
+  };
 
   function select(id, { center = false, smooth = false, panel = true } = {}) {
     const it = ITEM_BY_ID[id];
     if (!it) return;
+    if (id !== selected) resetJourney();
+    if (ROUTES[id]) scope = "region";
     cancelAnimationFrame(anim);
     gliding = false;
     selected = id;
     tied = new Set((TIES_BY[id] || []).map((t) => t.id));
     kin = new Set([...(PARENTS[id] || []), ...(CHILDREN[id] || [])].map((r) => r.id));
     const others = contemporaries(it).filter((o) => !tied.has(o.id));
-    related = new Set(others.map((o) => o.id));
+    related = new Set([...others.map((o) => o.id), ...(participants[id] || [])]);
     // Whole empires and eras overlap almost everything, so a line to them says little.
-    linked = new Set(others.filter((o) => isSpecific(o, it)).map((o) => o.id));
+    linked = new Set([...others.filter((o) => isSpecific(o, it)).map((o) => o.id), ...(participants[id] || [])]);
     history.replaceState(null, "", `#${id}`);
     if (hiddenLanes.delete(it.lane)) updateRowsBtn();
     if (panel) showDetails(it, others);
     else hidePanel();
-    if (!center) {
+    if (!center && (mode === "map" || x(it.start) < scroller.scrollLeft + scroller.clientWidth - 20)) {
       render();
       if (window.innerWidth <= 700) {
         const el = track.querySelector(`[data-id="${id}"]`);
@@ -555,6 +577,7 @@
 
   function closeDetails() {
     hidePanel();
+    resetJourney();
     selected = null;
     related = new Set();
     linked = new Set();
@@ -587,6 +610,8 @@
     if (era) showRange(era.start, era.end);
   });
   detailsBody.addEventListener("click", (e) => {
+    if (e.target.closest(".follow")) return startJourney(selected);
+    if (e.target.closest('[href="#date-note"]')) { e.preventDefault(); $("#date-note").scrollIntoView({ block: "nearest" }); }
     const btn = e.target.closest("[data-goto]");
     if (btn) select(btn.dataset.goto, { center: true, smooth: true });
   });
@@ -594,12 +619,33 @@
   const hot = (id, on) => track.querySelectorAll(`[data-to="${id}"], .item[data-id="${id}"]`).forEach((el) => el.classList.toggle("hot", on));
   detailsBody.addEventListener("pointerover", (e) => { const b = e.target.closest("[data-goto]"); if (b) hot(b.dataset.goto, true); });
   detailsBody.addEventListener("pointerout", (e) => { const b = e.target.closest("[data-goto]"); if (b) hot(b.dataset.goto, false); });
-  $("#details-close").onclick = closeDetails;
+  $("#details-close").onclick = () => {
+    if (mode !== "timeline" && ROUTES[selected]) { hidePanel(); render(); }
+    else closeDetails();
+  };
+  const grip = $("#grip");
+  let sheetDrag;
+  grip.onpointerdown = (e) => {
+    grip.setPointerCapture(e.pointerId);
+    sheetDrag = { y: e.clientY, height: details.offsetHeight };
+  };
+  grip.onpointermove = (e) => {
+    if (!sheetDrag) return;
+    const dy = sheetDrag.y - e.clientY;
+    if (Math.abs(dy) > 5) sheetDrag.moved = true;
+    details.style.setProperty("--sheet-height", `${Math.max(90, sheetDrag.height + dy)}px`);
+  };
+  grip.onpointercancel = () => { sheetDrag = null; };
+  grip.onclick = () => {
+    if (!sheetDrag?.moved) details.style.setProperty("--sheet-height", details.offsetHeight > innerHeight * .6 ? "44dvh" : "80dvh");
+    else if (details.offsetHeight < 110) closeDetails();
+    sheetDrag = null;
+  };
 
   /* ── Search and era jump ── */
   const search = $("#search"), results = $("#search-results");
   let hits = [], active = 0;
-  if (window.innerWidth <= 700) { search.placeholder = "Search…"; $("#era-select").options[0].text = "Era…"; }
+  search.placeholder = "Search history…";
   function matches(q) {
     q = q.trim().toLowerCase();
     if (!q) return [];
@@ -647,12 +693,48 @@
   const eraSelect = $("#era-select");
   eraSelect.innerHTML += ERAS.map((e, i) => `<option value="${i}">${esc(e.title)}</option>`).join("");
   eraSelect.onchange = () => {
-    if (eraSelect.value === "all") glideZoom(minPpy());
+    if (eraSelect.value === "all") showRange(RANGE.start, RANGE.end);
     const era = ERAS[eraSelect.value];
     if (era) showRange(era.start, era.end);
     eraSelect.value = "";
   };
 
+  const eraSlug = (e) => e.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const chapters = $("#chapters");
+  chapters.innerHTML = ERAS.map((e, i) => `<button type="button" data-index="${i}" style="--era:${e.color}">
+    <svg aria-hidden="true" viewBox="0 0 240 80"><use href="eras.svg#${eraSlug(e)}"/></svg>
+    <span>${esc(e.title)}</span><small>${fmtRange(e)}</small></button>`).join("");
+  chapters.onclick = (event) => {
+    const era = ERAS[event.target.closest("button")?.dataset.index];
+    if (era) showRange(era.start, era.end);
+  };
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const [selector, dir] of [["#earlier", -1], ["#later", 1]]) {
+    $(selector).onclick = () => chapters.scrollBy({ left: dir * chapters.clientWidth * .85, behavior: reduced.matches ? "instant" : "smooth" });
+  }
+  function chapterArrows() {
+    $("#earlier").disabled = chapters.scrollLeft < 1;
+    $("#later").disabled = chapters.scrollLeft + chapters.clientWidth >= chapters.scrollWidth - 1;
+  }
+  chapters.onscroll = chapterArrows;
+  new ResizeObserver(chapterArrows).observe(chapters);
+  $("#suggestions").innerHTML = `<h2>Explore the chart</h2><div>` + ["flood", "abraham", "moses", "jesus"].map((id) => {
+    const it = ITEM_BY_ID[id], era = ERAS.find((e) => e.start <= it.start && e.end > it.start);
+    return `<button type="button" data-goto="${id}" style="--era:${era.color}"><svg aria-hidden="true" viewBox="0 0 240 80"><use href="eras.svg#${eraSlug(era)}"/></svg>${esc(it.title)}<small>${fmtRange(it)}</small></button>`;
+  }).join("") + `</div>`;
+  $("#suggestions").onclick = (e) => {
+    const id = e.target.closest("button")?.dataset.goto;
+    if (id) select(id, { center: true, smooth: true });
+  };
+  lanesEl.addEventListener("pointerover", (e) => {
+    const it = ITEM_BY_ID[e.target.closest(".item")?.dataset.id];
+    if (!it || e.pointerType !== "mouse" || drag) return;
+    const ids = new Set([...contemporaries(it).map((o) => o.id), ...(participants[it.id] || [])]);
+    lanesEl.querySelectorAll(".item").forEach((el) => el.classList.toggle("peer", ids.has(el.dataset.id)));
+  });
+  lanesEl.addEventListener("pointerout", (e) => {
+    if (e.target.closest(".item")) lanesEl.querySelectorAll(".peer").forEach((el) => el.classList.remove("peer"));
+  });
   $("#about-btn").onclick = () => $("#about").showModal();
 
   /* ── Overview strip: the whole timeline, with a box for what is on screen ── */
@@ -661,12 +743,26 @@
   ov.setAttribute("aria-valuemax", RANGE.end);
   const ovWin = ov.querySelector(".ov-window"), ovMarks = ov.querySelector(".ov-marks");
   const pct = (y) => `${(((y - RANGE.start) / SPAN) * 100).toFixed(3)}%`;
-  ov.querySelector(".ov-eras").innerHTML = ERAS.map((e) => `<span style="left:${pct(e.start)};width:${(((e.end - e.start) / SPAN) * 100).toFixed(3)}%;background:${e.color}"></span>`).join("");
+  ov.querySelector(".ov-eras").innerHTML = ITEMS.filter((it) => it.rank === 1).map((it) =>
+    `<span style="left:${pct(it.start)};top:${LANES.indexOf(LANE_BY_ID[it.lane]) * 1.2}px;width:${duration(it) / SPAN * 100}%;background:${LANE_BY_ID[it.lane].color}"></span>`).join("");
   ov.querySelector(".ov-ticks").innerHTML = [-4000, -3000, -2000, -1000, 1, 1000]
     .map((y) => `<span class="${y % 2000 ? "minor" : ""}" style="left:${pct(y)}">${y === 1 ? "BC | AD" : fmtYear(y)}</span>`).join("") +
     `<span class="today">Today</span>`;
   function updateOverview() {
     const a = clamp(yearAt(scroller.scrollLeft), RANGE.start, RANGE.end), b = clamp(yearAt(scroller.scrollLeft + scroller.clientWidth), RANGE.start, RANGE.end);
+    if (!gliding) {
+      const focus = selected && ITEM_BY_ID[selected].start;
+      const year = focus !== null && a <= focus && focus <= b ? focus : (a + b) / 2;
+      const index = b - a > 3000 && !selected ? -1 : ERAS.findIndex((e) => year >= e.start && year < e.end);
+      if (chapters.dataset.current !== String(index)) {
+        chapters.dataset.current = index;
+        chapters.querySelector("[aria-current]")?.removeAttribute("aria-current");
+        const active = chapters.children[index];
+        active?.setAttribute("aria-current", "true");
+        if (active) active.scrollIntoView({ block: "nearest", inline: "center", behavior: reduced.matches ? "instant" : "smooth" });
+        else chapters.scrollLeft = 0;
+      }
+    }
     ovWin.style.left = `calc(16px + (100% - 32px) * ${((a - RANGE.start) / SPAN).toFixed(5)})`;
     ovWin.style.width = `max(6px, calc((100% - 32px) * ${((b - a) / SPAN).toFixed(5)}))`;
     ov.setAttribute("aria-valuenow", Math.round((a + b) / 2));
@@ -739,6 +835,7 @@
   });
   $("#tours-btn").onclick = () => $("#tours").showModal();
   function showStop() {
+    if (mode !== "timeline") setView("timeline");
     const { t, i } = tour, [id, caption] = t.stops[i], it = ITEM_BY_ID[id];
     tourEl.querySelector(".tour-step").textContent = `${t.title} · ${i + 1} of ${t.stops.length}`;
     tourEl.querySelector(".tour-title").textContent = `${it.title}, ${fmtRange(it)}`;
@@ -766,11 +863,12 @@
       search.select();
       return;
     }
-    if (e.key.toLowerCase() === "m" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) return toggleAtlas();
+    if (e.key.toLowerCase() === "m" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) return setView(mode === "timeline" ? "map" : "timeline");
     if (e.key === "Escape") {
       if (e.target === search) return;
       if (!details.hidden) closeDetails();
       else if (tour) endTour();
+      else if (selected) closeDetails();
     } else if (tour && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.target.closest("input, select, #scroller, #overview")) {
       $(e.key === "ArrowRight" ? "#tour-next" : "#tour-prev").click();
     }
@@ -778,7 +876,11 @@
 
   // The details panel sits just under the header, whose height changes as it wraps.
   const placeDetails = () => document.documentElement.style.setProperty("--head-h", `${$(".masthead").offsetHeight}px`);
-  window.addEventListener("resize", () => { placeDetails(); setZoom(ppy); });
+  window.addEventListener("resize", () => {
+    if (mode === "split" && innerWidth <= 700) setView("map");
+    else setZoom(ppy);
+  });
+  new ResizeObserver(placeDetails).observe($(".masthead"));
   placeDetails();
 
   /* ── Maps: route lines for journeys, and the map panel of the years on screen ── */
@@ -790,29 +892,29 @@
   const n1 = (v) => v.toFixed(1);
   /* A label goes right of its point, or left if that is taken, or nowhere. `taken` collects boxes across calls. */
   let view = null; // the map's viewBox, so labels stay inside it
-  function labelAt([x, y], text, f, taken, cls = "") {
-    const w = text.length * f * 0.56, h = f * 1.1;
-    for (const [lx, anchor] of [[x + f * 0.5, "start"], [x - f * 0.5, "end"]]) {
-      const box = [anchor === "start" ? lx : lx - w, y - h * 0.6, w, h];
+  function labelAt([x, y], text, f, taken, cls) {
+    const gap = f;
+    const w = (textW(text, "600 100px Inter, sans-serif") / 100 + .22) * f, h = f * 1.3;
+    for (const [lx, ly, anchor] of [[x + gap, y, "start"], [x - gap, y, "end"], [x, y - gap - h / 2, "middle"], [x, y + gap + h / 2, "middle"]]) {
+      const box = [anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2, ly - h / 2, w, h];
       if (view && (box[0] < view[0] || box[0] + box[2] > view[0] + view[2] || box[1] < view[1] || box[1] + box[3] > view[1] + view[3])) continue;
       if (taken.some((t) => box[0] < t[0] + t[2] && t[0] < box[0] + box[2] && box[1] < t[1] + t[3] && t[1] < box[1] + box[3])) continue;
       taken.push(box);
-      return `<text class="${cls}" x="${n1(lx)}" y="${n1(y + f * 0.35)}" text-anchor="${anchor}" style="font-size:${n1(f)}px">${esc(text)}</text>`;
+      return `<text class="${cls}" x="${n1(lx)}" y="${n1(ly + f * 0.35)}" text-anchor="${anchor}" style="font-size:${n1(f)}px">${esc(text)}</text>`;
     }
     return "";
   }
   /* Lines, arrowheads, stops, and labels for one journey, sized for a view vw units wide. */
-  function routeLayer(r, m, vw, { strong = true, taken = [] } = {}) {
-    const sw = vw / (strong ? 190 : 320), f = vw / 34, dot = vw / 150;
+  function routeLayer(r, m, vw, f = vw / 30) {
+    const sw = f / 5, dot = f / 4;
     let out = "";
     for (const p of r.paths) {
       const xy = p.map((s) => proj(m, stopOf(s)));
       const [px, py] = xy[xy.length - 2], [qx, qy] = xy[xy.length - 1], ang = Math.atan2(qy - py, qx - px), L = sw * 4.5;
       const head = [[qx, qy], [qx - L * Math.cos(ang - 0.45), qy - L * Math.sin(ang - 0.45)], [qx - L * Math.cos(ang + 0.45), qy - L * Math.sin(ang + 0.45)]];
-      out += `<polyline class="route${strong ? " strong" : ""}" ${strong ? 'pathLength="1"' : ""} points="${xy.map(([x, y]) => `${n1(x)},${n1(y)}`).join(" ")}" style="stroke-width:${n1(sw * 10) / 10}${strong ? "" : `;stroke-dasharray:${n1(sw * 3)} ${n1(sw * 3)}`}"/>`;
-      out += `<path class="arrowhead${strong ? " strong" : ""}" d="M${head.map(([x, y]) => `${n1(x)} ${n1(y)}`).join("L")}Z"/>`;
+      out += `<polyline class="route strong" pathLength="1" points="${xy.map(([x, y]) => `${n1(x)},${n1(y)}`).join(" ")}" stroke-width="${sw}"/>`;
+      out += `<path class="arrowhead strong" d="M${head.map(([x, y]) => `${n1(x)} ${n1(y)}`).join("L")}Z"/>`;
     }
-    if (!strong) return out;
     // Each named stop once; the start and the ends first, so they keep their labels.
     const stops = new Map();
     r.paths.forEach((p) => p.forEach((s, i) => {
@@ -821,8 +923,9 @@
       else if (end) stops.get(st[2]).end = true;
     }));
     const list = [...stops].sort((a, b) => b[1].end - a[1].end);
+    const taken = list.map(([, {xy: [x, y]}]) => [x - f * .7, y - f * .7, f * 1.4, f * 1.4]);
     for (const [, s] of list) out += `<circle class="stop${s.start ? " start" : ""}" cx="${n1(s.xy[0])}" cy="${n1(s.xy[1])}" r="${n1(s.start ? dot * 1.5 : dot)}"/>`;
-    for (const [name, s] of list) out += labelAt(s.xy, name, s.end ? f : f * 0.85, taken, s.end ? "stop-label end" : "stop-label");
+    for (const [name, s] of list) out += labelAt(s.xy, name, s.end ? f : f * .92, taken, s.end ? "stop-label end" : "stop-label");
     return out;
   }
   function routeHTML(it) {
@@ -838,14 +941,19 @@
     </svg><figcaption>${icon("map")}<b>${esc(r.title)}</b></figcaption><p class="route-note">${esc(r.note)}</p></figure>`;
   }
 
-  const atlas = $("#atlas"), atlasSvg = atlas.querySelector("svg"), mapBtn = $("#map-btn");
+  const atlas = $("#atlas"), atlasSvg = atlas.querySelector("svg");
+  const journeys = $("#journeys"), play = $("#play"), kingdoms = $("#kingdoms");
   const SCOPES = {
     holy: { m: RM, box: [206.3, 143, 58.7, 44] },
     region: { m: RM, box: [0, 5, RM.w, RM.w * 0.75] },
     world: { m: WM, box: [0, 0, WM.w, WM.h] },
   };
-  let atlasOpen = false, scope = "region", atlasKey = "";
-  try { atlasOpen = localStorage.getItem("atlas") === "1"; scope = SCOPES[localStorage.getItem("atlasScope")] ? localStorage.getItem("atlasScope") : "region"; } catch {}
+  let mode = "timeline", scope = "region", atlasKey = "";
+  try {
+    const saved = localStorage.getItem("atlas");
+    if (saved === "split" || saved === "map") mode = saved;
+    if (Object.hasOwn(SCOPES, localStorage.getItem("atlasScope"))) scope = localStorage.getItem("atlasScope");
+  } catch {}
   let baseKey = "";
   function drawAtlasBase(m = SCOPES[scope].m, box = SCOPES[scope].box) {
     const k = box.map(n1).join(" ");
@@ -853,7 +961,7 @@
     if (k === baseKey) return;
     baseKey = k;
     atlasSvg.setAttribute("viewBox", k);
-    atlasSvg.innerHTML = `<rect class="sea" x="${n1(box[0])}" y="${n1(box[1])}" width="${n1(box[2])}" height="${n1(box[3])}"/>${landSVG(m)}<g class="dyn"></g>`;
+    atlasSvg.innerHTML = `<rect class="sea" width="${m.w}" height="${m.h}"/>${landSVG(m)}<g class="terrain"></g><g class="dyn"></g>`;
     atlasKey = "";
   }
   /* A selected journey gets the map fitted to it, at the panel's shape, never closer than the Holy Land view. */
@@ -870,23 +978,42 @@
     updateAtlas();
   }
   function updateAtlas() {
-    if (!atlasOpen) return;
+    if (mode === "timeline" || gliding) return;
     const a = Math.max(RANGE.start, yearAt(scroller.scrollLeft)), b = Math.min(RANGE.end, yearAt(scroller.scrollLeft + scroller.clientWidth));
     atlas.querySelector(".atlas-years").textContent = `${fmtYear(a)} – ${b >= NOW ? "today" : fmtYear(b)}`;
     const rank = maxRank();
     const items = ITEMS.filter((it) => (it.rank <= rank || it.id === selected) && !hiddenLanes.has(it.lane) && it.start <= b && (it.end ?? it.start) >= a && placeOf(it));
-    const sc = SCOPES[scope], fit = sc.m === RM && ROUTES[selected];
-    const m = sc.m, box = fit ? routeBox(ROUTES[selected], sc.box[2] / sc.box[3]) : sc.box;
+    const route = ROUTES[selected];
+    if (!route && scope === "region" && items.length && !items.some((it) => inRegion(placeOf(it))) && !baseKey) scope = "world";
+    const sc = SCOPES[scope];
+    const m = sc.m, box = route && scope === "region" ? routeBox(route, innerWidth <= 700 ? 1 : 1.45) : sc.box;
     drawAtlasBase(m, box);
-    const key = `${baseKey}|${selected}|${items.map((i) => i.id).join()}`;
+    const focus = ITEM_BY_ID[selected]?.start;
+    const year = Math.round(focus >= a && focus <= b ? focus : (a + b) / 2);
+    const layerYear = kingdoms.checked && m === RM && !route ? year : null;
+    $("#snapshot").textContent = layerYear === null ? "" : year >= -931 && year < -332 ? `Approximate · ${fmtYear(year)}` : "Available 931–333 BC";
+    const phase = layerYear === null ? null : [-931,-911,-732,-722,-626,-612,-605,-586,-539,-525,-404,-343,-332].findLast((y) => y <= layerYear);
+    const key = `${baseKey}|${selected}|${phase}|${atlasSvg.clientWidth}|${route ? "" : items.map((i) => i.id).join()}`;
     if (key === atlasKey) return;
     atlasKey = key;
     const [vx, vy, vw, vh] = box;
+    const f = vw / clamp(atlasSvg.clientWidth / 14, 28, 49);
     view = box;
+    $(".layers").hidden = m !== RM || !!route;
+    atlasSvg.querySelector(".terrain").innerHTML = geography(m, layerYear, vw);
+    journeys.value = route ? selected : "";
+    $("#route-details").hidden = play.hidden = $("#itinerary").hidden = !route;
+    $(".atlas-foot").hidden = !!route;
+    if (route) {
+      $("#itinerary .route-note").textContent = route.note;
+      atlasSvg.querySelector(".dyn").innerHTML = routeLayer(route, m, vw, f) + '<g class="progress"></g>';
+      drawStop();
+      return;
+    }
     const fits = (pl) => { const [x, y] = proj(m, pl); return (m !== RM || inRegion(pl)) && x >= vx && x <= vx + vw && y >= vy && y <= vy + vh; };
     // Pins that would sit within a few pixels of each other share one, led by the most important item.
     const order = [...items].sort((p, q) => (q.id === selected) - (p.id === selected) || p.rank - q.rank || p.start - q.start);
-    const near = vw * 0.03, clusters = [];
+    const near = f * 1.7, clusters = [];
     let away = 0;
     for (const it of order) {
       const pl = placeOf(it);
@@ -896,64 +1023,136 @@
     }
     // A shared pin is named for the place most of its items share.
     for (const c of clusters) c.place = c.places.sort((u, v) => c.places.filter((q) => q === v).length - c.places.filter((q) => q === u).length)[0];
-    const taken = [], f = vw / 36, r0 = vw / 110;
-    const stopNames = new Set(ROUTES[selected] ? ROUTES[selected].paths.flat().map((st) => stopOf(st)[2]) : []);
-    const routeIds = Object.keys(ROUTES).filter((id) => id === selected || (m === RM && items.some((i) => i.id === id)));
-    let html = routeIds.filter((id) => id !== selected).map((id) => routeLayer(ROUTES[id], m, vw, { strong: false })).join("");
-    if (routeIds.includes(selected)) html += routeLayer(ROUTES[selected], m, vw, { taken });
+    const taken = clusters.map(({p: [x, y]}) => [x - .8 * f, y - .8 * f, 1.6 * f, 1.6 * f]);
+    for (const el of atlasSvg.querySelectorAll(".terrain text")) {
+      const { x, y, width, height } = el.getBBox();
+      const shift = [0, -height, height, -2 * height, 2 * height].find((dy) =>
+        !taken.some(([tx, ty, tw, th]) => x < tx + tw && x + width > tx && y + dy < ty + th && y + dy + height > ty));
+      const leader = el.previousElementSibling;
+      if (shift == null) {
+        if (leader?.matches("line")) leader.remove();
+        el.remove();
+        continue;
+      }
+      if (leader?.matches("line")) leader.setAttribute("y2", +leader.getAttribute("y2") + shift);
+      el.setAttribute("transform", `translate(0 ${shift})`);
+      taken.push([x, y + shift, width, height]);
+    }
     const pins = clusters.map((c, i) => {
       const top = c.items[0], n = c.items.length, sel = c.items.some((it) => it.id === selected);
-      const r = r0 * (1 + 0.2 * Math.min(n - 1, 5)), [x, y] = c.p;
+      const r = f * (n > 1 ? .76 : .62), [x, y] = c.p;
       // One item shows its name; a crowded place shows the place and a count.
       const one = top.title.length > 24 ? `${top.title.slice(0, 22)}…` : top.title, place = c.place.replace(/ \(.*\)$/, "");
       const text = sel && n > 1 ? `${ITEM_BY_ID[selected].title.slice(0, 24)} · ${place}` : n > 1 ? `${place} · ${n}` : one;
-      const label = (i < 12 || sel) && !(stopNames.has(c.place) && !sel) ? labelAt(c.p, text, sel ? f * 1.1 : f, taken, sel ? "pin-label sel" : "pin-label") : "";
-      return `<g class="pin${sel ? " sel" : ""}" data-pins="${c.items.map((it) => it.id).join(" ")}" style="--c:${LANE_BY_ID[top.lane].color}">
+      const label = i < 12 || sel ? labelAt(c.p, text, sel ? f * 1.1 : f, taken, sel ? "pin-label sel" : "pin-label") : "";
+      const symbol = n > 1 ? "layers" : POINT_ICON[top.id] || LANE_ICON[top.lane] || "map-pin";
+      return `<g class="pin${sel ? " sel" : ""}" role="button" tabindex="0" data-pins="${c.items.map((it) => it.id).join(" ")}" style="--c:${LANE_BY_ID[top.lane].color}">
         <title>${esc(c.place)}: ${esc(c.items.map((it) => it.title).join(", "))}</title>
-        ${sel ? `<circle class="halo" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 2.4)}"/>` : ""}<circle class="dot" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}"/>${label}</g>`;
+        ${sel ? `<circle class="halo" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * 2.4)}"/>` : ""}<circle class="dot" cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}"/>
+        <g transform="translate(${x - r * .64} ${y - r * .64}) scale(${r * 1.28 / 24})" fill="none" stroke="white" stroke-width="2.2">${ICONS[symbol]}</g>${label}</g>`;
     });
     // The selected pin draws last, on top.
-    atlasSvg.querySelector(".dyn").innerHTML = html + pins.slice(1).join("") + (pins[0] || "");
+    atlasSvg.querySelector(".dyn").innerHTML = pins.slice(1).join("") + (pins[0] || "");
     const foot = atlas.querySelector(".atlas-foot");
     foot.innerHTML = `${clusters.length ? `${items.length - away} ${items.length - away === 1 ? "item" : "items"} on this map` : "Nothing on this map in these years"}${away && scope !== "world" ? ` · <button type="button" data-scope="world">${away} more elsewhere in the world</button>` : ""}`;
-    atlas.querySelectorAll("[data-route]").forEach((btn) => btn.classList.toggle("on", btn.dataset.route === selected));
   }
-  atlas.querySelector(".atlas-routes").innerHTML = `<span>Journeys</span>` + Object.entries(ROUTES).map(([id, r]) => `<button type="button" data-route="${id}">${esc(r.title)}</button>`).join("");
+  kingdoms.onchange = () => {
+    if (kingdoms.checked) {
+      const year = selected ? ITEM_BY_ID[selected].start : yearAt(scroller.scrollLeft + scroller.clientWidth / 2);
+      if (year < -931 || year >= -332) return showRange(-931, -586);
+    }
+    updateAtlas();
+  };
+  atlasSvg.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.target.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    }
+  };
   atlas.addEventListener("click", (e) => {
     const s = e.target.closest("[data-scope]")?.dataset.scope;
-    if (s) return setScope(s);
-    const route = e.target.closest("[data-route]")?.dataset.route;
-    if (route) {
-      // Widen the map if the journey runs off it.
-      const { m, box: [vx, vy, vw, vh] } = SCOPES[scope];
-      if (m === RM && ROUTES[route].paths.flat().some((st) => { const [x, y] = proj(RM, stopOf(st)); return x < vx || x > vx + vw || y < vy || y > vy + vh; })) setScope("region");
-      return select(route, { center: true, smooth: true });
+    if (s) {
+      if (ROUTES[selected]) closeDetails();
+      return setScope(s);
     }
     const ids = e.target.closest("[data-pins]")?.dataset.pins.split(" ");
     // Tapping a shared pin again steps through the items at that place.
     if (ids) select(ids.includes(selected) ? ids[(ids.indexOf(selected) + 1) % ids.length] : ids[0], { center: true, smooth: true });
   });
-  function toggleAtlas(open = !atlasOpen) {
-    atlasOpen = open;
-    try { localStorage.setItem("atlas", open ? "1" : "0"); } catch {}
-    atlas.hidden = !open;
-    document.body.classList.toggle("atlas-open", open);
-    mapBtn.classList.toggle("open", open);
-    mapBtn.setAttribute("aria-pressed", open);
-    if (open) { baseKey = ""; updateAtlas(); }
+  let step = 0, timer = 0;
+  function pause() {
+    clearInterval(timer);
+    timer = 0;
+    play.textContent = "Play";
   }
-  mapBtn.insertAdjacentHTML("afterbegin", icon("map"));
-  mapBtn.onclick = () => toggleAtlas();
-  $("#atlas-close").onclick = () => toggleAtlas(false);
+  function resetJourney() { pause(); step = 0; }
+  function drawStop() {
+    const route = ROUTES[selected];
+    const stops = route.paths.flatMap((path, i) => i && (route.rays || stopOf(path[0])[2] === stopOf(route.paths[i - 1].at(-1))[2]) ? path.slice(1) : path);
+    const stop = stopOf(stops[step]);
+    const [px, py] = proj(RM, stop), size = atlasSvg.viewBox.baseVal.width * .76 / clamp(atlasSvg.clientWidth / 14, 28, 49);
+    $(".progress").innerHTML = `<circle cx="${px}" cy="${py}" r="${size}"/><text x="${px}" y="${py}" dy=".35em" text-anchor="middle" style="font-size:${size * 1.22}px">${step + 1}</text>`;
+    $(".steps strong").textContent = `${step + 1} / ${stops.length} · ${stop[2]}`;
+    // Only the endpoints of a dated span have dates. Don't invent years for campsites.
+    const it = ITEM_BY_ID[selected];
+    if (it.end && !gliding && (step === stops.length - 1 || step === 0)) {
+      const year = step === stops.length - 1 ? it.end : it.start;
+      syncLine.style.left = `${x(year)}px`;
+      scroller.scrollTo({ left: x(year) - scroller.clientWidth / 2, behavior: reduced.matches ? "instant" : "smooth" });
+    }
+    $("#back").disabled = step === 0;
+    $("#forward").disabled = step === stops.length - 1;
+    if ($("#forward").disabled) { pause(); play.textContent = "Replay"; }
+  }
+  $("#back").onclick = () => { pause(); step--; drawStop(); };
+  $("#forward").onclick = () => { pause(); step++; drawStop(); };
+  play.onclick = () => {
+    if (timer) return pause();
+    if ($("#forward").disabled) { step = 0; drawStop(); }
+    play.textContent = "Pause";
+    timer = setInterval(() => { step++; drawStop(); }, 2100);
+  };
+  $("#route-details").onclick = () => { pause(); select(selected); };
+  journeys.innerHTML = '<option value="">Explore journeys</option>' + Object.entries(ROUTES).sort(([a], [b]) => ITEM_BY_ID[a].start - ITEM_BY_ID[b].start).map(([id, r]) => `<option value="${id}">${esc(r.title)}</option>`).join("");
+  journeys.onchange = () => journeys.value ? startJourney(journeys.value) : closeDetails();
+  function startJourney(id) {
+    if (tour) endTour();
+    resetJourney();
+    atlasKey = "";
+    hidePanel();
+    setScope("region");
+    if (mode === "timeline") setView(innerWidth > 700 ? "split" : "map");
+    const it = ITEM_BY_ID[id];
+    select(id, { panel: false });
+    glide((scroller.clientWidth - PAD * 2) / Math.max(90, duration(it) * 1.5), it.start + duration(it) / 2, scroller.clientWidth / 2, () => {
+      const el = lanesEl.querySelector(`[data-id="${id}"]`);
+      if (el) scroller.scrollTop = el.parentElement.offsetTop - RULER_H;
+    });
+  }
+  function setView(next) {
+    cancelAnimationFrame(anim);
+    gliding = false;
+    const center = yearAt(scroller.scrollLeft + scroller.clientWidth / 2), oldMin = minPpy();
+    mode = next === "split" && innerWidth <= 700 ? "map" : next;
+    pause();
+    if (mode !== "timeline") hidePanel();
+    try { localStorage.setItem("atlas", mode); } catch {}
+    atlas.hidden = mode === "timeline";
+    document.body.dataset.mode = mode;
+    document.querySelectorAll("[data-view]").forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.view === mode));
+    atlasKey = "";
+    ppy = clamp(ppy * minPpy() / oldMin, minPpy(), MAX_PPY);
+    track.style.width = `${trackWidth()}px`;
+    scroller.scrollLeft = x(center) - scroller.clientWidth / 2;
+    render();
+    zoomRange.value = toSlider(ppy);
+  }
+  $(".modes").onclick = (e) => { const next = e.target.closest("button")?.dataset.view; if (next) setView(next); };
 
   /* ── Start ── */
-  const narrow = window.innerWidth <= 700;
-  ppy = narrow ? 0.5 : minPpy();
-  toggleAtlas(atlasOpen);
-  render();
-  zoomRange.value = toSlider(ppy);
+  ppy = window.innerWidth <= 700 ? (scroller.clientWidth - PAD * 2) / 950 : minPpy();
+  setView(mode);
   // "#hezekiah" opens an item; "#era-divided-kingdom" shows an era (links from the article pages).
-  const eraSlug = (e) => e.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const openHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const era = ERAS.find((e) => `era-${eraSlug(e)}` === id);

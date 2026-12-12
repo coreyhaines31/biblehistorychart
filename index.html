@@ -21,16 +21,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="masthead">
     <div class="title-block">
       <h1><img class="logo" src="logo.svg" alt="Bible History Chart" width="228" height="38"></h1>
-      <p class="subtitle">From the Creation to today, with the nations, empires, &amp; religions around them</p>
     </div>
     <nav class="controls" aria-label="Chart controls">
+      <div class="modes" role="group" aria-label="View">
+        <button type="button" data-view="timeline">Timeline</button>
+        <button type="button" data-view="split">Split</button>
+        <button type="button" data-view="map" aria-keyshortcuts="M" title="Map (M)">Map</button>
+      </div>
       <div class="search">
         <label class="visually-hidden" for="search">Find a person or event</label>
         <input id="search" type="search" placeholder="Find a person or event…" autocomplete="off" role="combobox" aria-controls="search-results" aria-expanded="false" aria-autocomplete="list" aria-keyshortcuts="Meta+K Control+K /">
@@ -39,7 +43,7 @@
       </div>
       <label class="era-jump">
         <span class="visually-hidden">Jump to an era</span>
-        <select id="era-select"><option value="">Jump to…</option><option value="all">Whole timeline</option></select>
+        <select id="era-select"><option value="">All eras</option><option value="all">Whole timeline</option></select>
       </label>
       <div class="zoom" role="group" aria-label="Zoom">
         <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
@@ -48,13 +52,18 @@
       </div>
     </nav>
     <div class="actions">
-      <button id="map-btn" type="button" class="about-btn pill" aria-label="Map" aria-pressed="false" aria-keyshortcuts="M" title="Map (M)"><span>Map</span></button>
       <button id="tours-btn" type="button" class="about-btn pill" aria-label="Guided tours"><span>Tours</span></button>
       <button id="rows-btn" type="button" class="about-btn pill" aria-label="Choose rows"><span>Rows</span></button>
       <button id="about-btn" type="button" class="about-btn" aria-label="About this chart"><span class="long">About</span><span class="short">?</span></button>
     </div>
+    <nav class="browse" aria-label="Explore eras">
+      <button type="button" aria-label="Earlier eras" id="earlier">‹</button>
+      <div id="chapters"></div>
+      <button type="button" aria-label="Later eras" id="later">›</button>
+    </nav>
   </header>
 
+  <div class="workspace">
   <main id="scroller" class="scroller" tabindex="0" aria-label="Timeline. Drag or scroll to move through time; pinch or use the zoom buttons to zoom.">
     <div id="track" class="track">
       <div id="ruler" class="ruler" aria-hidden="true">
@@ -67,27 +76,37 @@
       <svg id="links" class="links" aria-hidden="true"></svg>
       <div id="lanes" class="lanes"></div>
     </div>
+    <div id="suggestions" hidden></div>
   </main>
 
-  <div id="overview" class="overview" role="slider" tabindex="0" aria-label="Overview of the whole timeline. Drag or tap to travel." >
+  <section id="atlas" class="atlas" hidden aria-label="Map of the years on screen">
+    <div class="atlas-head">
+      <span class="atlas-years"></span>
+      <div class="atlas-scope" role="group" aria-label="Map area">
+        <button type="button" data-scope="holy">Holy Land</button><button type="button" data-scope="region">Bible lands</button><button type="button" data-scope="world">World</button>
+      </div>
+    </div>
+    <div class="map-stage"><svg class="atlas-map" role="group" aria-label="Places of the people and events on screen"></svg></div>
+    <div class="layers"><label><input type="checkbox" id="kingdoms"> Historical kingdoms</label><span id="snapshot"></span></div>
+    <p class="atlas-foot"></p>
+    <div class="atlas-routes">
+      <select id="journeys" aria-label="Explore journeys"></select>
+      <button type="button" id="play" hidden>Play</button>
+      <button type="button" id="route-details" hidden>Details</button>
+    </div>
+    <div id="itinerary" hidden>
+      <div class="steps"><button type="button" id="back" aria-label="Previous stop">‹</button><strong aria-live="polite"></strong><button type="button" id="forward" aria-label="Next stop">›</button></div>
+      <p class="route-note"></p>
+    </div>
+  </section>
+  </div>
+
+  <div id="overview" class="overview" role="slider" tabindex="0" aria-label="Overview of the whole timeline. Drag or tap to travel.">
     <div class="ov-eras"></div>
     <div class="ov-ticks"></div>
     <div class="ov-marks"></div>
     <div class="ov-window"></div>
   </div>
-
-  <section id="atlas" class="atlas" hidden aria-label="Map of the years on screen">
-    <div class="atlas-head">
-      <b>Where</b><span class="atlas-years"></span>
-      <div class="atlas-scope" role="group" aria-label="Map area">
-        <button type="button" data-scope="holy">Holy Land</button><button type="button" data-scope="region">Bible lands</button><button type="button" data-scope="world">World</button>
-      </div>
-      <button type="button" id="atlas-close" class="close" aria-label="Close map">×</button>
-    </div>
-    <svg class="atlas-map" role="img" aria-label="Places of the people and events on screen"></svg>
-    <p class="atlas-foot"></p>
-    <div class="atlas-routes"></div>
-  </section>
 
   <section id="tour" class="tour" hidden aria-live="polite">
     <p class="tour-step"></p>
@@ -102,6 +121,7 @@
   </section>
 
   <aside id="details" class="details" hidden aria-label="Details">
+    <button type="button" id="grip" aria-label="Expand or collapse details"></button>
     <button id="details-close" type="button" class="close" aria-label="Close details">×</button>
     <div id="details-body"></div>
   </aside>
@@ -136,7 +156,8 @@
       <li>Some items are also tied to something centuries away, such as Ishmael and the rise of Islam. A purple dashed line and “Connected across time” in the details show these.</li>
       <li>For people in a family line, such as Adam to Abraham or the kings of Judah, green lines join parents and children, and the details trace the line of descent. A small map shows where each event happened, when the place is known.</li>
       <li>The strip along the bottom shows the whole timeline; drag it or tap it to travel. <b>Tours</b> walks you through a story stop by stop, and <b>Hide</b> beside a row’s name hides it (hover over the name to see it on a computer). Hidden rows shrink to a thin “Hidden:” strip; tap a name there to bring it back, or use <b>Rows</b> to choose several at once.</li>
-      <li>A <span class="legend-disputed">dashed outline</span> and the mark <b>‡</b> flag dates that scholars dispute; the details explain the main views.</li>
+      <li>A <span class="legend-disputed">dashed outline</span> flags dates that scholars dispute. Open the item for the main views. Rows without entries in view collapse automatically.</li>
+      <li>Choose <b>Map</b> to see places in the visible years. Choose a journey and press Play to follow each stop. Stop numbers show the reading order, not exact dates. Kingdom outlines are approximate snapshots, not surveyed borders.</li>
     </ul>
     <h3>How the dates were chosen</h3>
     <ul>
@@ -155,6 +176,7 @@
   <script src="data.js"></script>
   <script src="media.js"></script>
   <script src="maps.js"></script>
+  <script src="geography.js"></script>
   <script src="pages.js"></script>
   <script src="app.js"></script>
 </body>
