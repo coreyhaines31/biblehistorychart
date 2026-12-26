@@ -471,7 +471,7 @@ sa("zero", "Brahmagupta’s rules for zero", 628, null, 3, [], "An Indian astron
 
 /* ───────────── China & East Asia ───────────── */
 const ea = lane("eastasia");
-ea("jomon", "Jōmon Japan", -4250, -300, 3, [], "Hunter-gatherers who made some of the world’s oldest pottery; the culture began long before this chart starts.", { approx: true });
+ea("jomon", "Jōmon Japan", -2300, -300, 3, [], "Hunter-gatherers who made some of the world’s oldest pottery; the bar begins around the Tower of Babel, when the nations scattered, but archaeologists date the culture thousands of years earlier.", { approx: true });
 ea("longshan", "Longshan culture", -3000, -1900, 3, [], "Neolithic towns along the Yellow River with walls and fine black pottery.", { approx: true });
 ea("xia-shang", "Shang dynasty, China", -1600, -1046, 1, [], "Bronze-age China; oracle-bone writing.", { approx: true });
 ea("zhou", "Zhou dynasty, China", -1046, -256, 1, [], "Confucius (551–479 BC) and Laozi teach under its later years.", { approx: true });
@@ -495,7 +495,7 @@ am("moche", "Moche, Peru", 100, 800, 3, [], "Irrigation farmers of northern Peru
 
 /* ───────────── Australia & the Pacific ───────────── */
 const oc = lane("oceania");
-oc("aboriginal", "Aboriginal Australians", -4250, NOW, 1, [], "The world’s oldest continuous cultures, with rock art and songlines spanning tens of thousands of years; the bar starts where this chart does.", { ongoing: true, disputed: "People reached Australia at least 50,000 years ago; some evidence suggests 65,000." });
+oc("aboriginal", "Aboriginal Australians", -2300, NOW, 1, [], "The world’s oldest continuous cultures, with rock art and songlines spanning tens of thousands of years; the bar begins around the Tower of Babel, when the nations scattered, but archaeologists date these cultures much earlier.", { ongoing: true, disputed: "People reached Australia at least 50,000 years ago; some evidence suggests 65,000." });
 oc("austronesian", "Austronesians sail from Taiwan", -3000, -1500, 3, [], "Seafaring farmers spread through the Philippines and Indonesia.", { approx: true });
 oc("dingo", "Dingo reaches Australia", -1500, null, 3, [], "The dingo arrives, probably with seafarers from Southeast Asia.", { approx: true, disputed: "Estimates range from about 3,500 to 8,000 years ago." });
 oc("lapita", "Lapita voyagers", -1500, -500, 2, [], "Ocean voyagers settle the western Pacific, reaching Fiji, Tonga, and Samoa, uninhabited until then.", { approx: true });
