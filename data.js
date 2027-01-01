@@ -7,7 +7,7 @@
  */
 
 const NOW = new Date().getFullYear();
-const RANGE = { start: -4250, end: NOW + 4 };
+const RANGE = { start: -4114, end: NOW + 4 };
 
 const LANES = [
   { id: "events",  name: "Events of the Bible",  color: "#6b2417" },
